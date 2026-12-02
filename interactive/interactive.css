@@ -9,3 +9,9 @@
 .ct-table thead th { font-weight: 600; }
 .ct-table tbody th { text-align: left; font-weight: 600; }
 .ct-input { width: 6.5em; text-align: right; font: inherit; padding: 0.15rem 0.3rem; color: inherit; background: transparent; border: 1px solid rgba(127,127,127,0.5); border-radius: 4px; }
+.ch-panels { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: center; margin-top: 0.5rem; }
+.ch-panel { flex: 1 1 180px; max-width: 380px; }
+.ch-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; }
+/* Observable Inputs buttons inside figures: Quarto's btn-quarto style hides the label */
+[id^="fig-"] .btn.btn-quarto, .callout .btn.btn-quarto { color: inherit; background-color: transparent; border: 1px solid rgba(127,127,127,0.6); padding: 0.2rem 0.8rem; }
+[id^="fig-"] .btn.btn-quarto:hover, .callout .btn.btn-quarto:hover { background-color: rgba(127,127,127,0.12); }
