@@ -8,10 +8,87 @@
 .ct-table th, .ct-table td { padding: 0.3rem 0.6rem; text-align: center; border-bottom: 1px solid rgba(127,127,127,0.3); }
 .ct-table thead th { font-weight: 600; }
 .ct-table tbody th { text-align: left; font-weight: 600; }
-.ct-input { width: 6.5em; text-align: right; font: inherit; padding: 0.15rem 0.3rem; color: inherit; background: transparent; border: 1px solid rgba(127,127,127,0.5); border-radius: 4px; }
+.ct-input { width: 6.5em; text-align: right; font: inherit; font-variant-numeric: tabular-nums; padding: 0.2rem 0.4rem; color: inherit; background: transparent; border: 1px solid rgba(127,127,127,0.35); border-radius: 6px; }
+.ct-input:focus { outline: none; border-color: var(--bs-link-color, #2780e3); }
 .ch-panels { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: center; margin-top: 0.5rem; }
 .ch-panel { flex: 1 1 180px; max-width: 380px; }
 .ch-title { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; }
-/* Observable Inputs buttons inside figures: Quarto's btn-quarto style hides the label */
-[id^="fig-"] .btn.btn-quarto, .callout .btn.btn-quarto { color: inherit; background-color: transparent; border: 1px solid rgba(127,127,127,0.6); padding: 0.2rem 0.8rem; }
-[id^="fig-"] .btn.btn-quarto:hover, .callout .btn.btn-quarto:hover { background-color: rgba(127,127,127,0.12); }
+
+/* ---------- Control panel for interactive figures ----------
+   All controls of one figure live in one OJS cell; that cell becomes a
+   light panel with a responsive grid. Each slider: small label on top,
+   slider and value side by side. Works in light and dark mode. */
+:root { --ctl-accent: var(--bs-link-color, #2780e3); --ctl-tint: rgba(127,127,127,0.07); --ctl-line: rgba(127,127,127,0.28); }
+
+.cell:has(> .cell-output-display form[class^="oi-"]) {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.9rem 1.6rem;
+  align-items: end; text-align: left;
+  background: var(--ctl-tint); border: 1px solid var(--ctl-line); border-radius: 10px;
+  padding: 0.85rem 1.1rem 0.9rem; margin: 0.4rem 0 0.9rem;
+}
+.cell:has(> .cell-output-display form[class^="oi-"]) > .code-copy-outer-scaffold { display: none; }
+.cell:has(> .cell-output-display form[class^="oi-"]) > .cell-output-display { margin: 0; overflow: visible; }
+
+.cell form[class^="oi-"] {
+  --label-width: auto; display: block; width: 100%; max-width: none; margin: 0;
+  font: inherit; font-size: 0.9rem; text-align: left;
+}
+.cell form[class^="oi-"] > label {
+  display: block; width: auto; padding: 0; margin: 0 0 0.3rem 0;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 0.01em; line-height: 1.25;
+  opacity: 0.8; text-align: left; white-space: normal;
+}
+.cell form[class^="oi-"] > div { display: flex; align-items: center; gap: 0.7rem; width: 100%; }
+
+/* numeric value: compact, right-aligned, no spinner */
+.cell form[class^="oi-"] input[type="number"] {
+  order: 2; flex: 0 0 4.4em; width: 4.4em; padding: 0.15rem 0.35rem; margin: 0;
+  font: inherit; font-size: 0.88rem; font-variant-numeric: tabular-nums; text-align: right;
+  color: inherit; background: transparent; border: 1px solid var(--ctl-line); border-radius: 6px;
+  -moz-appearance: textfield; appearance: textfield;
+}
+.cell form[class^="oi-"] input[type="number"]::-webkit-outer-spin-button,
+.cell form[class^="oi-"] input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.cell form[class^="oi-"] input[type="number"]:focus { outline: none; border-color: var(--ctl-accent); }
+
+/* slider: thin track, round thumb in the link color */
+.cell form[class^="oi-"] input[type="range"] {
+  order: 1; flex: 1 1 auto; width: auto; min-width: 0; margin: 0; height: 18px;
+  -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer;
+}
+.cell form[class^="oi-"] input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--ctl-line); }
+.cell form[class^="oi-"] input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--ctl-line); }
+.cell form[class^="oi-"] input[type="range"]::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--ctl-accent); }
+.cell form[class^="oi-"] input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%;
+  background: var(--ctl-accent); border: 2px solid var(--bs-body-bg, #fff); box-shadow: 0 0 0 1px var(--ctl-accent), 0 1px 3px rgba(0,0,0,0.25);
+}
+.cell form[class^="oi-"] input[type="range"]::-moz-range-thumb {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--ctl-accent); border: 2px solid var(--bs-body-bg, #fff); box-shadow: 0 0 0 1px var(--ctl-accent), 0 1px 3px rgba(0,0,0,0.25);
+}
+.cell form[class^="oi-"] input[type="range"]:focus-visible { outline: 2px solid var(--ctl-accent); outline-offset: 3px; border-radius: 4px; }
+
+/* buttons and toggles */
+.cell form[class^="oi-"] > button, [id^="fig-"] .btn.btn-quarto, .callout .btn.btn-quarto {
+  font: inherit; font-size: 0.85rem; font-weight: 600; line-height: 1.2;
+  padding: 0.4rem 1rem; border-radius: 999px; cursor: pointer;
+  color: var(--ctl-accent); background: transparent; border: 1px solid var(--ctl-accent);
+}
+.cell form[class^="oi-"] > button:hover, [id^="fig-"] .btn.btn-quarto:hover, .callout .btn.btn-quarto:hover { background: color-mix(in srgb, var(--ctl-accent) 12%, transparent); }
+/* toggles become switches, placed before their label */
+.cell form[class^="oi-"]:has(input[type="checkbox"]) { display: flex; align-items: center; gap: 0.6rem; }
+.cell form[class^="oi-"]:has(input[type="checkbox"]) > div, .cell form[class^="oi-"] > input[type="checkbox"] { order: -1; width: auto; }
+.cell form[class^="oi-"]:has(input[type="checkbox"]) > label { margin: 0; font-size: 0.88rem; font-weight: 600; opacity: 0.9; cursor: pointer; }
+.cell form[class^="oi-"] input[type="checkbox"] {
+  -webkit-appearance: none; appearance: none; position: relative; flex: 0 0 auto;
+  width: 2.3rem; height: 1.3rem; margin: 0; border-radius: 999px; cursor: pointer;
+  background: var(--ctl-line); transition: background 0.15s ease;
+}
+.cell form[class^="oi-"] input[type="checkbox"]::before {
+  content: ""; position: absolute; top: 2px; left: 2px; width: calc(1.3rem - 4px); height: calc(1.3rem - 4px);
+  border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.3); transition: transform 0.15s ease;
+}
+.cell form[class^="oi-"] input[type="checkbox"]:checked { background: var(--ctl-accent); }
+.cell form[class^="oi-"] input[type="checkbox"]:checked::before { transform: translateX(1rem); }
+.cell form[class^="oi-"] input[type="checkbox"]:focus-visible { outline: 2px solid var(--ctl-accent); outline-offset: 2px; }
