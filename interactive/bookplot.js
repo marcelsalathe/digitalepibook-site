@@ -27,6 +27,13 @@ export function plot(Plot, {x = {}, y = {}, marks = [], grid = true, ...rest} = 
   });
 }
 
+// Legend swatch: a thick line in the item's color, dashed when `dash` is set,
+// thin when `thin` is set.
+export function swatch(d) {
+  const bg = d.dash ? `repeating-linear-gradient(90deg, ${d.color} 0 7px, transparent 7px 11px)` : d.color;
+  return `background:${bg};${d.thin ? "height:1.5px;" : ""}`;
+}
+
 // Boxed legend drawn over the top-left corner of a chart, like matplotlib's.
 export function legend(html, {title, items, top = 22, left = 82, right, bottom}) {
   const pos = right != null || bottom != null
@@ -34,7 +41,7 @@ export function legend(html, {title, items, top = 22, left = 82, right, bottom})
     : `top:${top}px;left:${left}px;`;
   return html`<div class="bp-legend" style="${pos}">
     ${title ? html`<div class="bp-legend-title">${title}</div>` : ""}
-    ${items.map(d => html`<div class="bp-legend-item"><i style="background:${d.color}"></i>${d.label}</div>`)}
+    ${items.map(d => html`<div class="bp-legend-item"><i style="${swatch(d)}"></i>${d.label}</div>`)}
   </div>`;
 }
 
