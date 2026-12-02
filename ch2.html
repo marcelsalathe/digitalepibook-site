@@ -1693,7 +1693,7 @@ window._ojs.runtime.interpretFromScriptTags();
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2024, Marcel Salathé. All Rights Reserved.</p>
+<p>© <span class="copyright-year">2026</span>, Marcel Salathé. All Rights Reserved.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
@@ -1703,6 +1703,7 @@ window._ojs.runtime.interpretFromScriptTags();
     </div>
   </div>
 </footer>
+<script>document.querySelectorAll(".copyright-year").forEach(e => e.textContent = new Date().getFullYear());</script>
 
 
 
