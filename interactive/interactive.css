@@ -92,3 +92,17 @@
 .cell form[class^="oi-"] input[type="checkbox"]:checked { background: var(--ctl-accent); }
 .cell form[class^="oi-"] input[type="checkbox"]:checked::before { transform: translateX(1rem); }
 .cell form[class^="oi-"] input[type="checkbox"]:focus-visible { outline: 2px solid var(--ctl-accent); outline-offset: 2px; }
+
+/* ---------- Shared chart style (bookplot.js) ---------- */
+.bp-wrap { position: relative; display: inline-block; max-width: 100%; }
+.bp-legend {
+  position: absolute; z-index: 1; text-align: left; pointer-events: none;
+  font-size: 0.88rem; line-height: 1.35; padding: 0.35rem 0.6rem 0.4rem;
+  background: var(--bs-body-bg, #fff); border: 1px solid rgba(127,127,127,0.35); border-radius: 6px;
+}
+.bp-legend-title { margin-bottom: 0.15rem; }
+.bp-legend-item { white-space: nowrap; }
+.bp-legend-item i { display: inline-block; width: 1.7rem; height: 4px; margin-right: 0.55rem; vertical-align: middle; border-radius: 1px; }
+/* axis labels a bit larger than tick labels, as in the static figures */
+.bp-wrap svg g[aria-label="x-axis label"] text, .bp-wrap svg g[aria-label="y-axis label"] text,
+.bp-chart svg g[aria-label="x-axis label"] text, .bp-chart svg g[aria-label="y-axis label"] text { font-size: 17px; }
