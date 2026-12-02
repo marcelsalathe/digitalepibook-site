@@ -4,3 +4,8 @@
 .fig-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; align-items: center; font-size: 0.85rem; margin: 0.5rem 0 0.2rem; }
 .fig-legend-title { font-weight: 600; }
 .fig-legend i { display: inline-block; width: 1.4rem; height: 3px; margin-right: 0.35rem; vertical-align: middle; border-radius: 2px; }
+.ct-table { border-collapse: collapse; margin: 0.4rem 0; }
+.ct-table th, .ct-table td { padding: 0.3rem 0.6rem; text-align: center; border-bottom: 1px solid rgba(127,127,127,0.3); }
+.ct-table thead th { font-weight: 600; }
+.ct-table tbody th { text-align: left; font-weight: 600; }
+.ct-input { width: 6.5em; text-align: right; font: inherit; padding: 0.15rem 0.3rem; color: inherit; background: transparent; border: 1px solid rgba(127,127,127,0.5); border-radius: 4px; }
