@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; Modeling Infectious Diseases – Digital Epidemiology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch6.html" rel="next">
+<link href="./ch4.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e6294f8a9fdd415bba75efa9e95c64b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script defer="" data-domain="digitalepibook.com" src="https://plausible.io/js/script.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="interactive/interactive.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Digital Epidemiology</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/salathe/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://mastodon.social/%40marcelsalathe"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch5.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Modeling Infectious Diseases</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Testing &amp; Diagnostics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Epidemiological Studies</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Infectious Disease Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch5.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Modeling Infectious Diseases</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Spatial Models &amp; Network Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Digital Contact Tracing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Digital Public Health Surveillance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Digital Health Cohorts &amp; Trials</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Ethics of Digital Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-basic-sir-model" id="toc-the-basic-sir-model" class="nav-link active" data-scroll-target="#the-basic-sir-model"><span class="header-section-number">5.1</span> The basic SIR model</a></li>
+  <li><a href="#mitigating-infectious-disease-spread" id="toc-mitigating-infectious-disease-spread" class="nav-link" data-scroll-target="#mitigating-infectious-disease-spread"><span class="header-section-number">5.2</span> Mitigating infectious disease spread</a></li>
+  <li><a href="#the-seir-model" id="toc-the-seir-model" class="nav-link" data-scroll-target="#the-seir-model"><span class="header-section-number">5.3</span> The SEIR model</a></li>
+  <li><a href="#the-seirs-model" id="toc-the-seirs-model" class="nav-link" data-scroll-target="#the-seirs-model"><span class="header-section-number">5.4</span> The SEIRS model</a></li>
+  <li><a href="#open-epidemics" id="toc-open-epidemics" class="nav-link" data-scroll-target="#open-epidemics"><span class="header-section-number">5.5</span> Open epidemics</a></li>
+  <li><a href="#stochastic-models" id="toc-stochastic-models" class="nav-link" data-scroll-target="#stochastic-models"><span class="header-section-number">5.6</span> Stochastic models</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-modeling-infectious-diseases" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Modeling Infectious Diseases</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>In the past chapter, we’ve learned some of the basic concepts of disease epidemiology. As we’ve seen, there are numerous factors that can influence the emergence, the spread, and the potential control of infectious diseases. In order to understand the dynamics of infectious disease spread, we now need to turn to models, as we clearly cannot experiment with epidemiological dynamics in empirical studies.</p>
+<p>Epidemiological models have a long history. One of the first published models on infectious diseases is by the famous Swiss mathematician Daniel Bernoulli. In 1766, he published a paper on the effects of variolation against smallpox on gained life expectancy (see <span class="citation" data-cites="bernoulli2004attempt">Bernoulli and Blower (<a href="references.html#ref-bernoulli2004attempt" role="doc-biblioref">2004</a>)</span>). More than 150 years later, Ross &amp; Hudson <span class="citation" data-cites="ross1916application ross1917application">(<a href="references.html#ref-ross1916application" role="doc-biblioref">Ross 1916</a>; <a href="references.html#ref-ross1917application" role="doc-biblioref">Ross and Hudson 1917</a>)</span>, and Kermack and McKendrick <span class="citation" data-cites="kermack1927contribution">(<a href="references.html#ref-kermack1927contribution" role="doc-biblioref">Kermack and McKendrick 1927</a>)</span>, developed the foundational mathematical models of infectious disease dynamics by describing the dynamics of people moving from a susceptible (S) to an infected (I) state, and from there to either recovery or removal, i.e.&nbsp;death (R). These so-called SIR models are still the basis of an enormously rich literature on models of infectious disease dynamics. In the past few decades, such models have become increasingly complex, and have begun to be implemented using computers. Today, complex computational models simulating the entire globe including population movements between and within countries are increasingly common, but not yet widely used in public health practice. Computational models have become standard tools in practically any other prediction scenario (e.g.&nbsp;meteorology), and their widespread use in public health is but a matter of time. Indeed, the COVID-19 pandemic has substantially accelerated the use of such models in public health practice.</p>
+<p>Complex models have, by definition, numerous assumptions built in, and thus model outcomes can strongly depend on these assumptions. In addition, as opposed to meteorology, for example, infectious disease dynamics is not a purely physical process, but very much a biological process with a lot of additional psychological factors playing a critical role. Modeling the long-term dynamics of human behavior is not easy, and a key difficulty is that we often do not know the values for the model parameters. We will later see how new digital data streams can potentially help address these problems.</p>
+<p>In the following chapter, our key concern will be to develop a basic understanding of the SIR model, and variants thereof. Our goal will be to derive some key insights using these simple models.</p>
+<section id="the-basic-sir-model" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="the-basic-sir-model"><span class="header-section-number">5.1</span> The basic SIR model</h2>
+<p>The basic SIR model is a so-called compartmental model, where every individual in a population is assumed to be in one of three compartments:</p>
+<ul>
+<li><p><span class="math inline">\(S\)</span>: Susceptible individuals. These are individuals who have not been exposed to the disease yet, or have lost any immunity against it.</p></li>
+<li><p><span class="math inline">\(I\)</span>: Infected individuals. These are individuals that have been infected with the pathogen, and can transmit it to other, susceptible individuals (i.e.&nbsp;they are infectious).</p></li>
+<li><p><span class="math inline">\(R\)</span>: Recovered (or removed) individuals. These are individuals who have recovered from the disease, after having been affected. They cannot be infected anymore due to immunity. Alternatively, the individuals have died of the disease. In either case, from the perspective of disease dynamics, they haven removed from the system.</p></li>
+</ul>
+<p>Individuals can move from the <span class="math inline">\(S\)</span> compartment to the <span class="math inline">\(I\)</span> compartment, but not back. They can also move from the <span class="math inline">\(I\)</span> compartment to the <span class="math inline">\(R\)</span> compartment, but not back. The rates at which these movements between compartments occur determine the dynamics of the model.</p>
+<p>There are two other ways that individuals can enter or leave compartments. The first way is death: there is a probability of death for individuals from each compartment, independent of disease. The second way is birth, which in most cases means that individuals enter the <span class="math inline">\(S\)</span> compartment. If we ignore such births and deaths, which is a reasonable simplification for rapid outbreaks, we speak of a <em>closed</em> epidemic model. Unless specified otherwise, we will focus on closed models.</p>
+<p>Let us now look at the transitions between compartments. First, consider the rate of infection by which individuals leave the <span class="math inline">\(S\)</span> compartment and enter the <span class="math inline">\(I\)</span> compartment. We denote the number of individuals in each compartment simply as <span class="math inline">\(S\)</span>, <span class="math inline">\(I\)</span> and <span class="math inline">\(R\)</span>; the total population size is <span class="math inline">\(N = S + I + R\)</span>. For a transmission to occur, an infectious individual must get in contact with a susceptible individual and transmit the disease. Let us denote the per capita contact and disease transmission rate per unit time as <span class="math inline">\(β\)</span>. The fraction of susceptible individuals is <span class="math inline">\(\frac{S}{N}\)</span>. Thus, the total number of disease-transmitting contacts will be <span class="math inline">\(β*I*\frac{S}{N}\)</span>. Note that this assumes that contacts happen randomly, similar to a mass action model. We will later modify this assumption when looking at specific contact patterns.</p>
+<p>Next, we will consider the rate of recovery for the transition between the <span class="math inline">\(I\)</span> compartment and the <span class="math inline">\(R\)</span> compartment. Here, we denote the recovery rate per unit time as <span class="math inline">\(𝛾\)</span>. The reciprocal, <span class="math inline">\(\frac{1}{𝛾}\)</span>, corresponds to the average recovery time. The overall recoveries per time unit will be <span class="math inline">\(𝛾I\)</span>. We can now draw the compartmental model as a flow diagram shown in <a href="#fig-SIR" class="quarto-xref">Figure&nbsp;<span>5.1</span></a>.</p>
+<div id="fig-SIR" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-SIR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/SIR.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-SIR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: The basic SIR compartmental model as a flow diagram.
+</figcaption>
+</figure>
+</div>
+<p>We can transform this model into a set of ordinary differential equations (ODE) as follows:</p>
+<p><span class="math display">\[\frac{dS}{dt} = -βI\frac{S}{N}\]</span></p>
+<p><span class="math display">\[\frac{dI}{dt} = βI\frac{S}{N} - 𝛾I\]</span></p>
+<p><span class="math display">\[\frac{dR}{dt} = 𝛾I\]</span></p>
+<p>These equations follow directly from the flow diagram. We can already make a number of interesting observations. The first is that since there is no inflow into the <span class="math inline">\(S\)</span> compartment (recall that we ignore births, and deaths not related to the disease), the number of susceptible individuals will only ever decrease. The second observation is that there is no outflow from the <span class="math inline">\(R\)</span> compartment, and thus the number of recovered individuals will only ever increase. The interesting part is with respect to the <span class="math inline">\(I\)</span> compartment, which experiences both inflow and outflow. Depending on the sizes of those flows, the number of infected will increase or decrease. Indeed, it is this dynamic that gives an epidemic curve its shape. In <a href="#fig-basic-SIR" class="quarto-xref">Figure&nbsp;<span>5.2</span></a>, we can see the dynamics of an implementation of this basic SIR model in a population of <span class="math inline">\(N = 10,000\)</span>, a recovery rate of 0.1 / day (i.e.&nbsp;<span class="math inline">\(𝛾 = 0.1\)</span>), and <span class="math inline">\(β = 0.25\)</span>. For the remainder of this chapter, we will use days as our unit time.</p>
+<div id="fig-basic-SIR" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-basic-SIR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/basic_SIR.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-basic-SIR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.2: The dynamics of the basic SIR model. Note the classic shape of the epidemic curve <span class="math inline">\(I(t)\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>This simple model allows us to derive a number of key insights of infectious disease dynamics. Let’s begin by investigating the shape of the epidemic curve, <span class="math inline">\(I(t)\)</span>. We can see that in the beginning, as the outbreak is taking off, <span class="math inline">\(I(t)\)</span> is increasing exponentially. Eventually, growth starts to slow down, and around day 50, the outbreak begins to recede. We know from previous discussions that effective reproduction number R<sub>e</sub> must be greater than 1 for an outbreak to grow. We can see from the equations above that an outbreak will grow if <span class="math inline">\(\frac{dI}{dt}\)</span> is positive, i.e.&nbsp;if</p>
+<p><span class="math display">\[βI\frac{S}{N} - 𝛾I &gt; 0\]</span></p>
+<p>and therefore, with a bit of algebraic rearrangement, if</p>
+<p><span class="math display">\[\frac{β}{𝛾}  \frac{S}{N} &gt; 1\]</span></p>
+<p>Recall also that in <a href="ch4.html" class="quarto-xref"><span>Chapter 4</span></a>, we said the effective reproduction number R<sub>e</sub> is simply the basic reproduction number R<sub>0</sub> scaled by the fraction of susceptible individuals in the population:</p>
+<p><span class="math display">\[R_e = R_0 * \frac{S}{N}\]</span></p>
+<p>Combining these two, it becomes clear that</p>
+<p><span class="math display">\[R_0  = \frac{β}{𝛾}\]</span></p>
+<p>This also makes intuitive sense: As R<sub>0</sub> is the number of secondary infections from the first infected individual in an otherwise completely susceptible population, this corresponds to the infection rate per unit time (<span class="math inline">\(β\)</span>) times the number of timesteps the individual is infectious (1/𝛾). Thus, in our example above, we have <span class="math inline">\(R_0 = \frac{0.25}{0.1} = 2.5\)</span>. Over time, as the fraction of susceptibles will decrease, R<sub>e</sub> starts to decrease correspondingly. Let us investigate this further by plotting R<sub>e</sub> over the time of the outbreak. You can see in <a href="#fig-basic-SIR-Re" class="quarto-xref">Figure&nbsp;<span>5.3</span></a> that the moment when R<sub>e</sub> falls under 1 (around day 65) is the moment the outbreak begins to recede.</p>
+<p>It is worth reflecting again on this dynamical pattern. Initially, an outbreak grows because R<sub>0</sub> is larger than 1. In our example, it is 2.5, which, together with an average recovery time of 10 days (<span class="math inline">\(𝛾 = 0.1\)</span>), corresponds roughly to the initial situation of the COVID-19 pandemic in late 2019. As the outbreak progresses, there will be fewer and fewer susceptibles. Eventually, once the fraction of the susceptible population hits 40%, R<sub>e</sub> falls below 1. The outbreak is running out of susceptibles, so to speak. But that is not the end of the outbreak. As you can see in <a href="#fig-basic-SIR-Re" class="quarto-xref">Figure&nbsp;<span>5.3</span></a>, at that moment, the number of infected <span class="math inline">\(I(t)\)</span> is at its maximum value, the peak of the epidemic. This means that there is a lot of momentum in this outbreak, which will continue for quite some time, even though each individual on average infects less than one other individual. During the COVID-19 pandemic, there has often been a public misconception that once the reproduction number falls below 1, the disease will be gone. As <a href="#fig-basic-SIR-Re" class="quarto-xref">Figure&nbsp;<span>5.3</span></a> shows, nothing could be further from the truth - and this isn’t even accounting for waning immunity or new variants.</p>
+<div id="fig-basic-SIR-Re" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-basic-SIR-Re-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/basic_SIR_Re.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-basic-SIR-Re-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.3: The same outbreak as in the previous figure, but with R_e overlaid. Gridlines are omitted for visual clarity. The dashed black line shows <span class="math inline">\(R_e = 1\)</span>. The dashed blue line shows <span class="math inline">\(S = 0.4\)</span>. Note how <span class="math inline">\(S(t) = 0.4\)</span> precisely when <span class="math inline">\(R_e = 1\)</span> (gray vertical line, <span class="math inline">\(t\sim64\)</span>). Recall that this outbreak starts at <span class="math inline">\(R_0 = 2.5\)</span>, and that <span class="math inline">\(R_e = R_0*S(t)\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>We can make another interesting observation when looking at this graph. Note how <span class="math inline">\(R(t)\)</span> does not attain 1, and <span class="math inline">\(S(t)\)</span> does not attain 0. In other words, once the outbreak is over, not everyone will have been infected, and subsequently recovered - some people are still susceptible. In other words, the idea that the outbreak is running out of susceptibles doesn’t hold towards the end of the outbreak - rather, it is running out of infectious individuals. We can quantify the final epidemic size, i.e the total number of people that will have been infected once the outbreak is over. For moderately large values of <span class="math inline">\(R_0 &gt; 1\)</span>, we can approximate the final epidemic size by</p>
+<p><span class="math display">\[S(∞) = 1−e^{−R_0}\]</span></p>
+<p>We can plot this approximation, and compare it to steady state solutions of the system of differential equations using a fixed value of <span class="math inline">\(𝛾 = 0.1\)</span> (<a href="#fig-basic-SIR-final-S" class="quarto-xref">Figure&nbsp;<span>5.4</span></a>). As we can see, the approximation fails miserably for <span class="math inline">\(R_0 &lt; 1\)</span> (dashed line), as there will be no outbreaks in the model. For values of <span class="math inline">\(R_0 &gt; 1\)</span> close to 1, the approximation is rather bad, but rapidly improves as R<sub>0</sub> increases. Eventually, it will be of limited value as the final epidemic size approaches 100% anyways.</p>
+<div id="fig-basic-SIR-final-S" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-basic-SIR-final-S-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/basic_SIR_final_S.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-basic-SIR-final-S-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.4: The final epidemic size (i.e.&nbsp;<span class="math inline">\(S(∞)\)</span>) as a function of R<sub>0</sub>. Note how the approximation is useless for <span class="math inline">\(R_0 &lt; 1\)</span>.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="mitigating-infectious-disease-spread" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="mitigating-infectious-disease-spread"><span class="header-section-number">5.2</span> Mitigating infectious disease spread</h2>
+<p>Using the basic SIR model, we can now look at a number of mitigating effects on the dynamics of epidemics. We’ve discussed the most common control measures in the last chapter. All of them are designed to either reduce contacts (e.g.&nbsp;closures), to reduce the possibility of transmission given a contact (e.g.&nbsp;masks), or to reduce the duration of infectiousness (e.g.&nbsp;treatments). These effects will always impact <span class="math inline">\(β\)</span> and <span class="math inline">\(𝛾\)</span> in such a way as to reduce R<sub>0</sub>. We can therefore simplify the discussion by looking at what happens when R<sub>0</sub> is reduced.</p>
+<p>We begin by comparing two outbreaks with the same properties, but where one has a reduced value of <span class="math inline">\(β\)</span>, for example by reducing contacts. We will use the values from the basic SIR model above, comparing <span class="math inline">\(β = 0.25\)</span> (<span class="math inline">\(R_0 = 2.5\)</span>) with <span class="math inline">\(β = 0.15\)</span> (<span class="math inline">\(R_0 = 1.5\)</span>). As we can see in <a href="#fig-basic-SIR-mitigation" class="quarto-xref">Figure&nbsp;<span>5.5</span></a>, the reduction has two major effects. The first effect is to slow the outbreak, with the peak being pushed back from day 64, to day 161. This is important as it provides precious time to prepare the healthcare system for what’s coming. The second effect is arguably even more important, which is to reduce the peak of infections by a considerable amount, from 23.4% to 6.3%. This effect, colloquially referred to as “flatten the curve” during the COVID-19 pandemic, serves to keep the number of sick people under a given threshold that avoids an overburden or even collapse of the system. The figure shows a horizontal line for hospital capacity (note that the value is chosen arbitrarily for illustrative purposes), as an overwhelming of hospital capacity would have catastrophic consequences beyond the burden of the infectious disease alone. Correspondingly, many countries designed their strategies around this goal. However, it would be just as appropriate to write “system capacity”, because if large parts of the population are away from work sick, the consequences on issues like food provisioning, transportation, or education may be equally bad.</p>
+<div id="fig-basic-SIR-mitigation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-basic-SIR-mitigation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/basic_SIR_mitigation.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-basic-SIR-mitigation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.5: Mitigation effect of reducing R<sub>0</sub> from 2.5 to 1.5. The peak is delayed by 95 days, and reduced by almost 75%. Note that the value of hospital capacity was chosen arbitrarily for illustrative purposes.
+</figcaption>
+</figure>
+</div>
+<p>We are now also in a position to model the effect of vaccination. We saw earlier that infection-blocking vaccines can have a strong effect on infectious disease dynamics, and that herd immunity can be sufficiently strong to prevent an outbreak in the first place if the vaccination coverage attains at least the critical threshold <span class="math inline">\(1 - (\frac{1}{R_0}\)</span>). We can verify this by modeling the disease outbreak under different assumptions of vaccination coverages. We model vaccination coverage by moving vaccinated individuals directly from the <span class="math inline">\(S\)</span> compartment into the <span class="math inline">\(R\)</span> compartment, as they can’t be infected after vaccination. <a href="#fig-basic-SIR-vaccination" class="quarto-xref">Figure&nbsp;<span>5.6</span></a> shows that herd immunity kicks in very quickly, underlining the idea that its protective effects begin immediately once people start to vaccinate. We can further see that once the vaccination coverage reaches 60%, there is no more outbreak. This is exactly what we should expect, given that the vaccination coverage has reached the critical threshold of <span class="math inline">\(1 - (\frac{1}{R_0})\)</span> with <span class="math inline">\(R_0 = 2.5\)</span>, and thus <span class="math inline">\(R_e = 1\)</span>. It’s also worth noting the strong mitigating effect that a vaccination coverage of 30%, for example, can already have. It is comparable to reducing R<sub>0</sub> to 1.5 (see <a href="#fig-basic-SIR-Re" class="quarto-xref">Figure&nbsp;<span>5.3</span></a>), which would normally require quite substantial individual and group effort to achieve with NPIs only.</p>
+<div id="fig-basic-SIR-vaccination" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-basic-SIR-vaccination-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/basic_SIR_vaccination.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-basic-SIR-vaccination-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.6: The effect of herd immunity through vaccination with <span class="math inline">\(R_0 = 2.5\)</span>. The purple line shows that once the vaccination coverage has reached the critical threshold of 60%, it is sufficiently strong to prevent an outbreak altogether. But its effects can already be seen very clearly before.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="the-seir-model" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="the-seir-model"><span class="header-section-number">5.3</span> The SEIR model</h2>
+<p>The SIR model above is the backbone of infectious disease models - a minimalistic model that nevertheless already contains all the essential aspects of infectious diseases, and that can already provide deep insight into the dynamics of epidemic spread. In what follows, we will extend this model and modify some of the simplifying assumptions that implicitly went into the development of the SIR model.</p>
+<p>Our first modification concerns the assumption that infected means infectious. In the SIR model, we make a distinction between these two states: once an individual is infected, it is immediately infectious. We know however that this is generally not true. Once an infection establishes itself in a host, it needs some time to get to the stage where it is strong enough to be passed on to the next host. We learned above that we denote the period between getting infected, and becoming infectious, the latent period. In the modeling literature, hosts that are in the latent period are <strong>exposed</strong>, rather than infectious, and we can take that into account by adding a corresponding <span class="math inline">\(E\)</span> compartment to the model. We also need to consider the transition from the <span class="math inline">\(E\)</span> compartment to the <span class="math inline">\(I\)</span> compartment, which we can model with an latency parameter <span class="math inline">\(\sigma\)</span>. The reciprocal, <span class="math inline">\(\frac{1}{\sigma}\)</span>, corresponds to the average latent period.</p>
+<p>We can then adjust our flow diagram in the following way:</p>
+<div id="fig-SEIR" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-SEIR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/SEIR.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-SEIR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.7: The basic SEIR compartmental model as a flow diagram. Note that we renamed the <span class="math inline">\(I\)</span> compartment from “Infected” to “Infectious”, as that is now a more appropriate terminology (exposed individuals are also infected, but not infectious).
+</figcaption>
+</figure>
+</div>
+<p>which leads to the following equations:</p>
+<p><span class="math display">\[\frac{dS}{dt} = -βI\frac{S}{N}\]</span></p>
+<p><span class="math display">\[\frac{dE}{dt} = βI\frac{S}{N} - \sigma E\]</span></p>
+<p><span class="math display">\[\frac{dI}{dt} = \sigma E - 𝛾I\]</span></p>
+<p><span class="math display">\[\frac{dR}{dt} = 𝛾I\]</span></p>
+<p>We can now implement this model based on the previous SIR model. Let us start with the assumption of an exceedingly high incubation rate <span class="math inline">\(\sigma = 100\)</span> such that the average incubation period, <span class="math inline">\(\frac{1}{\sigma}\)</span>, is practically 0, i.e.&nbsp;exposed individuals will immediately become infectious. This should recreate the same dynamics as the SIR model, which is indeed the case (<a href="#fig-basic-SEIR-sigma100" class="quarto-xref">Figure&nbsp;<span>5.8</span></a>):</p>
+<div id="fig-basic-SEIR-sigma100" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-basic-SEIR-sigma100-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/basic_SEIR_sigma100.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-basic-SEIR-sigma100-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.8: The dynamics of the SEIR model. With <span class="math inline">\(\sigma = 100\)</span>, we recover the dynamics of the SIR model.
+</figcaption>
+</figure>
+</div>
+<p>Let’s now assume a more realistic incubation period and set <span class="math inline">\(\sigma = 0.2\)</span>. The immediate effect is that the outbreak will now take longer to unfold, due to this additional delay in the <span class="math inline">\(E\)</span> compartment, and we thus need to increase the time on the x-axis in <a href="#fig-basic-SEIR" class="quarto-xref">Figure&nbsp;<span>5.9</span></a>:</p>
+<div id="fig-basic-SEIR" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-basic-SEIR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/basic_SEIR.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-basic-SEIR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.9: The dynamics of the SEIR model. With <span class="math inline">\(\sigma = 0.2\)</span>, notice how the epidemic peak has now shifted to around day 125.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="the-seirs-model" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="the-seirs-model"><span class="header-section-number">5.4</span> The SEIRS model</h2>
+<p>We will now extend the model one step further by taking into account that immunity may not last forever. <em>Waning immunity</em> is a common phenomenon, as everyone who gets reinfected by the many common cold viruses can attest to. Indeed, the COVID-19 pandemic has highlighted this phenomenon to the great frustration of practically everyone, and it is now known that immunity against seasonal coronaviruses is short-lasting <span class="citation" data-cites="edridge2020seasonal">(<a href="references.html#ref-edridge2020seasonal" role="doc-biblioref"><span class="nocase">Edridge et al.</span> 2020</a>)</span>.</p>
+<p>Waning immunity can be implemented by adding a waning immunity rate <span class="math inline">\(ω\)</span> at which individuals in the <span class="math inline">\(R\)</span> compartment transition back to the <span class="math inline">\(S\)</span> compartments, as shown in <a href="#fig-SEIRS" class="quarto-xref">Figure&nbsp;<span>5.10</span></a>:</p>
+<div id="fig-SEIRS" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-SEIRS-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/SEIRS.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-SEIRS-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.10: The SEIRS compartmental model as a flow diagram.
+</figcaption>
+</figure>
+</div>
+<p>This flow diagrams leads to the modified ODE:</p>
+<p><span class="math display">\[\frac{dS}{dt} = ωR - βI\frac{S}{N}\]</span></p>
+<p><span class="math display">\[\frac{dE}{dt} = βI\frac{S}{N} - \sigma E\]</span></p>
+<p><span class="math display">\[\frac{dI}{dt} = \sigma E - 𝛾I\]</span></p>
+<p><span class="math display">\[\frac{dR}{dt} = 𝛾I - ωR\]</span></p>
+<p>Data on waning immunity from coronaviruses suggests that reinfection occurs frequently 12 months after infection <span class="citation" data-cites="edridge2020seasonal">(<a href="references.html#ref-edridge2020seasonal" role="doc-biblioref"><span class="nocase">Edridge et al.</span> 2020</a>)</span>. When we set <span class="math inline">\(ω\)</span>, whose reciprocal value corresponds to the average duration of immunity, to <span class="math inline">\(\frac{1}{365}\)</span>, we obtain the dynamics shown in <a href="#fig-basic-SEIRS" class="quarto-xref">Figure&nbsp;<span>5.11</span></a>:</p>
+<div id="fig-basic-SEIRS" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-basic-SEIRS-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/basic_SEIRS.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-basic-SEIRS-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.11: The dynamics of the SEIRS model with <span class="math inline">\(β = 0.25\)</span>, <span class="math inline">\(𝛾 = 0.1\)</span>, <span class="math inline">\(\sigma = 0.2\)</span>, and <span class="math inline">\(ω = \frac{1}{365}\)</span>. We can observe multiple epidemic peaks.
+</figcaption>
+</figure>
+</div>
+<p>As we can see, the number of susceptibles starts to grow slowly after the initial wave. Once it reaches a certain size, there is again enough “fuel” for a peak to occur. Because there are fewer susceptibles than at the beginning, the peak will be smaller, and run out of steam quicker. The system will eventually reach a stable state which it attains through a damped oscillation. An important insight becomes more clearly visible when we plot the system using a logarithmic y-axis (<a href="#fig-basic-SEIRS-log" class="quarto-xref">Figure&nbsp;<span>5.12</span></a>):</p>
+<div id="fig-basic-SEIRS-log" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-basic-SEIRS-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/basic_SEIRS_log.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-basic-SEIRS-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.12: The dynamics of the SEIRS model plotted with a logarithmic y-axis.
+</figcaption>
+</figure>
+</div>
+<p>It is clearly visible here that the steady state of <span class="math inline">\(I(t)\)</span> will not be 0, but around 0.01. In other words, the SEIRS model leads to a situation where the infection will remain endemic at around 1% of the population. This is a new phenomenon that we have not observed yet in the other models. The key difference is that there is a process that generates new susceptibles. In the case of the SEIRS model, the process is the waning of immunity. In practice, there can be different reasons why immunity wanes, but by and large, it is either because the immune system loses memory, or because new variants of the pathogen manage to escape recognition.</p>
+<p>Another major source of new susceptibles are newborns. So far, we have looked at closed epidemics, meaning that we ignored births and deaths. In the next section, we will investigate what happens when we take these demographic processes into account.</p>
+</section>
+<section id="open-epidemics" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="open-epidemics"><span class="header-section-number">5.5</span> Open epidemics</h2>
+<p>Births are a major source of susceptible individuals. To understand its effect on disease dynamics, we will now look at the dynamics of a measles-like pathogen. Since a measles infection provides lifelong-immunity, we can ignore waning immunity, and adjust our SEIR model by introducing births and deaths in such a way as to keep the population size constant, which will make the model easier. Let’s define a birth and death rate <span class="math inline">\(μ\)</span>, such that the number of births per unit time is <span class="math inline">\(μN\)</span>, and the number of deaths per compartment is <span class="math inline">\(μS\)</span>, <span class="math inline">\(μE\)</span>, <span class="math inline">\(μI\)</span>, and <span class="math inline">\(μR\)</span> (<a href="#fig-openmodel" class="quarto-xref">Figure&nbsp;<span>5.13</span></a>). Because <span class="math inline">\(N = S + E + I + R\)</span>, births and deaths are quantitatively equal, and the population size will remain constant. Note that the death rate is the same in all compartments; in other words, we are ignoring disease-induced deaths.</p>
+<div id="fig-openmodel" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-openmodel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/openmodel.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-openmodel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.13: Flow diagram of the open SEIR model.
+</figcaption>
+</figure>
+</div>
+<p>To see the dynamics, we’ll parametrize the model with values from the measles, where we assume a latent period of 8 days, and an infectious period of 5 days, with <span class="math inline">\(R_0 = 20\)</span>. We further assume an average life span of 50 years. To hone our modeling skills, we will this time choose years as our unit of time. Thus, <span class="math inline">\(𝛾 = \frac{365}{5}\)</span>, <span class="math inline">\(β = 20 * \frac{365}{5}\)</span>, <span class="math inline">\(\sigma = \frac{365}{8}\)</span>, and <span class="math inline">\(μ = \frac{1}{50}\)</span>. When starting with <span class="math inline">\(R(0) = 96\%\)</span> and <span class="math inline">\(I(0) = 0.1\%\)</span> (chosen for visibility purposes), we will obtain the dynamics shown in <a href="#fig-open-SEIR" class="quarto-xref">Figure&nbsp;<span>5.14</span></a>. Our ODEs as thus as follows:</p>
+<p><span class="math display">\[\frac{dS}{dt} = μN - βI\frac{S}{N} - μS\]</span></p>
+<p><span class="math display">\[\frac{dE}{dt} = βI\frac{S}{N} - \sigma E - μE\]</span></p>
+<p><span class="math display">\[\frac{dI}{dt} = \sigma E - 𝛾I - μI\]</span></p>
+<p><span class="math display">\[\frac{dR}{dt} = 𝛾I - μR\]</span></p>
+<div id="fig-open-SEIR" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-open-SEIR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/open_SEIR.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-open-SEIR-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.14: Cycling dynamics of <span class="math inline">\(I(t)\)</span> in an open SEIR model.
+</figcaption>
+</figure>
+</div>
+<p>Note that in the paragraph above, we have continued with the finding from the SIR model that <span class="math inline">\(R_0 = \frac{β}{𝛾}\)</span>. We would need to adjust this formula to take into account <span class="math inline">\(μ\)</span>, but the effect of <span class="math inline">\(μ\)</span> on <span class="math inline">\(R_0\)</span> for diseases with short latent and infectious periods (relative to life expectancy) is negligible.</p>
+<p>We can once again see damped oscillations, which suggests that the system eventually reaches a steady state. This is clearly not what happens in reality for a measles-like pathogen (see <a href="ch4.html#fig-measles-london" class="quarto-xref">Figure&nbsp;<span>4.10</span></a>), and we are therefore left with having to identify the forces that can maintain oscillations in the long run. One of those forces is <strong>seasonality</strong>, which refers to the fact that the rate of disease transmission can depend on the season, for example because there are more contacts indoors during the cold season. Seasonal effects are well described in many diseases <span class="citation" data-cites="altizer2006seasonality">(<a href="references.html#ref-altizer2006seasonality" role="doc-biblioref">Altizer et al. 2006</a>)</span>, including those transmitted by vectors which can depend on the seasonal life cycles of the vectors, or of waterborne diseases which may depend on seasonal rainfalls.</p>
+<p>We can adjust the model by making <span class="math inline">\(β\)</span> seasonally oscillating. To do this, we introduce a seasonal factor, <span class="math inline">\(β_S\)</span>, and replace <span class="math inline">\(β\)</span> with <span class="math inline">\(β (1 + β_S\ cos(2πt))\)</span>. The two equations containing the term <span class="math inline">\(β\)</span> will thus become</p>
+<p><span class="math display">\[\frac{dS}{dt} = μN - β(1 + β_S\ cos(2πt))I\frac{S}{N} - μS\]</span></p>
+<p><span class="math display">\[\frac{dE}{dt} = β(1 + β_S\ cos(2πt))I\frac{S}{N} - \sigma E - μE\]</span></p>
+<p>The results of this seasonal adjustment (with <span class="math inline">\(β_S = 0.05\)</span>) is shown in <a href="#fig-open-SEIR-seasonal" class="quarto-xref">Figure&nbsp;<span>5.15</span></a>.</p>
+<div id="fig-open-SEIR-seasonal" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-open-SEIR-seasonal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/open_SEIR_seasonal.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-open-SEIR-seasonal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.15: Cycling dynamics of <span class="math inline">\(I(t)\)</span> in an open SEIR model with seasonal forcing.
+</figcaption>
+</figure>
+</div>
+<p>We can now see the emergence of (yearly) minor and major outbreaks in line with the data (<a href="#fig-measles-cases" class="quarto-xref">Figure&nbsp;<span>5.16</span></a>) from the pre-vaccine era, and the dampening effect has disappeared.</p>
+<div id="fig-measles-cases" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-measles-cases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/measles_cases.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-measles-cases-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.16: Cycling dynamics of measles in the UK pre-vaccine era<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>
+</figcaption>
+</figure>
+</div>
+<p>The mathematical analysis of these systems is of great interest to the field of infectious disease models, but beyond the scope of this book. The interested reader is referred to excellent texts such as those by Bjørnstad<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>, Vynnycky &amp; White<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>, or Keeling &amp; Rohani<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>.</p>
+<p>Another force that can maintain oscillations in the long run is <strong>stochasticity</strong>. Indeed, so far in this chapter, we have looked exclusively at deterministic models. It is time to consider a major force in infectious disease dynamics: random chance.</p>
+</section>
+<section id="stochastic-models" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="stochastic-models"><span class="header-section-number">5.6</span> Stochastic models</h2>
+<p>Stochastic models are models that take into account random processes. Our previous models are all deterministic: once the initial conditions are set, the model will behave in the exact same manner every single time it is run. A benefit of these deterministic models is that they are mathematically tractable, which makes them amenable to further analysis. However, in reality, random processes can play a very large role in shaping the dynamics of a system.</p>
+<p>Consider the following simple example. Let’s say we are looking at the early dynamics of a disease outbreak with <span class="math inline">\(R_0 = 1.5\)</span>. The prediction of the deterministic model is clear: this outbreak will always grow, because <span class="math inline">\(R_0 &gt; 1\)</span>. However, a stochastic model could for example implement disease transmission as a random process with probabilities. It is entirely possible that the first infected individual would fail to infect other individuals, simply due to random chance, in the same way that you could flip a coin three times, and the number of heads could be 0, even though the deterministic prediction is 1.5. If we simulate the dynamics of a disease outbreak in a stochastic way, each simulation run will look different, and some will even produce dynamics - such as a stochastic die-out early on - that we would never observe in a deterministic model.</p>
+<p>There are many ways to implement stochastic models. For systems of equations with known transition rates between states (as is the case for our model here), one of the most commonly applied algorithms to model the system stochastically is the Gillespie algorithm. The Gillespie algorithm works by setting up the states of a system, and then modeling the next event (i.e.&nbsp;a change in the states) to happen. When we do this iteratively, we can track the states of a system over time. In our case, if we model for example an SEIR system, the states we are interested in are <span class="math inline">\(S\)</span>, <span class="math inline">\(E\)</span>, <span class="math inline">\(I\)</span>, and <span class="math inline">\(R\)</span>, which each corresponds to a number of individuals in each state. Thus, the compartments of our models so far nicely map onto states.</p>
+<p>There are a number of ways to implement the Gillespie algorithm. In its most basic form, we calculate a waiting time until the next transition occurs, which we can randomly draw from an exponential distribution with a rate parameter equal to the sum of all transition rates (see <a href="#tbl-transition-rates" class="quarto-xref">Table&nbsp;<span>5.1</span></a>). If we have four states <span class="math inline">\(S\)</span>, <span class="math inline">\(E\)</span>, <span class="math inline">\(I\)</span>, and <span class="math inline">\(R\)</span>, we have eight transitions and their corresponding rates: for an increase in <span class="math inline">\(I\)</span>, for a decrease in <span class="math inline">\(I\)</span>, for an increase in <span class="math inline">\(E\)</span>, for a decrease in <span class="math inline">\(E\)</span>, etc.</p>
+<div id="tbl-transition-rates" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-transition-rates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.1: Transition and rates for the implementation of the Gillespie algorithm of the open SEIR model.
+</figcaption>
+<div aria-describedby="tbl-transition-rates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Transition</th>
+<th style="text-align: center;">Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(S → S + 1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(μN\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(S → S - 1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(βI\frac{S}{N} + μS\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(E → E + 1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(βI\frac{S}{N}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(E → E - 1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\sigma E + μE\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(I → I + 1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\sigma E\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(I → I - 1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(𝛾I + μI\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(R → R + 1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(𝛾I\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span class="math inline">\(R → R - 1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(μR\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>At each timestep, we recalculate the value for these rates (as the value of the states may have changed), and we then choose one of the transitions randomly, weighted by their rates. We can make a visual argument by adding up all the rates on a line, where the length of the line corresponds to the sum of all rates. A random transition is chosen by drawing a random value, sampled uniformly from the line (<a href="#fig-rates" class="quarto-xref">Figure&nbsp;<span>5.17</span></a>).</p>
+<div id="fig-rates" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/rates.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.17: All eight rates of <a href="#tbl-transition-rates" class="quarto-xref">Table&nbsp;<span>5.1</span></a> added up on a line. A random value sampled uniformly (dice) specifies the next transition, <span class="math inline">\(R → R + 1\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>Because stochastic simulations can be quite slow, other methods of implementing the Gillespie algorithm have been developed. One of the most efficient methods is called “tau leaping”. This method uses a fixed time step, <span class="math inline">\(\tau\)</span>, and then determines the number of state transitions by sampling from a Poisson distribution with a mean of the product of <span class="math inline">\(\tau\)</span> and the rate at which a transition occurs.</p>
+<p>Implementing the Gillespie algorithm with <span class="math inline">\(N = 10,000\)</span>, and values chosen for the open SEIR epidemic of a measles-like pathogen as shown in <a href="#fig-open-SEIR" class="quarto-xref">Figure&nbsp;<span>5.14</span></a>, we get the following dynamics:</p>
+<div id="fig-open-SEIR-stochastic-gillespie-10000-solo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-open-SEIR-stochastic-gillespie-10000-solo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/open_SEIR_stochastic_gillespie_10000_solo.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-open-SEIR-stochastic-gillespie-10000-solo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.18: <span class="math inline">\(I(t)\)</span> in a stochastic, open SEIR model with <span class="math inline">\(N=10,000\)</span>, with <span class="math inline">\(I(0) = 0.1\%\)</span> and <span class="math inline">\(R(0) = 96\%\)</span>, and otherwise the same parameters as the deterministic model shown in <a href="#fig-open-SEIR" class="quarto-xref">Figure&nbsp;<span>5.14</span></a>.
+</figcaption>
+</figure>
+</div>
+<p>This clearly doesn’t look anything like the results from the deterministic model shown in <a href="#fig-open-SEIR" class="quarto-xref">Figure&nbsp;<span>5.14</span></a>. However, as we noted above, because each simulation run has stochastic elements, each run will look different. We will thus run 20 independent simulations, and plot the results in <a href="#fig-open-SEIR-stochastic-gillespie-10000" class="quarto-xref">Figure&nbsp;<span>5.19</span></a> with reduced opacity to see all lines.</p>
+<div id="fig-open-SEIR-stochastic-gillespie-10000" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-open-SEIR-stochastic-gillespie-10000-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/open_SEIR_stochastic_gillespie_10000.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-open-SEIR-stochastic-gillespie-10000-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.19: <span class="math inline">\(I(t)\)</span> of 20 independent simulation runs of the open SEIR model with <span class="math inline">\(N=10,000\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>We can see that the epidemic dies out in all simulation runs before even the first year ends. It is instructive to reflect on what is happening here. A key aspect of Gillespie’s algorithm is that states are modeled discretely, not continuously, as they are in ODEs. The states are actual numbers of individuals, and can increase or decrease by 1 per timestep. In this simulation, we start with <span class="math inline">\(I(0) = 0.1\%\)</span>, i.e with 10 infected individuals, and with <span class="math inline">\(R(0) = 96\%\)</span>, i.e.&nbsp;with 9’600 recovered individuals. In this regime, the downward trend of <span class="math inline">\(I(t)\)</span> is strong, as the results from the deterministic models (<a href="#fig-open-SEIR-stochastic-gillespie-10000" class="quarto-xref">Figure&nbsp;<span>5.19</span></a>) show. The same is true for <span class="math inline">\(E(t)\)</span>, even though we don’t show it in the plots. The result from the deterministic model shows that <span class="math inline">\(I(t)\)</span> gets very close to 0 before it reverses direction. For a continuous-state model, this is not a problem, as the states can reduce to levels far below <span class="math inline">\(N=1\)</span> before increasing again. Indeed, the minimum value of <span class="math inline">\(I(t)\)</span> in the model shown in <a href="#fig-open-SEIR" class="quarto-xref">Figure&nbsp;<span>5.14</span></a> is 0.000016. In a model with discrete states, however, it is not possible to go below one individual, and once all exposed or infectious individuals are lost, the epidemic is over.</p>
+<p>The reason is that the population size in our example, <span class="math inline">\(N=10,000\)</span>, is too small. An <span class="math inline">\(I(0) = 0.1\%\)</span> corresponds to 10 individuals, which we can lose rapidly in a strong downward trend, as we can see in <a href="#fig-open-SEIR-stochastic-gillespie-10000" class="quarto-xref">Figure&nbsp;<span>5.19</span></a>. Thus, our next attempt is to increase the population size to <span class="math inline">\(N=100,000\)</span>, keeping the same fractions of <span class="math inline">\(I(0) = 0.1\%\)</span> and <span class="math inline">\(R(0) = 96\%\)</span> (<a href="#fig-open-SEIR-stochastic-gillespie-100000" class="quarto-xref">Figure&nbsp;<span>5.20</span></a>).</p>
+<div id="fig-open-SEIR-stochastic-gillespie-100000" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-open-SEIR-stochastic-gillespie-100000-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/open_SEIR_stochastic_gillespie_100000.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-open-SEIR-stochastic-gillespie-100000-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.20: <span class="math inline">\(I(t)\)</span> of 20 independent simulation runs of the open SEIR model with <span class="math inline">\(N=100,000\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>We can see that the situation improves somewhat. Starting from 100 infectious individuals, most simulation runs can still not avoid the extinction of all infected states, even though two runs show post-initial peaks that then die off around years 3 and 5. We will now go one step further, and increase our population size to <span class="math inline">\(N=1,000,000\)</span> (<a href="#fig-open-SEIR-stochastic-gillespie" class="quarto-xref">Figure&nbsp;<span>5.21</span></a>).</p>
+<div id="fig-open-SEIR-stochastic-gillespie" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-open-SEIR-stochastic-gillespie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/open_SEIR_stochastic_gillespie.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-open-SEIR-stochastic-gillespie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.21: <span class="math inline">\(I(t)\)</span> of 20 independent simulation runs of the open SEIR model with <span class="math inline">\(N=1,000,000\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>At this population size, about half of the simulation runs don’t go to extinction within 15 years, and indeed show non-damping oscillations, corroborating our earlier notion that stochasticity is a force that can maintain them. This is our encounter with the concept of the critical community size, which we introduced earlier as the size of the population above which a disease will avoid local extinction as it doesn’t run out of susceptible individuals to infect. Also note that while the 20 simulation runs in <a href="#fig-open-SEIR-stochastic-gillespie" class="quarto-xref">Figure&nbsp;<span>5.21</span></a> are largely similar in the first wave in year 2, they will increasingly differ from each other due to the cumulative effects of stochasticity.</p>
+<p>We can go even further and increase the population size to <span class="math inline">\(N=20,000,000\)</span>, or even beyond (if you want to run this on your machine, you will need to implement the tau-leap version of the Gillespie algorithm). In <a href="#fig-open-SEIR-stochastic-gillespie-20M" class="quarto-xref">Figure&nbsp;<span>5.22</span></a>, we can see that the differences in simulation runs become rather small, due to the law of large numbers (i.e.&nbsp;the effects of stochasticity will begin to average out). We can also observe that the dynamics are beginning to be very similar to those of the deterministic model.</p>
+<div id="fig-open-SEIR-stochastic-gillespie-20M" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-open-SEIR-stochastic-gillespie-20M-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch5/open_SEIR_stochastic_gillespie_20000000.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-open-SEIR-stochastic-gillespie-20M-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.22: <span class="math inline">\(I(t)\)</span> of 20 independent simulation runs of the open SEIR model with <span class="math inline">\(N=20,000,000\)</span>. We can see that the dynamics are beginning to be very similar to those of the deterministic model shown in <a href="#fig-open-SEIR" class="quarto-xref">Figure&nbsp;<span>5.14</span></a>.
+</figcaption>
+</figure>
+</div>
+<p>We thus see that for this particular model and parameter values, stochasticity can maintain sizeable oscillations when it is intermediate. Too much stochasticity (i.e.&nbsp;small population size) and the disease will go to extinction. Too little stochasticity (i.e.&nbsp;very large population size) and the dynamics will approach those of the deterministic model, which cannot maintain oscillations in the long run.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-altizer2006seasonality" class="csl-entry" role="listitem">
+Altizer, Sonia, Andrew Dobson, Parviez Hosseini, Peter Hudson, Mercedes Pascual, and Pejman Rohani. 2006. <span>“Seasonality and the Dynamics of Infectious Diseases.”</span> <em>Ecology Letters</em> 9 (4): 467–84.
+</div>
+<div id="ref-bernoulli2004attempt" class="csl-entry" role="listitem">
+Bernoulli, Daniel, and Sally Blower. 2004. <span>“An Attempt at a New Analysis of the Mortality Caused by Smallpox and of the Advantages of Inoculation to Prevent It.”</span> <em>Reviews in Medical Virology</em> 14 (5): 275.
+</div>
+<div id="ref-edridge2020seasonal" class="csl-entry" role="listitem">
+<span class="nocase">Edridge, Arthur WD, Joanna Kaczorowska, Alexis CR Hoste, et al.</span> 2020. <span>“Seasonal Coronavirus Protective Immunity Is Short-Lasting.”</span> <em>Nature Medicine</em> 26 (11): 1691–93.
+</div>
+<div id="ref-kermack1927contribution" class="csl-entry" role="listitem">
+Kermack, William Ogilvy, and Anderson G McKendrick. 1927. <span>“A Contribution to the Mathematical Theory of Epidemics.”</span> <em>Proceedings of the Royal Society of London. Series A, Containing Papers of a Mathematical and Physical Character</em> 115 (772): 700–721.
+</div>
+<div id="ref-ross1916application" class="csl-entry" role="listitem">
+Ross, Ronald. 1916. <span>“An Application of the Theory of Probabilities to the Study of a Priori Pathometry.—Part i.”</span> <em>Proceedings of the Royal Society of London. Series A, Containing Papers of a Mathematical and Physical Character</em> 92 (638): 204–30.
+</div>
+<div id="ref-ross1917application" class="csl-entry" role="listitem">
+Ross, Ronald, and Hilda P Hudson. 1917. <span>“An Application of the Theory of Probabilities to the Study of a Priori Pathometry.—Part Iii.”</span> <em>Proceedings of the Royal Society of London. Series A, Containing Papers of a Mathematical and Physical Character</em> 93 (650): 225–40.
+</div>
+</div>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><a href="https://math.mcmaster.ca/~bolker/measdata/ewmeas.dat">Data source</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="https://www.amazon.com/Epidemics-Models-Data-Using-Use/dp/3031120558/">https://www.amazon.com/Epidemics-Models-Data-Using-Use/dp/3031120558/</a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="https://www.amazon.com/Introduction-Infectious-Disease-Modelling/dp/0198565763">https://www.amazon.com/Introduction-Infectious-Disease-Modelling/dp/0198565763</a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><a href="https://www.amazon.com/Modeling-Infectious-Diseases-Humans-Animals/dp/0691116172">https://www.amazon.com/Modeling-Infectious-Diseases-Humans-Animals/dp/0691116172</a><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch4.html" class="pagination-link" aria-label="Infectious Disease Epidemiology">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Infectious Disease Epidemiology</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch6.html" class="pagination-link" aria-label="Spatial Models &amp; Network Models">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Spatial Models &amp; Network Models</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2024, Marcel Salathé. All Rights Reserved.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

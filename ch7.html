@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Digital Contact Tracing – Digital Epidemiology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch8.html" rel="next">
+<link href="./ch6.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e6294f8a9fdd415bba75efa9e95c64b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script defer="" data-domain="digitalepibook.com" src="https://plausible.io/js/script.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="interactive/interactive.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Digital Epidemiology</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/salathe/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://mastodon.social/%40marcelsalathe"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch7.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Digital Contact Tracing</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Testing &amp; Diagnostics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Epidemiological Studies</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Infectious Disease Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Modeling Infectious Diseases</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Spatial Models &amp; Network Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch7.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Digital Contact Tracing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Digital Public Health Surveillance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Digital Health Cohorts &amp; Trials</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Ethics of Digital Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#conventional-contact-tracing" id="toc-conventional-contact-tracing" class="nav-link active" data-scroll-target="#conventional-contact-tracing"><span class="header-section-number">7.1</span> Conventional contact tracing</a></li>
+  <li><a href="#digital-contact-tracing" id="toc-digital-contact-tracing" class="nav-link" data-scroll-target="#digital-contact-tracing"><span class="header-section-number">7.2</span> Digital contact tracing</a></li>
+  <li><a href="#privacy-preserving-protocols" id="toc-privacy-preserving-protocols" class="nav-link" data-scroll-target="#privacy-preserving-protocols"><span class="header-section-number">7.3</span> Privacy-preserving protocols</a></li>
+  <li><a href="#from-proximity-tracing-to-presence-tracing" id="toc-from-proximity-tracing-to-presence-tracing" class="nav-link" data-scroll-target="#from-proximity-tracing-to-presence-tracing"><span class="header-section-number">7.4</span> From proximity tracing to presence tracing</a></li>
+  <li><a href="#implementations-of-digital-contact-tracing" id="toc-implementations-of-digital-contact-tracing" class="nav-link" data-scroll-target="#implementations-of-digital-contact-tracing"><span class="header-section-number">7.5</span> Implementations of digital contact tracing</a></li>
+  <li><a href="#effectiveness-of-digital-contact-tracing" id="toc-effectiveness-of-digital-contact-tracing" class="nav-link" data-scroll-target="#effectiveness-of-digital-contact-tracing"><span class="header-section-number">7.6</span> Effectiveness of digital contact tracing</a></li>
+  <li><a href="#the-future-of-digital-contact-tracing" id="toc-the-future-of-digital-contact-tracing" class="nav-link" data-scroll-target="#the-future-of-digital-contact-tracing"><span class="header-section-number">7.7</span> The future of digital contact tracing</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-digital-contact-tracing" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Digital Contact Tracing</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>While we have mentioned digital aspects of epidemiology in passing before, in this and the following chapters, we will start to look at <strong>digital epidemiology approaches</strong> in more detail. Before we do that, it might be worthwhile to develop a workable definition of digital epidemiology. We should note at the outset that there is not yet a commonly accepted definition of digital epidemiology <span class="citation" data-cites="salathe2018digital">(<a href="references.html#ref-salathe2018digital" role="doc-biblioref">Salathé 2018</a>)</span>. For that, the field is still too young.</p>
+<p>In the past chapters, we’ve learned many of the key basics of epidemiology. What exactly can digital bring to the field? The shift from mechanical and analogue technology to digital technology has in large parts been brought about by computers. Indeed, computers play a major role in epidemiology. The term <em>computational epidemiology</em> is mostly used in the context of computational models, such as those that we used in <a href="ch5.html" class="quarto-xref"><span>Chapter 5</span></a> and <a href="ch6.html" class="quarto-xref"><span>Chapter 6</span></a>. This makes sense, because computation refers to the calculation process, which is what these models ultimately represent: sophisticated calculations of mathematical models. When using the term digital, however, I mostly refer to the nature of data, which exists in digital format. It is the digital nature of the data that makes them amenable to further computational analysis.</p>
+<p>A first step would thus be to define digital epidemiology as epidemiology with digital data. However, that doesn’t quite sound right - some day, almost all data will be digital, and therefore, with this definition, we would eventually end up with good old epidemiology again, just with digital data. We thus need a better definition. One of the exciting things about digital data is that it is comparatively easy to produce, obtain, and analyze. Before the digital revolution, all epidemiological data had to be collected somewhere, by someone. The digital revolution, with its portable computers, mobile phones, and the internet, has led to a world where millions or even billions of people are producing and sharing digital data that are potentially useful for epidemiology on a daily basis. Consider, for example, social media data. The amount of data that is produced daily is staggering, given that over 5 billion people are now connected to the internet<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, many using social media. Some of this data can be used for epidemiological purposes, as we will see later (this is once again a good moment to remind ourselves that we will look into the ethical dimension of all of this as well in a dedicated chapter). With the rise of the mobile internet and social media, researchers began using a lot of data sources in creative ways for the purpose of doing epidemiology, even though the data were never generated for that purpose. Some years ago, this led me to offer a definition of digital epidemiology as “​​epidemiology that uses data that was generated outside the public health system, i.e.&nbsp;with data that was not generated with the primary purpose of doing epidemiology”<span class="citation" data-cites="salathe2018digital">(<a href="references.html#ref-salathe2018digital" role="doc-biblioref">Salathé 2018</a>)</span>.</p>
+<p>While I still find this definition appealing, the COVID-19 pandemic has brought digital epidemiology to the forefront, with a particular use case that we will discuss in this chapter: digital contact tracing. Digital contact tracing during the pandemic has undoubtedly been the greatest roll-out of digital epidemiology technology in the young history of the field. One would be hard-pressed to argue that digital contact tracing was based on data that was not generated with the primary purpose of doing epidemiology. To begin with, digital contact tracing - at least the privacy-preserving kind that ultimately made it into the operating systems of Apple and Google under the name “Exposure Notification” - hardly produced any data at all. Secondly, and more importantly, digital contact tracing was very much developed with the primary purpose of doing epidemiology in mind.</p>
+<p>If I were to offer a more accurate definition, then, it would be the following: <em>digital epidemiology is epidemiology that is enabled by the tools and data sources of the digital age.</em> The digital age refers to our time when computer technology is in widespread use. This definition includes both the digital data sources as well as the tools - such as mobile phones - that generate and utilize much of this data, and it does not ask whether the original purpose of the creation of the data and the tools was doing epidemiology or something else. This definition encompasses both social media analysis as well as digital contact tracing, but excludes the traditional approaches of epidemiology that can be done without any of the tools and data sources of the digital age, or where computers are essentially used by the study team only.</p>
+<p>We’ll have to see if this definition stands the test of time, but for the purpose of this book, it is certainly a definition we can work with going forward.</p>
+<section id="conventional-contact-tracing" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="conventional-contact-tracing"><span class="header-section-number">7.1</span> Conventional contact tracing</h2>
+<p>Before we get to digital contact tracing, we need to understand in more detail how conventional - i.e.&nbsp;non-digital, or manual - contact tracing works. Contact tracing is a tried and tested methodology in public health. Its ultimate goal is to stop future transmission chains, and thereby help to mitigate an outbreak, or stop it altogether. As we’ve seen earlier, an outbreak continues when infected individuals can pass on the infection to others, who then pass it on to others, and so on. We can use our contact network terminology from earlier to think about the effect of contact tracing. The contacts between individuals - i.e.&nbsp;the edges between the nodes in a contact network - are the substrate (or the roads) on which an infectious agent can move through the network. Using the metaphor of roads, we can say that contact tracing aims to turn nodes into dead ends.</p>
+<p>The first step of contact tracing is to identify infected individuals. This is typically done through testing, although symptomatic identification may also be a possibility. Once an infected individual - the <em>index case</em> - has been identified, contact tracing aims to find the individuals who have been in contact with the index case. Here, as elsewhere, the definition of the contact will depend on the transmission mode of the disease in question. Note that we are only interested in contacts that may have been infected by the index case. Thus, there are two conditions for an individual to be the contact of an index case: 1) there must have been a contact with the index case, and 2) the contact must have occurred during the infectious period of the index case. If both conditions are met, then there is a possibility that the index case has passed on the infection to the contact. From the perspective of infection control, when a contact is identified, it is already “too late” for the contact in most cases (but note that there may be post-exposure prophylaxis): the transmission has already occurred, if it has occurred at all. The main goal of contact tracing is to prevent further transmissions from the contacts as the source of the infection by quarantining the contacts (<a href="#fig-contact-tracing" class="quarto-xref">Figure&nbsp;<span>7.1</span></a>).</p>
+<div id="fig-contact-tracing" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-contact-tracing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch7/contact_tracing.png" class="img-fluid figure-img" width="500">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-contact-tracing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: Basic principle of contact tracing. Starting from an infected index case (red), its contacts are identified. Some of those contacts may have already been infected, but are not yet infectious (green); others have not been infected at all (blue). By quarantining all contacts (visualized by boxes with a dashed outline), future transmission chains from the infected contacts will be prevented.
+</figcaption>
+</figure>
+</div>
+<p>From <a href="#fig-contact-tracing" class="quarto-xref">Figure&nbsp;<span>7.1</span></a>, we can also deduce that if we want to prevent all future transmission chains from the infected contacts, we need to adjust the duration of the quarantine according to the incubation period. Note that once an exposed individual in quarantine develops symptoms, or is otherwise confirmed infected (i.e.&nbsp;through a test), the quarantine technically ceases to be a quarantine, and turns into isolation, which will likely go longer than the originally prescribed quarantine. Recall from a previous chapter that the point of quarantine is <em>precautionary</em> isolation, while we don’t know yet whether the exposed contact has been infected or not.</p>
+<p>During the COVID-19 pandemic, contact tracing very quickly became a topic at the center of attention. As it was becoming clear that a pandemic was inevitable, contact tracing offered itself as a classical non-pharmaceutical intervention to help and slow down the spread of SARS-CoV-2 <span class="citation" data-cites="salathe2020covid">(<a href="references.html#ref-salathe2020covid" role="doc-biblioref"><span class="nocase">Salathé, Christian L. Althaus, et al.</span> 2020b</a>)</span>. However, much of the conventional contact tracing infrastructure in public health - to the extent that it even existed - had been developed in the context of comparatively slow-moving sexually transmitted diseases (STDs) such as HIV, syphilis, and gonorrhea. In addition, no public health infrastructure was ready for the scale of contact tracing that would be necessary. For example, during the first wave of the pandemic, the Johns Hopkins Center for Health Security published an analysis suggesting that the US would need 100,000 contact tracers, which would cost about 3.6 billion dollars for one year<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>. Similar suggestions were made in other countries. The world was simply not prepared to leverage this kind of workforce for the task on such short notice.</p>
+<p>Contact tracing nonetheless went ahead, with whatever resources were available. A key question at the time was how to define a contact. In early 2020, COVID-19 was assumed to be transmitted either through droplets, or through fomites (we know today that the dominant transmission mode is aerosol, and that fomite transmission is practically irrelevant). Many of the large public health bodies (WHO, US CDC, European CDC, and others) defined a contact as anyone with 1-2 meters for at least 15 minutes. While the time cutoff was essentially arbitrary, the distance was chosen due to limited data suggesting that most large droplets don’t travel further than a few meters. Another key issue was the infectious period. At the time, there was very little data - given the novelty of the pathogen - about the latent period. What seemed to be clear was that there was substantial pre-symptomatic transmission. One of the earliest articles on pre-symptomatic transmission estimated that 44% percent of secondary cases were infected during the index cases’ presymptomatic stage, and that infection occurs 2 to 3 days prior to symptom onset <span class="citation" data-cites="he2020temporal">(<a href="references.html#ref-he2020temporal" role="doc-biblioref"><span class="nocase">He et al.</span> 2020</a>)</span>. Contact tracing protocols were then adjusted to take this early beginning of the infectious period into account, and contacts were retrospectively traced going back to the beginning of the infectious period (<a href="#fig-retro-ct" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>).</p>
+<div id="fig-retro-ct" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-retro-ct-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch7/retro_ct.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-retro-ct-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.2: Schematic timeline of COVID-19 contact tracing. Following a positive test result, the beginning of the relevant infectious period is estimated based on the onset of symptoms, and the estimated overlap between the pre-symptomatic and the infectious period of 2-3 days. Note that contact tracing protocols varied across countries.
+</figcaption>
+</figure>
+</div>
+<p>The relatively broad definition of a contact made traditional contact tracing rather difficult. Close proximity interactions could have easily occurred, for example, in public transport, where identifying the relevant contacts would be impossible by people’s memory alone. In addition, contact tracing generally suffers from intrusions into privacy, something that the digital contact protocols tried to tackle as well, as we’ll see below.</p>
+<p>A key quantity relevant to contact tracing is the <strong>secondary attack rate</strong>, or <em>SAR</em>. It is defined as the ratio of infection to exposure, which means that it captures the percentage of people who end up being infected after being exposed to the infection. If contact tracing starting from an index case identifies 10 people having been exposed by the index case, what fraction of those do we expect to have gotten infected? The SAR helps us answer this question. Studies early in the pandemic indicated that the SAR of COVID-19 was in the single percentage digits, and a bit higher (but under 20%) in households <span class="citation" data-cites="bi2020epidemiology">(<a href="references.html#ref-bi2020epidemiology" role="doc-biblioref"><span class="nocase">Bi et al.</span> 2020</a>)</span>. Over time, as variants became more infectious, household secondary attack rates have increased to over 40% with the Omicron variant that became dominant in late 2021 <span class="citation" data-cites="madewell2022household">(<a href="references.html#ref-madewell2022household" role="doc-biblioref">Madewell et al. 2022</a>)</span>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>It’s not surprising that household attack rates are higher than non-household attack rates, given that household contacts are generally unprotected and long. However, contact tracing should also work outside of households, as household contacts are easy to identify even without the help of contact tracing.</p>
+</div>
+</div>
+<p>A low SAR also means that many people are in quarantine even though they are not infected. This problem is unavoidable, given that quarantine is precautionary isolation while the infection status is still unknown. However, since vast numbers of people had to go into quarantine during the COVID-19 pandemic, this quickly became an important economical and political issue.</p>
+<p>For this reason, there was very strong interest in trying to understand when and under which circumstances people could leave quarantine. In general, the length of the quarantine is determined by the incubation period, as people identified as contacts by contact tracing may have been exposed just very recently. It’s important to note in this context that the variance in observed, individual incubation periods can be large, depending on the disease. For COVID-19, the mean of the incubation period was initially estimated to be around 5-7 days, with observations as long as 14 days or more. Later variants showed markedly reduced incubation periods <span class="citation" data-cites="liu2022estimating">(<a href="references.html#ref-liu2022estimating" role="doc-biblioref">Liu et al. 2022</a>)</span>. It is illustrative to look at cumulative incubation periods, as shown in <a href="#fig-incubation" class="quarto-xref">Figure&nbsp;<span>7.3</span></a>. In the case of incubation periods with a larger variance, as was the case for the earlier variants of SARS-CoV-2, it is reasonable to ask at what point the quarantine should end. To put it bluntly: if a very small number of individuals only start to develop symptoms after 2-3 weeks, is it worthwhile to keep everyone in quarantine for that period of time? Governments around the world offered very different answers to this question.</p>
+<div id="fig-incubation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-incubation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch7/incubation.png" class="img-fluid figure-img" width="500">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-incubation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.3: Estimates of cumulative incubation periods of the Delta (red) and Omicron (blue) SARS-CoV-2 variant. The Delta variant emerged in late 2020 and was the globally dominant variant in 2021, until it was replaced by the Omicron variant that emerged at the end of 2021. Bold lines show the means. Source: <span class="citation" data-cites="liu2022estimating">Liu et al. (<a href="references.html#ref-liu2022estimating" role="doc-biblioref">2022</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<p>For example, governments who tried to contain SARS-CoV-2 were not willing to run the risk of having some infections slip through the net, as it were, and had rather long quarantine lengths. Governments that were more focused on mitigation were willing to strike a compromise, and minimize quarantine lengths in order to stop most infection chains, but not all. In addition, further quarantine length optimizations were achieved by noting that infections became measurable with RT-PCR tests a few days before the onset of symptoms. Thus, towards the end of the quarantine, “exit testing” strategies were employed to release people from quarantine earlier than a pure symptom-based approach would suggest. Overall, the tradeoff between medical, epidemiological, economical, and social considerations to determine quarantine length was not trivial <span class="citation" data-cites="ashcroft2021quantifying">(<a href="references.html#ref-ashcroft2021quantifying" role="doc-biblioref">Ashcroft et al. 2021</a>)</span>.</p>
+</section>
+<section id="digital-contact-tracing" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="digital-contact-tracing"><span class="header-section-number">7.2</span> Digital contact tracing</h2>
+<p>The process of TTIQ - testing, contact tracing, isolation, and quarantine - is a tried and tested public health method to mitigate or even contain disease outbreaks. In 2003, it helped contain SARS-CoV-1. A full-blown SARS-CoV-1 pandemic would have been a public health disaster of almost unparalleled proportions, given that SARS-CoV-1 had a mortality of about an order of magnitude higher than SARS-CoV-2. Luckily, SARS-CoV-1 did not transmit during the incubation period, which made effective TTIQ much more feasible.</p>
+<p>In the early days of the COVID-19 pandemic, it quickly became clear that conventional contact tracing would be too slow, given the speed at which SARS-CoV-2 spread. Correspondingly, discussions began about how the widespread use of mobile technology could be leveraged to help support TTIQ in the fight against the emerging pandemic. On March 12, 2020, a preprint by Ferretti et al.&nbsp;argued that contact tracing assisted by mobile apps could in principle, through the gain in speed, help contain the pandemic<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>. At the time, China and other countries already had apps in place to help monitor and manage the pandemic. However, on a global scale, it was clear that personal and legal privacy concerns would not be compatible with many of these early apps.</p>
+<p>Digital contact tracing thus faced a dilemma. On the one hand, speeding up contact tracing, and making it more efficient were clearly huge potential advantages. On the other hand, privacy concerns about digital surveillance were substantial, and justifiably so. Contact tracing is already quite intrusive in the traditional version, where individuals have to disclose who they were with, when, and where. This information, when collected centrally and electronically, would quickly offer instant access to abusive population control mechanisms to whoever holds the access keys to the data. Against this background, a number of groups began to develop protocols for digital contact tracing, assigning different importances to these issues. In this chapter, we will not attempt to review all approaches, but will rather focus on the privacy-preserving protocol that was ultimately integrated into the dominant operating systems by Google and Apple (Android and iOS) under the name “Exposure Notification”<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>, commonly referred to as GAEN.</p>
+<p>To understand the use case of digital contact tracing, let us imagine Alice as an average user of a digital contact tracing app (<a href="#fig-dct-concept" class="quarto-xref">Figure&nbsp;<span>7.4</span></a>). She goes about her daily life, and comes into contact with others. At some point, she starts to feel sick, gets tested, and receives a positive test result. At that moment, contact tracing kicks in, with Alice as the index case. Conventional contact tracing begins by a contact tracer contacting Alice, and asking her about her contacts during the previous days, up until 2-3 days before the onset of her symptoms. Alice will try to recall all the contacts she’s had in that time period. She will of course miss some, as she won’t be able to easily identify people she doesn’t know personally. An additional challenge is that she won’t have the contact information of everyone. Once she’s given this information to the contact tracers, they will then inform the contacts about their exposure, and ask them to quarantine.</p>
+<div id="fig-dct-concept" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dct-concept-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch7/dct_concept.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dct-concept-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.4: Use case scenario of both conventional (manual) contact tracing (MCT) and digital connect tracing (DCT). Individual health status is either normal (gray), contagious but not yet symptomatic (gray with red halo), or contagious and symptomatic (red with red halo). Contacts are notified by either manual or digital contact tracing, or both; or they are not notified at all. We assume here that all notified contacts comply with the recommendation of quarantine, indicated by the gray house. Note that the infection status of the contacts is not shown here in the figure, for visual simplicity.
+</figcaption>
+</figure>
+</div>
+<p>In parallel, digital contact tracing can start if Alice indicates in her contact tracing app that she has been tested positive. Her app may require proof of her positive status - perhaps in the form of an activation code that she received with the positive test result - in order to avoid abuse of the system. Once her app knows that Alice is infected, the digital contact tracing system will notify her contacts who also used the app of their exposure, and ask them to start quarantining. Like the conventional contact tracing approach, the digital contact tracing approach will miss some contacts, either because the contacts were not properly recorded for technical reasons, or because the contact did not use a digital contact tracing app. Her actual contacts may fall into one of four categories: They may either be missed by both approaches; they may be contacted by either digital or traditional contact tracing; or they may be contacted twice, i.e.&nbsp;by both systems. Considering Alice’s example, in <a href="#fig-dct-concept" class="quarto-xref">Figure&nbsp;<span>7.4</span></a>, we can see that she had five contacts during her infectious period before her isolation. Four are reached by the combined contact tracing efforts. If we assume that she passed on the infection to three out of the five contacts, including to the contact who was not reached by either method, the system nevertheless managed to reduce her reproduction number from 3 to 1.</p>
+<p>It’s quite intuitive to understand how speed matters in this system. Any delay will mean that the contacts that Alice infected might already become contagious, and pass on the infection, before contact tracing warns them of the exposure. The model developed by <span class="citation" data-cites="ferretti2020quantifying">Ferretti et al. (<a href="references.html#ref-ferretti2020quantifying" role="doc-biblioref">2020</a>)</span> showed how instantaneous case isolation and contact quarantine can bring the effective reproduction number below 1, even when a substantial fraction is missed, whereas already a 2 day delay requires almost perfect success in quarantining contacts (<a href="#fig-dct-speed" class="quarto-xref">Figure&nbsp;<span>7.5</span></a>). Quarantining success itself depends on both case and contact using the app, the app correctly identifying the contact, and the contact entering timely and effective quarantine. A tall order for an app, but given what was a stake, this was a path worth exploring.</p>
+<div id="fig-dct-speed" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dct-speed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch7/dct_speed.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dct-speed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.5: Success of contact tracing in bringing the effective reproduction number below 1 (here indicated as <span class="math inline">\(r &lt; 0\)</span>). Note that the figure is based on a model with the original Wuhan variant of SARS-CoV2-2. Solid line shows epidemic threshold, dashed lines show uncertainty in the threshold due to uncertainty in R<sub>0</sub>. Source: <span class="citation" data-cites="ferretti2020quantifying">Ferretti et al. (<a href="references.html#ref-ferretti2020quantifying" role="doc-biblioref">2020</a>)</span>.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="privacy-preserving-protocols" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="privacy-preserving-protocols"><span class="header-section-number">7.3</span> Privacy-preserving protocols</h2>
+<p>While the epidemiological benefit of a digital contact tracing app was relatively soon established, and broadly accepted, concerns about the privacy implications quickly became the dominant driver of most discussions. A centralized database of contacts would represent an enormous potential for abuse. At the same time, the attractiveness of using technology to prevent the pandemic was so strong that it led some to suggest that the trade-off should be in favor of pandemic prevention. The following quote from an article in The Economist at the end of February 2020 exemplified this attitude: “People in China, as well as in democracies, worry about how tech companies use the data they garner from their customers. But if covid-19 becomes a pandemic, they may well become more inclined to forgive a more nosy use of personal data if doing so helps defeat the virus.”<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>. Privacy is important in normal times, the argument went, but in the face of a severe health crisis, those concerns may have to step aside.</p>
+<p>In the meanwhile, technologists around the world began to work on privacy-preserving protocols. In what follows, I will explain in more details one of those protocols, the “decentralized, privacy-preserving proximity tracing” protocol, or DP3T <span class="citation" data-cites="troncoso2020decentralized">(<a href="references.html#ref-troncoso2020decentralized" role="doc-biblioref"><span class="nocase">Troncoso et al.</span> 2020</a>)</span>. I will put the focus on DP3T because it heavily inspired the development of GAEN <span class="citation" data-cites="troncoso2022deploying">(<a href="references.html#ref-troncoso2022deploying" role="doc-biblioref"><span class="nocase">Troncoso et al.</span> 2022</a>)</span> (I should also note that I was part of the team that developed DP3T). DP3T was preceded by an attempt called the “pan-european privacy preserving proximity tracing” protocol, or PEPP-PT, but DP3T split off due to fundamental differences about the technological architecture. Like PEPP-PT, DP3T was also driven by the desire to have a solution that works across political borders. But the key distinguishing feature of DP3T was its decentralized nature, which aimed to prevent all the risks stemming from centralized systems.</p>
+<p>In DP3T, a mobile phone continuously generates and broadcasts ephemeral, pseudo-random IDs via Bluetooth Low Energy (BLE). At the same time, the phone also records the pseudo-random IDs from smartphones in close proximity. The proximity itself is estimated using the strength of the recorded BLE signal. While this distance estimate is imprecise, it nevertheless provides a sufficiently accurate assessment of the proximity.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>At the time, there was substantial debate in the media about the incapability of BLE signals to obtain an accurate distance measure of 2 meters, which completely ignored that the 2 meters travel distance for droplets was already a highly variable and uncertain estimate. Such “missing the forest for the trees” discussions were relatively common in the development of the technology, which may have contributed to public uncertainty.</p>
+</div>
+</div>
+<p>Importantly, before any diagnosis of COVID-19, all the data remains on the phone. Upon a positive COVID-19 test, a user can choose to share the information necessary to generate the pseudo-random IDs that were broadcast during the infectious period to a central server. All users of the system regularly download this information from the central server to check locally (on their own phone) if they have been exposed, i.e.&nbsp;in contact with a positively tested person during their infectious period. If that is the case, the app can notify the person of the exposure.</p>
+<p>This protocol was called <strong>decentralized</strong> because, even though a central server was part of the system, all the critical data, and the decision-making, rested decentralized on the phones. This was in contrast to proposed protocols that were <strong>centralized</strong>, meaning that contact data would be available on the central server, where the decision-making about who to warn of exposure would occur (<a href="#fig-central-vs-decentral" class="quarto-xref">Figure&nbsp;<span>7.6</span></a>).</p>
+<div id="fig-central-vs-decentral" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-central-vs-decentral-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch7/central_vs_decentral.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-central-vs-decentral-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.6: Conceptual illustration of a decentralized (left) and a centralized (right) approach. An infected person A who has been in contact with B and C activates the protocol. In the decentralized version, the fact that A is infected is shared, via the central server, with everyone. Phones then locally check if they have been in contact with A, and if so, their notification will go off. In the centralized version, the fact that A was in contact with B and C is shared, and the central server can then notify B and C. Note that the result - B and C get an exposure notification - is the same.
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>The DP3T protocol
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Let us briefly look at the more technical aspects of the DP3T protocol. Upon setup of the contact tracing app, each phone generates a seed <span class="math inline">\(SK_t\)</span>. Each day, the seed is rotated by setting <span class="math inline">\(SK_{t + 1} = H (SK_t)\)</span>, where <span class="math inline">\(H\)</span> is a hash function.</p>
+<p>The phone then generates ephemeral IDs - called <span class="math inline">\(ephID\)</span>s - using the seed of the day. Each <span class="math inline">\(ephID\)</span> is valid for a defined period of time, called the epoch. For example, if the epoch is 15 minutes, the phone generates 96 <span class="math inline">\(ephID\)</span>s daily.</p>
+<p>When a phone is in proximity to another phone running the same protocol, it creates a local record of the day, the <span class="math inline">\(ephID\)</span>, and the signal strength with which the data was received.</p>
+<p>When a user is tested positive and has received the relevant authorization to activate data sharing, the phone uploads the seed <span class="math inline">\(SK_{t\_c}\)</span> to the central server, where <span class="math inline">\(t\_c\)</span> corresponds to the first day when the user has been contagious. After the upload, the phone generates a new seed <span class="math inline">\(SK_{t}\)</span> to prevent linkability with respect to previous seeds.</p>
+<p>In parallel, participating phones periodically download the seeds of infected users. Using the same procedure as described above, the phones reconstruct all broadcast <span class="math inline">\(ephID\)</span>s, and check whether they match with the <span class="math inline">\(ephID\)</span>s recorded on the phone. Together with the recorded signal strength, the data can then be used for a local risk calculation, whose result can be turned into a notification of exposure.</p>
+</div>
+</div>
+<p>The DP3T protocol had a number of properties that made it highly desirable from a privacy point of view. First, it <strong>ensured data minimization</strong>, given that all sensitive contact data stayed in the hands of app users, rather than being accessible to a central authority. Second, and as a consequence, it <strong>minimized the risk of data abuse</strong>, because nobody would be able to get access to the data as it was completely distributed decentrally on users’ phones. Third, it made it <strong>impossible to track users</strong>, because central authorities would not even know that people were using the app unless they voluntarily declared themselves as tested positive. Fourth, it allowed for <strong>graceful dismantling</strong> - once users decided to stop using the app, the system would stop existing, as no relevant data was stored on a central server that could be leveraged for further contact tracing usage.</p>
+<p>The system also has two disadvantages which are important to note. First, because no contact information is transmitted to the central server, the central server cannot directly notify people who have been exposed. Instead, all users must constantly pull the information about infected IDs from the central server, and check locally on their phones if they have been exposed. This adds substantial <em>bandwidth costs</em> to the system. Second, because the central entity has no information about contacts, and their fate with respect to the exposure (i.e.&nbsp;if they later tested positive or not), it is <em>not possible for the system to easily learn in real time</em> more about how to fine-tune parameters to optimize the system. These disadvantages can be circumvented in numerous ways. The bandwidth issue was mostly an efficiency issue, not a critical blocker. Arguably, the fact that the system could not learn more from the collected information was, from an epidemiological perspective, the biggest disadvantage. However, the argument that this wasn’t worth the privacy risk, and that the system could also learn more about the disease with conventual contact tracing, ultimately won out. These kinds of trade-offs are inevitable in digital epidemiology, but understanding all advantages and disadvantages will allow us to find the most optimal solution (depending on how much weight we give to them).</p>
+<p>The GAEN protocol follows the decentralized approach. Many health authorities would have preferred the centralized approach, largely out of a desire to collect relevant data and more rapidly understand better the efficacy of contact tracing. Nevertheless, most countries eventually built their apps based on the GAEN protocol. The main reason was that for apps to be effective, they needed to be able to trace contacts even if the phone was not switched on, i.e.&nbsp;in the background. The operating system of iPhones (iOS) however did not allow scanning for Bluetooth signals in the background, mostly for security and efficiency reasons. This functionality was specifically built into GAEN for the purpose of contact tracing only. The implications of operating system providers setting the standards for public health applications continue to be cause for reflection and concern for many public health authorities. We’ll discuss this issue in more detail in the chapter on ethics.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>The GAEN protocol
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The GAEN protocol is very similar to the DP3T protocol. The seeds are called <em>Temporary Exposure Keys (TEKs)</em> and are generated daily. The <span class="math inline">\(ephID\)</span>s are called <em>Rolling Proximity Identifiers (RPIs)</em>. The generation of RPIs from TEKs is slightly different from the generation of <span class="math inline">\(ephID\)</span>s from seeds.</p>
+</div>
+</div>
+</section>
+<section id="from-proximity-tracing-to-presence-tracing" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="from-proximity-tracing-to-presence-tracing"><span class="header-section-number">7.4</span> From proximity tracing to presence tracing</h2>
+<p>Relatively soon after the beginning of the COVID-19 pandemic, it became clear that droplet transmission, which was initially thought to be the dominant transmission mode for the spread of COVID-19, was unable to explain certain patterns, such as the stark difference between indoor spreading (very common) and outdoor spreading (rare), superspreading events, or transmission chains that were known to be over longer distances than those possible with droplet transmission. As the evidence for aerosol transmission began mounting in the summer of 2020, it became clear that digital proximity tracing - as digital contact tracing was called at the time - did not allow to notify people who had potentially been exposed through sharing the same airspace with an infectious person, but were not in close proximity to that person. For this reason, health authorities began to ask for information about <em>presence</em> at a given location, rather than only social contacts, in situations where many people were gathering at the same indoor location, such as workplaces, restaurants, event venues, and others.</p>
+<p><strong>Presence tracing</strong> refers to the system by which a person can be notified of an exposure at a location at which the person was present. For airborne diseases spread through aerosols, where the infectious agent can linger in the air and travel over longer distances rather than just at close proximity <span class="citation" data-cites="wang2021airborne">(<a href="references.html#ref-wang2021airborne" role="doc-biblioref">Wang et al. 2021</a>)</span>, presence tracing is very important. Consider the scenario where a SARS-CoV-2 positive person (during their infectious period) enters a room. Virus-laden aerosols will be expelled, and travel to other parts of the room with the help of airflows. A susceptible person could thus be infected at a distance, even though she was never in close proximity to the infectious person <span class="citation" data-cites="duval2022long">(<a href="references.html#ref-duval2022long" role="doc-biblioref">Duval et al. 2022</a>)</span>. Furthermore, airborne aerosols don’t evaporate immediately, but can remain in the air for hours. Thus, a susceptible individual may be exposed to virus-laden aerosols expelled by an infectious person who has already left the location. Contact tracing based on proximity would not be able to capture either of these situations.</p>
+<p><a href="#fig-aerosol-network" class="quarto-xref">Figure&nbsp;<span>7.7</span></a> shows the implications from an infectious disease transmission perspective. It considers a simple situation with two rooms, at two different time points. Assuming for simplicity that all individuals are in close proximity to one another in a room, we can map the contact network based on close proximity alone (panel B), or based on a shared airspace (panel C). Note that because of the temporal aspect, the contact network in panel C becomes directional; for example, person 1 being in the room before person 6 means that person 1 could infect person 6, but not the other way around. We can draw two observations from this figure. First, there is substantial overlap between panels B and C, meaning that the exposure notifications that can be triggered from proximity tracing only are still highly valuable. Close proximity transmission remains very important for diseases transmitted by aerosols, because the concentration of aerosols is highest in close proximity to the expelling source, i.e.&nbsp;the infectious person <span class="citation" data-cites="chen2020short">(<a href="references.html#ref-chen2020short" role="doc-biblioref">Chen et al. 2020</a>)</span>. Second, there are many new transmission paths that are not captured by proximity considerations only. Indeed, relaxing the assumption in the figure that all interactions in a room are at close proximity would generate even more transmission paths (i.e.&nbsp;those at distance) that would not be captured by proximity alone.</p>
+<div id="fig-aerosol-network" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-aerosol-network-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch7/aerosol_network.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-aerosol-network-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.7: A simplified scheme of transmission paths. Panel A shows two rooms at two times, t<sub>2</sub> &gt; t<sub>1</sub>. The presence of individuals is partially overlapping at different times. Panel B shows the transmission contact network based on close proximity alone (the figure assumes for simplicity that all contacts within a room are in close proximity). Panel C shows the transmission contact network based on possible aerosol transmission, assuming that aerosol expelled at time t<sub>1</sub> remains infectious at time t<sub>2</sub>. Panel D shows the overlap of the two networks. Source: <span class="citation" data-cites="smieszek2019assessing">Smieszek et al. (<a href="references.html#ref-smieszek2019assessing" role="doc-biblioref">2019</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<p>Proximity tracing thus captures only a subset of the exposures that presence tracing would capture. But presence tracing casts quite a wide net - one infected person in a large room could potentially cause hundreds of exposure notifications. To what extent the secondary attack rate would drop by extending proximity tracing to presence tracing is currently not well understood, largely because of the novelty of these systems and the lack of data.</p>
+<p>Nonetheless, given the potential importance of SARS-CoV-2 transmission beyond close proximity, health authorities began to collect presence data in various forms. In many situations, paper-based lists were used as a low-tech solution. But relatively quickly, QR code scanning with mobile phones became a dominant mode of data collection. As with proximity tracing, this type of data collection, even though potentially useful for epidemiological purposes, has profound privacy implications. This is particularly true for systems where presence at a given location is recorded electronically and centrally with mobile phones, as it can allow for large-scale surveillance of who was where, and when.</p>
+<p>Once again, we can think about protocols that would enable privacy-preserving presence tracing. One such protocol, called CrowdNotifier, was implemented in the German and the Swiss contact tracing apps (CoronaWarnApp<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> and SwissCovid<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a>). Similar to proximity tracing, the system is designed to limit abuse by avoiding storing sensitive data centrally, and allows for graceful dismantling. We can again walk through the use case by imagining Alice visiting a venue, such as a restaurant, and scanning the QR code provided by the restaurant. At the same time, Bob, who doesn’t know Alice, also visits the restaurant. Bob sits at another table, and proximity tracing wouldn’t record a contact between them. However, as Bob will find out later, he is SARS-CoV-2 positive and presymptomatically contagious the night of his restaurant visit. Because the restaurant was tightly packed with limited ventilation, the chance of transmission from Bob to Alice was real, and Alice should get notified of the exposure so she could quarantine.</p>
+<p>In order to achieve this, the CrowdNotifier protocol requires that the venue owner (let’s call her Carol), produces two types of QR codes; one is a public QR code that she will post in the restaurants for visitors like Alice and Bob to scan; and one is a private QR code that she will use only in the case of having to trigger exposure notifications. Once Bob tests positive for SARS-CoV-2, different options are possible. The system can be designed such that Bob activates the system directly, similar to the proximity tracing system, which prioritizes speed<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a>. It can also be designed to prioritize privacy: once contact tracers learn from Bob that he has been at Carol’s restaurant during his infectious period, they inform Carol that a contagious person was at their place, at which point she scans her private QR code, which triggers a cascade (involving an authorization step by the health authorities to safeguard against malicious use) where the relevant information is made available to all users on a central server. As in proximity tracing, users regularly pull data from the central server to their phones, and their app checks locally - i.e.&nbsp;completely decentralized - whether they have been at a venue that has been contaminated by the presence of a contagious person. No central authority will ever know who else (other than the contagious person) has been at the venue, and yet, everyone who has been there gets notified of the exposure.</p>
+<p>Decentralized presence tracing did not become as widespread as decentralized contact tracing, for a number of reasons. First, presence tracing did not require OS updates, and thus the strict approval of Apple and Google. Thus, the diversity of solutions with respect to presence tracing was quite large, and most of these solutions - many coming from private actors - preferred the simplicity and speed of a central system. Second, by the time presence tracing came into focus in the summer and fall of 2020, the pandemic was starting to gain even stronger momentum, as most countries had relaxed measures after the shock of the spring 2020 wave and a relatively calm summer. In the fall of 2020, the public health authorities and the healthcare system struggled under the severe burden of the very high number of cases, and much attention was put on the imminent availability of vaccines, rather than on additional technological development to improve contact tracing. Last but not least, a mix of security concerns and bodged communication in the spring and summer had made contact tracing apps less popular in the general population than initially hoped, and the enthusiasm to continue improving the technology had decreased substantially. We’ll discuss this further below when looking at the future of contact tracing.</p>
+</section>
+<section id="implementations-of-digital-contact-tracing" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="implementations-of-digital-contact-tracing"><span class="header-section-number">7.5</span> Implementations of digital contact tracing</h2>
+<p>Digital contact (proximity) tracing was deployed at a speed and scale that was previously unheard of in public health. Some countries began deploying proximity tracing already in March 2020, such as Singapore. However, due to the lack of support for background Bluetooth scanning in iOS (see above), proximity apps at the time didn’t work for a substantial fraction of the population. In April 2020, the two largest mobile OS makers announced a historic partnership on GAEN<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a>. In May 2020, the first pilot apps with the corresponding OS updates for GAEN were deployed. In June 2020, many countries began deploying GAEN-based digital contact tracing at scale. As per Apple’s and Google’s rules on the respective app stores, only one app per country or US state was allowed, and it had to be issued by the corresponding national or state-level health authority. This prevented the creation of a complicated and likely confusing ecosystem of proximity tracing apps.</p>
+<p>As we’ve seen above, contact tracing must be integrated into a TTIQ pipeline, i.e.&nbsp;starting with testing and ending with quarantine or isolation. For TTIQ to unleash its full epidemiological potential, all elements in the chain must be effective. Testing must be accurate and easily available, delivering rapid results. Many countries struggled with providing broad access to testing to everyone, and with delivering results quickly. As should be obvious from the timelines on latent periods and infectious periods discussed for SARS-CoV-2, when people have to wait a week to get a test and the result delivered, even the best contact tracing system will be nearly useless. If test results can be obtained rapidly during the course of an infection, contact tracing must be activated quickly. As seen previously, many manual contract tracing systems were overwhelmed by the number of cases. Digital contact tracing systems were in principle easier to activate, but in some instances, the checks built in to prevent abuse of the system, such as activation codes, turned out to be blockers for the rapid activating of contact tracing. For example, the Swiss proximity tracing app SwissCovid required a numerical activation code, which app users were supposed to receive from the local health authorities. However, many codes were delivered with substantial delays, often going beyond five days. This was due to a mix of factors, with the main culprit likely being that the process of generating and delivering activation codes was not automated. Finally, even if exposure notifications arrive in time, will the notified individual go into quarantine? This substantially depends on socio-economic and psychological factors, such as whether the individual is economically incentivized to quarantine, whether people believe that the system works, and others.</p>
+<p>Apps around the world tried to address these aspects in different ways, some directly in the app, some in the public health system, and some politically. For example, the NHS Covid-19 app used in the UK allowed users to book a test directly in the app. Test results were delivered to the app, and contact tracing could be activated in this way immediately upon receipt of a positive test result (<span class="citation" data-cites="wymant2021epidemiological"><span class="nocase">Wymant et al.</span> (<a href="references.html#ref-wymant2021epidemiological" role="doc-biblioref">2021</a>)</span>), which substantially accelerated the TTIQ process. However, many public health systems in the world are lagging behind in digitization, and lack the infrastructure to develop, maintain, and secure connected services such as those required by an efficient TTIQ protocol <span class="citation" data-cites="troncoso2022deploying">(<a href="references.html#ref-troncoso2022deploying" role="doc-biblioref"><span class="nocase">Troncoso et al.</span> 2022</a>)</span>. Further, despite often taking extreme care with respect to privacy considerations, many apps faced a population skeptical of governmental tracing applications <span class="citation" data-cites="zhang2020americans">(<a href="references.html#ref-zhang2020americans" role="doc-biblioref">Zhang et al. 2020</a>)</span>. Last but not least, early versions of GAEN were not supported on iPhone 6, which in 2020 remained a highly popular model, especially also in the older population <span class="citation" data-cites="von2021drivers">(<a href="references.html#ref-von2021drivers" role="doc-biblioref"><span class="nocase">Wyl et al.</span> 2021</a>)</span>, an issue that was resolved later in 2021. To further reduce barriers, in 2021, Google and Apple released GAEN Express (“Exposure Notification Express”), an app-less fallback option for users who had GAEN enabled in the OS of the phone, but who had not installed a GAEN-compatible app.</p>
+<p>Finally, as envisioned by the early European efforts, which put a lot of cross-border emphasis on the development of the protocol, compatibility of protocols was achieved with the help of a federated gateway system. For example, in Europe, apps from 14 countries in the EU were connected through the <em>European Federated Gateway System</em><a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a>, enabling exchanges between GEAN apps used in those countries. While technically straightforward, the fact that the uploaded data were classified as pseudonymous personal data under GDPR, the deployment of the gateway system was slower than would have been technically possible. In addition, because each country was able to implement its GAEN app with country-specific risk calculations, cross-border agreement of exposure was not trivial, highlighting the need for international standards.</p>
+</section>
+<section id="effectiveness-of-digital-contact-tracing" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="effectiveness-of-digital-contact-tracing"><span class="header-section-number">7.6</span> Effectiveness of digital contact tracing</h2>
+<p>As digital contact tracing solutions were being deployed on a large scale, the question of effectiveness naturally emerged. Not having been tested in the field before, digital contact tracing was a technology without evidence that it works, even though the model predictions were clear that it should. In addition, there was no a priori reason to assume that the digital version of contact tracing should be any less effective than the manual version. In fact, for all the reasons outlined above with respect to speed, the hope was very much that digital contact tracing would be much more effective than conventional contact tracing.</p>
+<p>The decentralized nature of digital contact tracing meant that there was no centralized data that could retrospectively be analyzed. Recall that the central system does not know anything about contacts, or who had received an exposure notification. This was a desired property of the system from a privacy perspective, but it meant that the necessary data for an assessment of efficacy would have to be gathered in another way. In what follows, we will look at three different approaches of GAEN-based apps from Switzerland, Spain, and the UK.</p>
+<p>The Swiss study <span class="citation" data-cites="salathe2020early">(<a href="references.html#ref-salathe2020early" role="doc-biblioref"><span class="nocase">Salathé, Christian L. Althaus, et al.</span> 2020a</a>)</span> - to the best of my knowledge the first with real-world data - looked at the time period shortly after the launch of the country’s digital contact tracing app “SwissCovid”, from July to September, 2020. COVID-19 cases were relatively low at the time, as the large fall wave hadn’t started yet. In the study time period, 1,645 activation codes were entered into the app, and 16.7% of the Swiss population actively used the app. It is not precisely known how many notifications were triggered by the app, but the system led to 1,695 phone calls to the SwissCovid hotline (calling that hotline was a recommended step by the app after receiving a notification). Most RT-PCR test protocols included a question about whether the subject getting tested had received an exposure notification. During the study period, this number was estimated to be 65 (95% CI 54–77). Thus, the number of positive contacts per index case could be estimated as <span class="math inline">\(ε = \frac{n}{cμ}\)</span>, where <span class="math inline">\(n = 65\)</span>, <span class="math inline">\(c = 1,645\)</span> and <span class="math inline">\(μ = 16.7\%\)</span>. This formula assumes that contacts of app users are themselves app users with a probability <span class="math inline">\(μ\)</span>, and thus <span class="math inline">\(ε = 0.24\)</span> (95% CI 0.20 - 0.27), a range similar to numbers reported in conventional contact tracing studies at the time.</p>
+<p>An entirely different approach was taken in Spain <span class="citation" data-cites="rodriguez2021population">(<a href="references.html#ref-rodriguez2021population" role="doc-biblioref"><span class="nocase">Rodrı́guez et al.</span> 2021</a>)</span>, which had developed the “RadarCovid” app. To assess effectiveness, a simulation experiment was designed, taking place on an island (La Gomera, one of Spain’s Canary Islands). The local population was invited to participate in an experiment where simulated infections would trigger exposure notifications. Between 29th June and 22nd July 2020, an estimated 33% of the local population of ~10,000 downloaded the app, and four outbreaks were simulated in that time period, where roughly 10% of app users were simulated as infected. Through extensive follow-ups and online surveys, numerous key performance indicators were assessed, including compliance, turnaround time, follow-up, and hidden detection, referring to the percentage of contacts that were strangers to the index case. Overall, the study showed high compliance (64% of users getting an activation code entered it into the app), and detected an average of 6.3 close contacts per simulated infection, about twice the yield from conventional contact tracing. Between 23% and 39% of exposed contacts were strangers to the index case, highlighting a strength of digital contact tracing. The average time between inserting the activation code in the app, and the recommended follow-up call of the contact was 2.35 days, which was slightly faster than the comparable time period reported for conventional contact tracing of 2.6 days. However, only about 10% of the notified contacts followed up by making this call. Whether this low rate was related to the fact that participants were aware of the simulated nature of infections could not be evaluated. Overall, the study suggested that digital contact tracing worked correctly, and provided experimental, even if simulated, evidence for its usefulness, while at the same time highlighting the critical aspect of population support for the method.</p>
+<p>The strongest empirical evidence to date for digital contact tracing comes from England and Wales <span class="citation" data-cites="wymant2021epidemiological">(<a href="references.html#ref-wymant2021epidemiological" role="doc-biblioref"><span class="nocase">Wymant et al.</span> 2021</a>)</span>. The National Health Service NHS had originally advanced in developing a centralized contact tracing app, but switched to the GAEN protocol in the summer of 2020, and launched the “NHS COVID-19” app on September 24, 2020. Upon installation of the app, users were prompted to enter their postcode district, which allowed for geographical analyses (<a href="#fig-dct-UK" class="quarto-xref">Figure&nbsp;<span>7.8</span></a>). Between app launch and the end of the year, i.e.&nbsp;during the fall wave of 2020, the app was used by approximately 28% of the population. The app triggered approximately 1.7 million exposure notifications - an estimate based on data reported anonymously to the health authorities by the app - which corresponds to 4.2 notified contacts per index case. In comparison, conventional contact tracing triggered 1.8 contact notifications per index case, and thus like in Spain, the yield of digital contact tracing was substantially higher. The secondary attack rate (SAR) was estimated at 6%, which was similar to the SAR for manually traced contacts.</p>
+<div id="fig-dct-UK" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dct-UK-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch7/dct_UK.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dct-UK-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.8: (a) and (b): Geographic variability of app uptake (a) and COVID-19 cases (b) in England and Wales during the 2020 fall wave. (c): Distribution of app uptake by LTLA (lower tier local authority). (d): 7-day rolling mean of cases per 100,000 population in the fall 2020 wave, color-coded by app uptake. Note how the lower case numbers are associated with higher app uptake. Phases 0, 1, and 2 refer to different phases with respect to the app. Source: <span class="citation" data-cites="wymant2021epidemiological"><span class="nocase">Wymant et al.</span> (<a href="references.html#ref-wymant2021epidemiological" role="doc-biblioref">2021</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<p>To understand the epidemiological impact of the app, the study used two complementary approaches. The first was to use a modeling approach to understand the effect of a notification, which took into account the number of notifications, the SAR, the expected fraction of transmissions prevented by quarantine, quarantine adherence, and an estimate of the expected size of the transmission chain that would occur in the absence of the notification. The second approach leveraged the fact that app users indicated their postcode district upon app installation. An analysis of the level of local authorities linked geographic variation in app uptake with geographic variation in cumulative case counts, taking into account confounding factors at the geographic level. Both analyses estimated that during the study period of a bit more than three months of the fall 2020 wave, digital contact tracing prevented between 284,000 and 594,000 cases, with the combined 95% sensitivity analyses showing a range of 108,000 to 914,000 cases prevented. Correspondingly, taking fatality rates at the time into account, the estimates for averted deaths due to digital contact tracing were 4,200 to 8,700 (1,600 – 13,500). Further analysis showed that for every percentage point increase in app uptake, the number of cases averted was 0.8% (using the modeling approach) and 2.3% (using the geographical analysis) (<a href="#fig-dct-UK-2" class="quarto-xref">Figure&nbsp;<span>7.9</span></a>).</p>
+<div id="fig-dct-UK-2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dct-UK-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch7/dct_UK_2.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dct-UK-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.9: Effect of app use on estimated percentage of cases averted (left panel) and difference in cases per thousand (right panel). Blue line shows least-square fit, gray area shows 95% confidence interval. Source: <span class="citation" data-cites="wymant2021epidemiological"><span class="nocase">Wymant et al.</span> (<a href="references.html#ref-wymant2021epidemiological" role="doc-biblioref">2021</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<p>The effectiveness of digital contact tracing has in the meanwhile been further validated through comprehensive longitudinal studies. <span class="citation" data-cites="kendall2023epidemiological">Kendall et al. (<a href="references.html#ref-kendall2023epidemiological" role="doc-biblioref">2023</a>)</span> demonstrated that the NHS COVID-19 app averted approximately 1 million SARS-CoV-2 cases during its first year of operation, corresponding to 44,000 hospitalizations and 9,600 deaths. This impact varied according to changing social and epidemic characteristics throughout different waves. The app’s epidemiological impact was especially evident in its ability to identify infectious contacts well beyond manual tracing capabilities. While manual tracing typically reached 1.8 contacts per index case, digital tracing reached 4.2 contacts per case. Furthermore, app-notified individuals were consistently more likely to test positive than the general population, with this likelihood being up to 26 times higher. These findings provide further compelling evidence that privacy-preserving digital contact tracing can effectively complement manual approaches, particularly during periods of high case prevalence when manual systems become overwhelmed.</p>
+<p>Taken together, such studies provide emerging evidence that digital contact tracing is an effective addition to the arsenal of tools to fight infectious disease outbreaks. An EU report published in December 2022 summarized some of the then available evidence and concluded that “best practice examples show that the apps can be a powerful tool to complement conventional contact tracing and support public health processes, by consistently identifying contacts that tested positive which would otherwise be missed by conventional contact tracing”<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a>. Given what we learned during Pandemic, especially from the UK rollout, the evidence strongly suggests that decentralized digital contact tracing can fulfill its key promises of providing rapid notifications to relevant contacts, including many that would not be notifiable through conventional contact tracing, all while strongly preserving privacy. In doing so, it can prevent cases and deaths, but its efficacy very much depends on app uptake rates and efficient integration into the TTIQ pipeline. Initial fears about rampant false-positive notifications overwhelming the healthcare system did not materialize.</p>
+</section>
+<section id="the-future-of-digital-contact-tracing" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="the-future-of-digital-contact-tracing"><span class="header-section-number">7.7</span> The future of digital contact tracing</h2>
+<p>As vaccines against COVID-19 became widely available, and the threat of high mortality or severe disease began rescinding, most countries eventually stopped their contact tracing and quarantining efforts, and discontinued their digital contact tracing apps. Today, digital contact tracing is still employed in certain parts of the world, but the large-scale deployment has come to an end. Beyond the empirical evidence for its efficacy, what learnings can we draw from the historically biggest roll-out of digital epidemiology technology?</p>
+<p>First, the tradeoff between privacy and epidemiological impact is much smaller than generally perceived. Digital epidemiology is often perceived as weak on privacy, but the decentralized tracing protocols demonstrated that the goals of digital epidemiology needn’t be at odds with privacy. Interestingly, in surveys, many people reported not using digital contact tracing apps because of privacy concerns <span class="citation" data-cites="von2021drivers gao2022drivers">(<a href="references.html#ref-von2021drivers" role="doc-biblioref"><span class="nocase">Wyl et al.</span> 2021</a>; <a href="references.html#ref-gao2022drivers" role="doc-biblioref"><span class="nocase">Gao et al.</span> 2022</a>)</span>. One can’t expect the general population to always be on top of the privacy-relevant details of contact tracing protocols. Trust in technology is ultimately trust in the provider of the technology. If people don’t trust the providers - from governments to tech companies - then even the best privacy-preserving solutions will be rejected.</p>
+<p>Privacy must be built into the technology from the start (<strong>privacy by design</strong>). Solutions that did not follow this principle - such as centralized approaches - argued that people should put their trust in central authorities to not abuse the data. However, even with the best of intentions, centrally stored data can lead to catastrophic data leaks at scale. In addition, the availability of information-rich data in central places often turns out to be too attractive. For example, despite assurances to the contrary, centralized contact tracing data in Singapore (which opted for a centralized approach) was used by police for criminal investigations on multiple occasions<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a>. Similarly, German police used data from the private, centralized presence tracing app Luca for criminal investigations<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> (note that the official government app, CoronaWarnApp, uses decentralized presence tracing). Such abuses of trust will unfortunately hamper widespread adoption of contact tracing apps, even of those that have privacy built in by design.</p>
+<p>This leads us directly to the second learning, which is on the importance of <strong>good and continued communication</strong>. The epidemiological impact of digital contact tracing scales directly with the uptake rate. As the NHS COVID-19 app study showed <span class="citation" data-cites="wymant2021epidemiological">(<a href="references.html#ref-wymant2021epidemiological" role="doc-biblioref"><span class="nocase">Wymant et al.</span> 2021</a>)</span>, each additional percentage point would lead to around one percentage point in cases averted. One does not need to use advanced mathematics to understand just how impactful digital contact tracing could be if the vast majority of people used it. But for this to happen, there needs to be clear communication on the trustworthiness of the technology (provided it exists), and continued dialogue about how the technology and the broader TTIQ method work. What might be obvious to a public health professional may not be so clear to the general population.</p>
+<p>Digital contact tracing faced particular challenges, as people who are experts in technology often pronounced themselves critically, and without competence, on the epidemiological aspects, and vice versa. As a typical example, take the following excerpt from Buzzfeed<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a>, on April 29, 2020, a hot phase of digital contact tracing technology:</p>
+<p><em>“My problem with contact tracing apps is that they have absolutely no value,” Bruce Schneier, a privacy expert and fellow at the Berkman Klein Center for Internet &amp; Society at Harvard University, told BuzzFeed News. “I’m not even talking about the privacy concerns, I mean the efficacy. Does anybody think this will do something useful? … This is just something governments want to do for the hell of it. To me, it’s just techies doing techie things because they don’t know what else to do.”</em></p>
+<p>If experts in privacy technology dismiss new digital epidemiology approaches out of hand, before it is deployed and before the evidence has been gathered, we should perhaps not be surprised that the general population does not adopt the technology broadly. This is particularly concerning as there is some evidence the perceived lack of benefit has been a main inhibitor of broad uptake <span class="citation" data-cites="von2021drivers gao2022drivers">(<a href="references.html#ref-von2021drivers" role="doc-biblioref"><span class="nocase">Wyl et al.</span> 2021</a>; <a href="references.html#ref-gao2022drivers" role="doc-biblioref"><span class="nocase">Gao et al.</span> 2022</a>)</span>. While it’s possible that the complete novelty of digital contact tracing combined with the shock of an unparalleled health crisis may have contributed to the cacophony of reactions, one can only hope that in a future pandemic, people will look at the now available empirical evidence before pronouncing themselves in public.</p>
+<p>Once people start using a digital contact tracing app, communication doesn’t end there. The app is itself a major communication vehicle that countries and states have used in different ways, and we need to understand better what worked and what didn’t. The development of digital contact tracing apps was so fast that such considerations were initially not on any priority list. While this is understandable initially when launching an app in response to a new pandemic, communication should have received major attention over the following weeks and months after release. Let me highlight two examples from the Swiss app which are likely representative of problems encountered elsewhere. First, the Swiss app decided early on that the app should primarily be a “background app”, meaning that it would simply do its job silently, and only alert the user if there was something to be concerned about, i.e.&nbsp;an exposure worthy of a notification. In contrast, other apps, such as the German Corona Warn app, were constantly communicating different risk levels to the users, using a color code. As a consequence, many Swiss users over time began to wonder whether the app worked at all, since it wasn’t signaling anything to them. Second, many apps began building additional information streams and functionalities into their contact tracing apps. For example, some apps began to integrate vaccination certificates into the contact tracing app, or dashboards about local disease activity. The Swiss app decided against such additional functionality, as there was concern that such bundling would make it harder to dismantle parts of the system once they were not necessary anymore. Which approach is more useful depends critically on an app’s objectives, but we should be mindful that communication from the app plays a key role in its future use.</p>
+<p>The third learning is that based on our current understanding of the dominant transmission mode of SARS-CoV-2 and other respiratory pathogens, it is likely that <strong>presence tracing</strong> will play a much bigger role than proximity tracing in future pandemics of respiratory diseases. Presence tracing has yet to be validated with empirical evidence, but it’s clear that future digital contact tracing cannot focus exclusively on transmissions over short distances. Presence tracing solutions have often been deployed with privacy as a secondary thought, if at all, and thus a particular focus should be put on developing standards to ensure deployed solutions benefit from the same privacy guarantees as decentralized proximity tracing. The lack of such standards would almost certainly lead to abuses of centralized data (as seen during the COVID-19 pandemic), which would erode trust in all digital contact tracing applications.</p>
+<p>Fourth, a more general learning is that many healthcare systems are relying on extremely outdated technology (e.g.&nbsp;fax), or even manual processes. These systems need to <strong>rapidly advance their digital capabilities</strong>. The TTIQ methodology operates in an environment with many different stakeholders, making technical coordination even more important. Those aspects of the TTIQ pipeline that were not automated often proved to be the least reliable, especially as systems began to experience extreme stress when case numbers were high, giving end users the impression that the digital contact tracing app didn’t work when it would have been most useful.</p>
+<p>Fifth, the rapid development of contact tracing technology led to a wide range of terminologies, and approaches to assessing the performance and efficacies of digital contact tracing systems. <strong>Common frameworks to evaluate the apps</strong> <span class="citation" data-cites="colizza2021time">(<a href="references.html#ref-colizza2021time" role="doc-biblioref"><span class="nocase">Colizza et al.</span> 2021</a>)</span>, their impact and terminology <span class="citation" data-cites="lueks2021toward">(<a href="references.html#ref-lueks2021toward" role="doc-biblioref">Lueks et al. 2021</a>)</span> are urgently needed. Finally, and sixth, there is an urgent need for <strong>international standards for risk calculations</strong> (i.e.&nbsp;the conditions under which an app should trigger a notification). This will make apps not only more comparable, but it will also make their integration across international borders much easier.</p>
+<p>Lastly, we should not forget that digital contact tracing can also teach us certain things about infecitous diseases that would otherwise be hard to understand. For example, an analysis of 7 million exposure notifications from the NHS COVID-19 app in England and Wales showed that the probability of transmission increased initially linearly with duration of exposure at a rate of approximately 1.1% per hour, continuing to increase over several days <span class="citation" data-cites="ferretti2024digital">(<a href="references.html#ref-ferretti2024digital" role="doc-biblioref"><span class="nocase">Ferretti et al.</span> 2024</a>)</span>. This research validated a key principle of contact tracing: longer exposures at greater distances carried similar risk to shorter exposures at closer distances, confirming that both time and space dimensions matter for transmission. While most exposures recorded were brief (median 0.7 hours), transmissions typically resulted from considerably longer exposures (median 6 hours). Analysis showed that 82% of transmissions occurred from exposures lasting more than one hour, suggesting that contact tracing for respiratory diseases like SARS-CoV-2 could maintain most of its effectiveness with a 1-hour threshold rather than the commonly used 15-minute threshold. Additionally, household and recurring contacts, while representing 20% of all app-recorded contacts, were responsible for 65% of transmissions—a disproportionate impact explained by their longer duration and closer proximity. These quantitative risk measurements enable optimization of various management strategies and support the development of more targeted interventions based on simple, effective predictors such as exposure duration. With sufficient preparation, similar privacy-preserving analyses could be performed within weeks of a new pathogen’s emergence, substantially improving the response to future epidemics.</p>
+<p>While contact tracing has seen very rapid development during the early phase of the pandemic, its development has come almost to a full stop. This isn’t smart <span class="citation" data-cites="salathe2023covid">(<a href="references.html#ref-salathe2023covid" role="doc-biblioref">Salathé 2023</a>)</span>. When the next pandemic hits (when, not if), we should not spend valuable time developing new technology under extremely difficult circumstances that could have been developed in quieter times before. As is always the case with infectious diseases, the earlier an intervention can have an effect, the more outsized its impact will be.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-ashcroft2021quantifying" class="csl-entry" role="listitem">
+Ashcroft, Peter, Sonja Lehtinen, Daniel C Angst, Nicola Low, and Sebastian Bonhoeffer. 2021. <span>“Quantifying the Impact of Quarantine Duration on COVID-19 Transmission.”</span> <em>Elife</em> 10: e63704.
+</div>
+<div id="ref-bi2020epidemiology" class="csl-entry" role="listitem">
+<span class="nocase">Bi, Qifang, Yongsheng Wu, Shujiang Mei, et al.</span> 2020. <span>“Epidemiology and Transmission of COVID-19 in 391 Cases and 1286 of Their Close Contacts in Shenzhen, China: A Retrospective Cohort Study.”</span> <em>The Lancet Infectious Diseases</em> 20 (8): 911–19.
+</div>
+<div id="ref-chen2020short" class="csl-entry" role="listitem">
+Chen, Wenzhao, Nan Zhang, Jianjian Wei, Hui-Ling Yen, and Yuguo Li. 2020. <span>“Short-Range Airborne Route Dominates Exposure of Respiratory Infection During Close Contact.”</span> <em>Building and Environment</em> 176: 106859.
+</div>
+<div id="ref-colizza2021time" class="csl-entry" role="listitem">
+<span class="nocase">Colizza, Vittoria, Eva Grill, Rafael Mikolajczyk, et al.</span> 2021. <span>“Time to Evaluate COVID-19 Contact-Tracing Apps.”</span> <em>Nature Medicine</em> 27 (3): 361–62.
+</div>
+<div id="ref-duval2022long" class="csl-entry" role="listitem">
+Duval, Daphne, Jennifer C Palmer, Isobel Tudge, et al. 2022. <span>“Long Distance Airborne Transmission of SARS-CoV-2: Rapid Systematic Review.”</span> <em>Bmj</em> 377.
+</div>
+<div id="ref-ferretti2020quantifying" class="csl-entry" role="listitem">
+Ferretti, Luca, Chris Wymant, Michelle Kendall, et al. 2020. <span>“Quantifying SARS-CoV-2 Transmission Suggests Epidemic Control with Digital Contact Tracing.”</span> <em>Science</em> 368 (6491): eabb6936.
+</div>
+<div id="ref-ferretti2024digital" class="csl-entry" role="listitem">
+<span class="nocase">Ferretti, Luca, Chris Wymant, James Petrie, et al.</span> 2024. <span>“Digital Measurement of SARS-CoV-2 Transmission Risk from 7 Million Contacts.”</span> <em>Nature</em> 626 (7997): 145–50.
+</div>
+<div id="ref-gao2022drivers" class="csl-entry" role="listitem">
+<span class="nocase">Gao, Golden, Raynell Lang, Robert J Oxoby, et al.</span> 2022. <span>“Drivers of Downloading and Reasons for Not Downloading COVID-19 Contact Tracing and Exposure Notification Apps: A National Cross-Sectional Survey.”</span> <em>Plos One</em> 17 (7): e0269783.
+</div>
+<div id="ref-he2020temporal" class="csl-entry" role="listitem">
+<span class="nocase">He, Xi, Eric HY Lau, Peng Wu, et al.</span> 2020. <span>“Temporal Dynamics in Viral Shedding and Transmissibility of COVID-19.”</span> <em>Nature Medicine</em> 26 (5): 672–75.
+</div>
+<div id="ref-kendall2023epidemiological" class="csl-entry" role="listitem">
+Kendall, Michelle, Daphne Tsallis, Chris Wymant, et al. 2023. <span>“Epidemiological Impacts of the NHS COVID-19 App in England and Wales Throughout Its First Year.”</span> <em>Nature Communications</em> 14 (1): 1–10.
+</div>
+<div id="ref-liu2022estimating" class="csl-entry" role="listitem">
+Liu, Yanwen, Shi Zhao, Sukhyun Ryu, Jinjun Ran, Junhua Fan, and Daihai He. 2022. <span>“Estimating the Incubation Period of SARS-CoV-2 Omicron BA. 1 Variant in Comparison with That During the Delta Variant Dominance in South Korea.”</span> <em>One Health</em> 15: 100425.
+</div>
+<div id="ref-lueks2021toward" class="csl-entry" role="listitem">
+Lueks, Wouter, Justus Benzler, Dan Bogdanov, et al. 2021. <span>“Toward a Common Performance and Effectiveness Terminology for Digital Proximity Tracing Applications.”</span> <em>Frontiers in Digital Health</em> 3: 677929.
+</div>
+<div id="ref-madewell2022household" class="csl-entry" role="listitem">
+Madewell, Zachary J, Yang Yang, Ira M Longini, M Elizabeth Halloran, and Natalie E Dean. 2022. <span>“Household Secondary Attack Rates of SARS-CoV-2 by Variant and Vaccination Status: An Updated Systematic Review and Meta-Analysis.”</span> <em>JAMA Network Open</em> 5 (4): e229317–17.
+</div>
+<div id="ref-rodriguez2021population" class="csl-entry" role="listitem">
+<span class="nocase">Rodrı́guez, Pablo, Santiago Graña, Eva Elisa Alvarez-León, et al.</span> 2021. <span>“A Population-Based Controlled Experiment Assessing the Epidemiological Impact of Digital Contact Tracing.”</span> <em>Nature Communications</em> 12 (1): 587.
+</div>
+<div id="ref-salathe2018digital" class="csl-entry" role="listitem">
+Salathé, Marcel. 2018. <span>“Digital Epidemiology: What Is It, and Where Is It Going?”</span> <em>Life Sciences, Society and Policy</em> 14 (1): 1.
+</div>
+<div id="ref-salathe2023covid" class="csl-entry" role="listitem">
+Salathé, Marcel. 2023. <span>“COVID-19 Digital Contact Tracing Worked—Heed the Lessons for Future Pandemics.”</span> <em>Nature</em> 619 (7968): 31–33.
+</div>
+<div id="ref-salathe2020early" class="csl-entry" role="listitem">
+<span class="nocase">Salathé, Marcel, Christian L. Althaus, Nanina Anderegg, et al.</span> 2020a. <span>“Early Evidence of Effectiveness of Digital Contact Tracing for SARS-CoV-2 in Switzerland.”</span> <em>Swiss Medical Weekly</em> 150 (5153): w20457. <a href="https://doi.org/10.4414/smw.2020.20457">https://doi.org/10.4414/smw.2020.20457</a>.
+</div>
+<div id="ref-salathe2020covid" class="csl-entry" role="listitem">
+<span class="nocase">Salathé, Marcel, Christian L Althaus, Richard Neher, et al.</span> 2020b. <span>“COVID-19 Epidemic in Switzerland: On the Importance of Testing, Contact Tracing and Isolation.”</span> <em>Swiss Medical Weekly</em> 150 (1112): w20225–25.
+</div>
+<div id="ref-smieszek2019assessing" class="csl-entry" role="listitem">
+Smieszek, Timo, Gianrocco Lazzari, and Marcel Salathé. 2019. <span>“Assessing the Dynamics and Control of Droplet-and Aerosol-Transmitted Influenza Using an Indoor Positioning System.”</span> <em>Scientific Reports</em> 9 (1): 2185.
+</div>
+<div id="ref-troncoso2022deploying" class="csl-entry" role="listitem">
+<span class="nocase">Troncoso, Carmela, Dan Bogdanov, Edouard Bugnion, et al.</span> 2022. <span>“Deploying Decentralized, Privacy-Preserving Proximity Tracing.”</span> <em>Communications of the ACM</em> 65 (9): 48–57.
+</div>
+<div id="ref-troncoso2020decentralized" class="csl-entry" role="listitem">
+<span class="nocase">Troncoso, Carmela, Mathias Payer, Jean-Pierre Hubaux, et al.</span> 2020. <span>“Decentralized Privacy-Preserving Proximity Tracing.”</span> <em>arXiv Preprint arXiv:2005.12273</em>.
+</div>
+<div id="ref-wang2021airborne" class="csl-entry" role="listitem">
+Wang, Chia C, Kimberly A Prather, Josué Sznitman, et al. 2021. <span>“Airborne Transmission of Respiratory Viruses.”</span> <em>Science</em> 373 (6558): eabd9149.
+</div>
+<div id="ref-von2021drivers" class="csl-entry" role="listitem">
+<span class="nocase">Wyl, Viktor von, Marc Höglinger, Chloé Sieber, et al.</span> 2021. <span>“Drivers of Acceptance of COVID-19 Proximity Tracing Apps in Switzerland: Panel Survey Analysis.”</span> <em>JMIR Public Health and Surveillance</em> 7 (1): e25701.
+</div>
+<div id="ref-wymant2021epidemiological" class="csl-entry" role="listitem">
+<span class="nocase">Wymant, Chris, Luca Ferretti, Daphne Tsallis, et al.</span> 2021. <span>“The Epidemiological Impact of the NHS COVID-19 App.”</span> <em>Nature</em> 594 (7863): 408–12.
+</div>
+<div id="ref-zhang2020americans" class="csl-entry" role="listitem">
+Zhang, Baobao, Sarah Kreps, Nina McMurry, and R Miles McCain. 2020. <span>“Americans’ Perceptions of Privacy and Surveillance in the COVID-19 Pandemic.”</span> <em>Plos One</em> 15 (12): e0242652.
+</div>
+</div>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><a href="https://en.wikipedia.org/wiki/Global_Internet_usage">https://en.wikipedia.org/wiki/Global_Internet_usage</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="https://www.centerforhealthsecurity.org/our-work/publications/2020/a-national-plan-to-enable-comprehensive-covid-19-case-finding-and-contact-tracing-in-the-us">https://www.centerforhealthsecurity.org/our-work/publications/2020/a-national-plan-to-enable-comprehensive-covid-19-case-finding-and-contact-tracing-in-the-us</a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="https://www.medrxiv.org/content/10.1101/2020.03.08.20032946v1?versioned=true">https://www.medrxiv.org/content/10.1101/2020.03.08.20032946v1?versioned=true</a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><a href="https://www.google.com/covid19/exposurenotifications/">https://www.google.com/covid19/exposurenotifications/</a>, <a href="https://developer.apple.com/exposure-notification/">https://developer.apple.com/exposure-notification/</a><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><a href="https://www.economist.com/china/2020/02/29/to-curb-covid-19-china-is-using-its-high-tech-surveillance-tools">https://www.economist.com/china/2020/02/29/to-curb-covid-19-china-is-using-its-high-tech-surveillance-tools</a><a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><a href="https://www.coronawarn.app/en/blog/2021-04-21-corona-warn-app-version-2-0/">https://www.coronawarn.app/en/blog/2021-04-21-corona-warn-app-version-2-0/</a><a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><a href="https://www.ncsc.admin.ch/ncsc/en/home/dokumentation/covid-public-security-test/infos.html">https://www.ncsc.admin.ch/ncsc/en/home/dokumentation/covid-public-security-test/infos.html</a><a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><a href="https://github.com/corona-warn-app/cwa-documentation/blob/main/event_registration.md">https://github.com/corona-warn-app/cwa-documentation/blob/main/event_registration.md</a><a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p><a href="https://www.apple.com/newsroom/2020/04/apple-and-google-partner-on-covid-19-contact-tracing-technology/">https://www.apple.com/newsroom/2020/04/apple-and-google-partner-on-covid-19-contact-tracing-technology/</a><a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p><a href="https://health.ec.europa.eu/publications/european-interoperability-certificate-governance-security-architecture-contact-tracing-and-warning_en">https://health.ec.europa.eu/publications/european-interoperability-certificate-governance-security-architecture-contact-tracing-and-warning_en</a><a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p><a href="https://op.europa.eu/en/publication-detail/-/publication/69f8bd22-7065-11ed-9887-01aa75ed71a1">https://op.europa.eu/en/publication-detail/-/publication/69f8bd22-7065-11ed-9887-01aa75ed71a1</a><a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p><a href="https://en.wikipedia.org/wiki/TraceTogether#Controversy_over_police_access">https://en.wikipedia.org/wiki/TraceTogether#Controversy_over_police_access</a><a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p><a href="https://www.dw.com/en/german-police-under-fire-for-misuse-of-covid-contact-tracing-app/a-60393597">https://www.dw.com/en/german-police-under-fire-for-misuse-of-covid-contact-tracing-app/a-60393597</a><a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p><a href="https://www.buzzfeednews.com/article/carolinehaskins1/coronavirus-contact-tracing-google-apple">https://www.buzzfeednews.com/article/carolinehaskins1/coronavirus-contact-tracing-google-apple</a><a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch6.html" class="pagination-link" aria-label="Spatial Models &amp; Network Models">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Spatial Models &amp; Network Models</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch8.html" class="pagination-link" aria-label="Digital Public Health Surveillance">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Digital Public Health Surveillance</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2024, Marcel Salathé. All Rights Reserved.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

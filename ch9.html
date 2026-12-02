@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>9&nbsp; Digital Health Cohorts &amp; Trials – Digital Epidemiology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch11.html" rel="next">
+<link href="./ch8.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e6294f8a9fdd415bba75efa9e95c64b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script defer="" data-domain="digitalepibook.com" src="https://plausible.io/js/script.js"></script>
+
+
+<link rel="stylesheet" href="interactive/interactive.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Digital Epidemiology</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/salathe/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://mastodon.social/%40marcelsalathe"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch9.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Digital Health Cohorts &amp; Trials</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Testing &amp; Diagnostics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Epidemiological Studies</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Infectious Disease Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Modeling Infectious Diseases</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Spatial Models &amp; Network Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Digital Contact Tracing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Digital Public Health Surveillance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch9.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Digital Health Cohorts &amp; Trials</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Ethics of Digital Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-emergence-of-digital-studies" id="toc-the-emergence-of-digital-studies" class="nav-link active" data-scroll-target="#the-emergence-of-digital-studies"><span class="header-section-number">9.1</span> The emergence of digital studies</a></li>
+  <li><a href="#examples-of-digital-cohorts-trials" id="toc-examples-of-digital-cohorts-trials" class="nav-link" data-scroll-target="#examples-of-digital-cohorts-trials"><span class="header-section-number">9.2</span> Examples of digital cohorts &amp; trials</a></li>
+  <li><a href="#recruitment-consent-and-retention" id="toc-recruitment-consent-and-retention" class="nav-link" data-scroll-target="#recruitment-consent-and-retention"><span class="header-section-number">9.3</span> Recruitment, consent, and retention</a></li>
+  <li><a href="#data-collection" id="toc-data-collection" class="nav-link" data-scroll-target="#data-collection"><span class="header-section-number">9.4</span> Data collection</a></li>
+  <li><a href="#data-analysis" id="toc-data-analysis" class="nav-link" data-scroll-target="#data-analysis"><span class="header-section-number">9.5</span> Data analysis</a></li>
+  <li><a href="#the-future-of-digital-cohorts-and-trials" id="toc-the-future-of-digital-cohorts-and-trials" class="nav-link" data-scroll-target="#the-future-of-digital-cohorts-and-trials"><span class="header-section-number">9.6</span> The future of digital cohorts and trials</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-digital-health-cohorts-trials" class="quarto-section-identifier"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Digital Health Cohorts &amp; Trials</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="the-emergence-of-digital-studies" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="the-emergence-of-digital-studies"><span class="header-section-number">9.1</span> The emergence of digital studies</h2>
+<p>We concluded the previous chapter by noting that wearable devices are becoming more widespread and are increasingly able to deliver data that meets the quality standards expected from clinical measurements. While this development has implications for digital public health surveillance, its impact extends beyond that. In <a href="ch3.html" class="quarto-xref"><span>Chapter 3</span></a>, we explored various study types that can provide epidemiological insights, such as cohort studies and randomized controlled trials. Like public health surveillance, epidemiological studies are strongly influenced by the tools and methods of the digital age. Digital cohorts and trials have emerged more recently compared to digital public health surveillance. The earlier development of digital public health surveillance can be attributed to its greater flexibility for experimentation. In contrast, cohort studies and trials tend to be very resource-intensive endeavors, even in their pilot stages, which limits the opportunities for such exploratory approaches. The emergence of digital cohorts and trials in recent years largely reflects the data quality from modern mobile and wearable devices, along with other factors such as widespread adoption of smartphones and internet usage.</p>
+<p>Cohort studies and trials are resource-intensive for several reasons, but the primary factor is the frequent interaction between individual participants and health experts for purposes such as recruitment, consent, retention, or data collection. Most of the time, participants must travel to the location of the health experts, such as a study site or a hospital, which incurs time and monetary costs. These inefficiencies contribute to generally low cohort and trial participation rates. Even for diseases like cancer, participation rates are often less than 10% <span class="citation" data-cites="unger2019systematic">(<a href="references.html#ref-unger2019systematic" role="doc-biblioref">Unger et al. 2019</a>)</span>, with the main factors being trial availability, eligibility, and patient and physician attitudes toward trial participation. Similarly, in recent decades, participation in long-term cohorts has dropped from 80% to 30-40% <span class="citation" data-cites="nohr2018investigate">(<a href="references.html#ref-nohr2018investigate" role="doc-biblioref">Nohr and Liew 2018</a>)</span>. Additionally, minorities are often underrepresented in studies, even when they are disproportionately affected by the focal illness of the study <span class="citation" data-cites="editors2021striving">(<a href="references.html#ref-editors2021striving" role="doc-biblioref">Editors 2021</a>)</span>. Digital technologies have the potential to address some of these issues, at least in part. Consequently, there has been a growing interest in how digital cohorts and digital trials can improve study access, engagement, and cost-effectiveness, among other factors <span class="citation" data-cites="inan2020digitizing">(<a href="references.html#ref-inan2020digitizing" role="doc-biblioref"><span class="nocase">Inan et al.</span> 2020</a>)</span>.</p>
+<p>It’s worth clarifying what we mean by digital cohorts and digital trials. Building upon an earlier definition of digital epidemiology, I propose defining cohort and trial studies as those enabled by the tools and data sources of the digital age – an era characterized by the widespread presence of computational technology. Such tools and data sources have been a part of clinical studies for more than two decades now. A 2020 study showed that the use of so-called “connected digital products” (e.g., products that capture physiological and behavioral metrics) has grown substantially since 2000, with an annual growth rate of over 30% when including all complete data until 2017 <span class="citation" data-cites="marra2020quantifying">(<a href="references.html#ref-marra2020quantifying" role="doc-biblioref">Marra et al. 2020</a>)</span>. In the latter years, the most common types of products were smartphone-enabled technology and mobile apps, reflecting their widespread use.</p>
+<div id="fig-growth" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-growth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch9/growth.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-growth-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.1: Growth of trials using so-called “connected digital technology”. Colors indicate FDA development phase. CAGR stands for compound annual growth rate. Source: <span class="citation" data-cites="marra2020quantifying">Marra et al. (<a href="references.html#ref-marra2020quantifying" role="doc-biblioref">2020</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>Digital studies are not only characterized by including digital data collection methods but also by using digital technology for recruitment, consent, and engagement. This means that study participants may never have to interact physically with the study team or healthcare professionals, which is why they are sometimes called <strong>siteless</strong> or <strong>decentralized</strong> studies (but note that decentralized studies could, in principle, be non-digital if participants have to do site visits). There is thus a continuum of study types reflecting the extent to which digital technology is used. Defining a threshold of digital technology use at which a study can be called a digital study will hardly be helpful. What is clear is that the use of digital technology in cohort and trial studies will only increase, and we will increasingly see studies that are entirely, or almost entirely, run on digital infrastructure.</p>
+<p>The terms <strong>digital cohort</strong> and <strong>digital trial</strong> are slowly starting to become more commonly used. On the one hand, the concept is relatively new, and the establishment and broad acceptance of terminology takes time. On the other hand, as we’ve seen above, such studies have been referred to as siteless or decentralized studies. Other studies have been called mobile-phone-based studies, mobile health studies, virtual studies, contactless studies, remote studies, and more terms exist. In my view, the terms digital cohort and digital trial integrate well into the overall theme of digital health and digital epidemiology. But perhaps more importantly, the term “digital” captures the main cause of this development. Studies can now be siteless <em>because</em> they are digital, and not the other way around. Mobile health, or mHealth, is an established term but has rapidly been incorporated by the broader umbrella term digital health. For example, the US Food &amp; Drug Administration (FDA) defines digital health to include categories “such as mobile health (mHealth), health information technology (IT), wearable devices, telehealth and telemedicine, and personalized medicine.” Ultimately, which term will become the standard in the long run remains to be seen, and you should be aware that there are currently multiple terms that all refer to essentially the same development.</p>
+</section>
+<section id="examples-of-digital-cohorts-trials" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="examples-of-digital-cohorts-trials"><span class="header-section-number">9.2</span> Examples of digital cohorts &amp; trials</h2>
+<p>In the following, we are going to highlight a few studies that can serve as instructive examples of digital cohorts and trials. Recall that the key difference between cohorts and trials is that the former is observational in nature, while the latter is experimental and involves an intervention.</p>
+<p>In late 2017, Apple and its collaborators launched the Apple Heart Study to identify irregular heart rhythms, specifically atrial fibrillation<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. The study was open to participants in the US who had not previously been diagnosed with atrial fibrillation and owned an Apple Watch. Participation was contingent on providing electronically signed informed consent. Once the watch identified possible atrial fibrillation, participants would receive a free telemedicine consultation, after which they would be sent an electrocardiogram (ECG) patch for further monitoring. After returning the ECG patches by mail, they were interpreted by clinicians. The study found that even though the probability of a participant being notified of potential atrial fibrillation was low (0.52% of 419,297 enrolled participants), among those who were notified, more than a third (34%) had atrial fibrillation confirmed by the ECG patch <span class="citation" data-cites="perez2019large">(<a href="references.html#ref-perez2019large" role="doc-biblioref"><span class="nocase">Perez et al.</span> 2019</a>)</span>. Of those who wore an ECG patch and received an irregular heart rhythm notification simultaneously, 84% were diagnosed with atrial fibrillation. In other words, the positive predictive value of having atrial fibrillation when receiving a notification is 0.84 (95% CI 0.76 - 0.92).</p>
+<p>The Apple Heart Study required participants to download a study-specific app. In late 2019, Apple launched the Apple Research app (US only), which allows people to opt into research studies, serving as a single portal for digital studies coordinated in collaboration with Apple. The three studies launched since then are the Apple Women’s Health Study <span class="citation" data-cites="mahalingaiah2022design">(<a href="references.html#ref-mahalingaiah2022design" role="doc-biblioref"><span class="nocase">Mahalingaiah et al.</span> 2022</a>)</span>, the Apple Heart &amp; Movement Study, and the Apple Hearing Study <span class="citation" data-cites="neitzel2022toward">(<a href="references.html#ref-neitzel2022toward" role="doc-biblioref">Neitzel et al. 2022</a>)</span>. All studies are conducted in partnership with research institutions. Informed consent is provided directly in the app. Most of the studies involve the completion of occasional surveys and sharing some data collected on the phone or the Apple Watch. Similarly, Google launched a portal for digital health studies called “Google Health Studies.” As of early 2023, the portal features two studies: the Digital Wellbeing Study<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> and the Respiratory Health Study<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>. While the studies are ongoing, the first results are beginning to be published. Data from the Apple Women’s Health Study indicated that attempts to conceive during the first few months of the COVID-19 pandemic showed a declining trend compared to pre-pandemic levels <span class="citation" data-cites="fruh2022attempts">(<a href="references.html#ref-fruh2022attempts" role="doc-biblioref"><span class="nocase">Fruh et al.</span> 2022</a>)</span>. In addition, data from the study enabled the investigation of the role of COVID-19 vaccination on menstrual cycle length <span class="citation" data-cites="gibson2022covid">(<a href="references.html#ref-gibson2022covid" role="doc-biblioref"><span class="nocase">Gibson et al.</span> 2022</a>)</span>. The study found that vaccinated women experienced a small, non-persistent increase in cycle length for approximately 1-2 cycles post-vaccination. The ability to conduct such pragmatic investigations is a strength of longitudinal cohorts in general, but the digital nature of the studies additionally provides speed and scale.</p>
+<p>Whether the model of a portal app will become commonplace remains to be seen. Neither portal has so far seen massive traction, with just five studies launched within three years. Whether the COVID-19 pandemic played a role in this slow start is unclear. Importantly, digital cohorts need not necessarily go through such portal apps. The Apple framework <em>ResearchKit</em> allows researchers and developers to create apps for health research, and numerous digital cohorts have made use of this framework. For example, the MyHeart Counts cardiovascular health study launched in 2015 collected data from over 40,000 participants through a study-specific smartphone app <span class="citation" data-cites="mcconnell2017feasibility">(<a href="references.html#ref-mcconnell2017feasibility" role="doc-biblioref"><span class="nocase">McConnell et al.</span> 2017</a>)</span>. The data included physical activity, health surveys, and sensor readings from a 6-minute walk test. While primarily a feasibility study, results indicated that there was no association between participants’ perception of their activity and sensor-estimated activity, or between their perceived and calculated cardiovascular risk. Similarly, the mPower study was launched in early 2015, collecting smartphone-based sensor data from participants while they performed assessments (speeded tapping, gait/balance, phonation or memory) used to evaluate motor symptoms of Parkinson’s Disease <span class="citation" data-cites="bot2016mpower">(<a href="references.html#ref-bot2016mpower" role="doc-biblioref"><span class="nocase">Bot et al.</span> 2016</a>)</span>. The study found that performance on tasks was predictive of self-reported Parkinson’s Disease status and correlated with in-clinic evaluation of disease severity <span class="citation" data-cites="omberg2022remote">(<a href="references.html#ref-omberg2022remote" role="doc-biblioref"><span class="nocase">Omberg et al.</span> 2022</a>)</span>. Another study using ResearchKit, the Asthma Mobile Health Study <span class="citation" data-cites="chan2017asthma">(<a href="references.html#ref-chan2017asthma" role="doc-biblioref"><span class="nocase">Chan et al.</span> 2017</a>)</span>, collected longitudinal data using a study-specific app. The app collected electronic asthma diary data, tracking asthma symptoms and potential triggers as well as geographically specific weather and pollution information, using phone location services. Increased reporting of asthma symptoms was associated with regions affected by heat, pollen, and wildfires. Google does not currently offer an equivalent framework, but third-party frameworks like ResearchStack<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> aim to make apps using ResearchKit easily portable to Android.</p>
+<p>The widespread adoption of smartphones has led to a rising popularity of health apps that were not specifically designed for use in cohort studies. However, such apps may provide fertile ground for retrospective digital cohort studies, where the data is used to discover patterns and associations with outcomes of interest. Menstrual tracking apps are a great use case. Such apps, designed to assist women in tracking their menstrual cycles, can provide data to improve our understanding of menstrual health and its connection to women’s health on a large scale. A 2019 study using retrospective self-observation data from two mobile apps – a dataset of more than 30 million days of observations from over 2.7 million cycles for about 200,000 users – found that “follicular phase average duration and range were larger than previously reported, with only 24% of ovulations occurring at cycle days 14 to 15, while the luteal phase duration and range were in line with previous reports, although short luteal phases (10 days or less) were more frequently observed (in up to 20% of cycles)” <span class="citation" data-cites="symul2019assessment">(<a href="references.html#ref-symul2019assessment" role="doc-biblioref">Symul et al. 2019</a>)</span>. It’s difficult to imagine such population-level insights from self-reported observations without using a digital approach. A 2021 study on an even larger scale, using data from 3.3 million women from 109 countries, found that the menstrual cycle had a greater effect on most measured dimensions of mood (i.e., happy or sad), behavior (i.e., sexual activity), and vital signs (i.e., basal body temperature) than daily, weekly, and seasonal cycles <span class="citation" data-cites="pierson2021daily">(<a href="references.html#ref-pierson2021daily" role="doc-biblioref">Pierson et al. 2021</a>)</span>.</p>
+<p>Digital trials are a relatively new development, and there are only a few successful examples. There are numerous references to digital trials in the literature that upon closer inspection are not trials, but rather cohorts or other non-interventional study types. A randomized controlled trial published in 2005 on the effect of the herbal extract kava and valerian on anxiety and insomnia is the first fully digital trial <span class="citation" data-cites="jacobs2005internet">(<a href="references.html#ref-jacobs2005internet" role="doc-biblioref">Jacobs et al. 2005</a>)</span>. It randomized 391 participants into three groups: kava and valerian placebo (n = 121), valerian and kava placebo (n = 135), and double placebo (n = 135). Participants received the study compounds via mail. Outcome measures were reported changes from baseline levels of anxiety and insomnia via a study-specific website. While the study established the feasibility of digital trials, neither kava nor valerian had an effect on anxiety or insomnia that was different from the placebo effect. The REMOTE trial, published in 2014, was the first fully digital trial of a new drug under investigation <span class="citation" data-cites="orri2014web">(<a href="references.html#ref-orri2014web" role="doc-biblioref">Orri et al. 2014</a>)</span>. Designed as a phase 4 trial, it was based on previous site-based trials of the same drug, which allowed for the comparison of the two approaches. The drug was shipped to participants’ residences via overnight delivery, and participants had to enter data via a mobile feature phone (Nokia 6301) with a custom study app. While attracting thousands of initial study registrations, high drop-out rates during subsequent verification steps brought down the number of randomized patients to just 18. Experiences from the REMOTE trial were nevertheless highly insightful for future digital trials. Another 2014 study reported results from a randomized controlled trial in children with autism spectrum disorder (ASD), with the goal of assessing the effect of omega-3 fatty acids on hyperactivity <span class="citation" data-cites="bent2014internet">(<a href="references.html#ref-bent2014internet" role="doc-biblioref">Bent et al. 2014</a>)</span>. It randomized 57 children into two groups, one of them a placebo group. All data were collected through the internet, and the intervention was delivered via mail. However, the difference in outcome was not statistically significant in this small trial.</p>
+<p>The COVID-19 pandemic provided fertile ground for digital trials. In 2020, a randomized trial of hydroxychloroquine - an anti-malaria drug - as postexposure prophylaxis for COVID-19 was conducted as a fully digital trial <span class="citation" data-cites="boulware2020randomized">(<a href="references.html#ref-boulware2020randomized" role="doc-biblioref"><span class="nocase">Boulware et al.</span> 2020</a>)</span>. It managed to recruit and randomize 821 participants who had high-risk household or occupational exposure to a confirmed COVID-19 case into a hydroxychloroquine (n = 414) and a placebo (n = 407) group. Enrollment, consent, and data collection were done via the REDCap system, a browser-based data capture system<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>. Both hydroxychloroquine and placebo were shipped overnight to participants’ homes. Due to limited access to testing, COVID-19 status was assigned by infectious disease physicians reviewing participants’ reported symptoms. The incidence among participants did not differ significantly between the groups (<a href="#fig-nejm-covid" class="quarto-xref">Figure&nbsp;<span>9.2</span></a>).</p>
+<div id="fig-nejm-covid" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-nejm-covid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch9/nejm_covid.png" class="img-fluid figure-img" width="500">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nejm-covid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.2: Cumulative incidence (with 95% confidence interval) of COVID-19 in hydroxychloroquine and placebo groups in a fully digital randomized controlled trial. Source: <span class="citation" data-cites="boulware2020randomized"><span class="nocase">Boulware et al.</span> (<a href="references.html#ref-boulware2020randomized" role="doc-biblioref">2020</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>In the same year, another entirely digital randomized controlled trial assessed the effect of fluvoxamine, an antidepressant drug, on clinical deterioration during COVID-19 illness. 152 participants were randomized into a fluvoxamine (n = 80) and a placebo (n = 72) group <span class="citation" data-cites="lenze2020fluvoxamine">(<a href="references.html#ref-lenze2020fluvoxamine" role="doc-biblioref"><span class="nocase">Lenze et al.</span> 2020</a>)</span>. Participants received both the study medication and various data collection devices, such as an oxygen saturation monitor and an automated blood pressure monitor, delivered to their door. Data collection was done using the REDCap system as well. In this preliminary study, the results indicated that patients treated with fluvoxamine had a lower likelihood of clinical deterioration, but the effect was small.</p>
+<p>In 2021, the ADAPTABLE study <span class="citation" data-cites="jones2021comparative">(<a href="references.html#ref-jones2021comparative" role="doc-biblioref"><span class="nocase">Jones et al.</span> 2021</a>)</span> published results from a digital trial, randomizing 15,076 participants into a low-dose (81mg, n = 7,540) and a high-dose (325mg, n=7,536) aspirin group. The outcomes of interest were death from any cause, or hospitalization due to heart attack or stroke, for which the study found no significant difference between the two groups. Interestingly, participant recruitment occurred through electronic health records (EHRs), and data collection was performed through a patient portal website, as well as through EHRs and linkage to private and public health insurance claims data.</p>
+</section>
+<section id="recruitment-consent-and-retention" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="recruitment-consent-and-retention"><span class="header-section-number">9.3</span> Recruitment, consent, and retention</h2>
+<p>Every study involving human subjects begins with letting people know that the study exists. This is more difficult than it sounds: participant recruitment is the single biggest cause of clinical trial delays <span class="citation" data-cites="ali2020virtual">(<a href="references.html#ref-ali2020virtual" role="doc-biblioref">Ali et al. 2020</a>)</span>. A variety of studies looking at incomplete participant recruitment indicate that enrolling a sufficient number of participants is a major problem <span class="citation" data-cites="fogel2018factors">(<a href="references.html#ref-fogel2018factors" role="doc-biblioref">Fogel 2018</a>)</span>. A study that analyzed initiated phase 2 and 3 intervention trials registered as closed in 2011 found that 19% failed to accrue the necessary number of participants <span class="citation" data-cites="carlisle2015unsuccessful">(<a href="references.html#ref-carlisle2015unsuccessful" role="doc-biblioref">Carlisle et al. 2015</a>)</span>. Given the widespread adoption of the internet today, digital recruitment has the potential of reaching enormous numbers of potential participants. However, getting people’s attention in today’s digital landscape is anything but easy. The Apple Watch study mentioned above had enrolled over 400,000 participants, highlighting that participant access is going to be a key benefit that major platforms offer. Overall, online recruitment is expected to be more efficient than offline recruitment. A 2017 study <span class="citation" data-cites="christensen2017costs">(<a href="references.html#ref-christensen2017costs" role="doc-biblioref"><span class="nocase">Christensen et al.</span> 2017</a>)</span> found that when comparing online and offline recruitment efforts for a digital cohort, more than 80% of participants were recruited with online methods, and the cost for online recruitment per participant was lower.</p>
+<p>Once participants are informed about a study and are interested in participating, they need to give informed consent. Informed consent is a key element in any study with human participants, and the idea of providing consent electronically initially caused some concern. However, there is now increasing guidance on electronic consent, for example from the FDA<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a>, which has streamlined the process. In contrast, the situation is more complex in the EU, where there is a large variety of laws and guidelines in the different countries <span class="citation" data-cites="de2022digitizing">(<a href="references.html#ref-de2022digitizing" role="doc-biblioref">De Sutter et al. 2022</a>)</span>. Informed consent goes beyond simply agreeing to participate in a study - studies must disclose all relevant information, participants must understand what they’re signing up for, and must be able to make a decision free from any influence <span class="citation" data-cites="grady2017changing">(<a href="references.html#ref-grady2017changing" role="doc-biblioref">Grady et al. 2017</a>)</span>. Compared to traditional paper methods, digital methods can dramatically improve this process. A study can provide interactive content to participants, including audio and video. Participants’ understanding of what they agreed to can be assessed with questionnaires that can potentially be personalized, with links to more information. Independent decision-making free from influence is easier because participants can just stop the process without having to say no to a person, which makes many people uncomfortable. Finally, agreement can be gathered in various forms, from checking a box to providing a digital signature. However, while these aspects are certainly positive, there are also downsides. In particular, implementing a digital consent process with all the features described above can be quite complex. Perhaps more importantly, the question of verifying participants - i.e., making sure that they really are who they say they are - can be quite difficult. As most electronic consent guidance documents indicate, verification is not always warranted, but when it is, dropout rates during verification steps can be substantial. A recent review on electronic consent found that the approach is well-received by participants <span class="citation" data-cites="skelton2020electronic">(<a href="references.html#ref-skelton2020electronic" role="doc-biblioref">Skelton et al. 2020</a>)</span>. Continued streamlining of the process through platforms like REDCap, Apple Research, or Google Health Studies will further make the process more user-friendly.</p>
+<p>Once consented, participants need to stay engaged in the study. This is a further challenge, as a recent review on digital health studies indicated <span class="citation" data-cites="pratap2020indicators">(<a href="references.html#ref-pratap2020indicators" role="doc-biblioref"><span class="nocase">Pratap et al.</span> 2020</a>)</span>. The study analyzed seven digital cohorts and one digital trial, and sought to identify factors associated with increase in participant retention time. Based on data from over 100,000 participants in the US, a survival analysis revealed three factors associated with higher retention rates: older age, having the clinical condition of interest, and being referred by a clinician to the study (<a href="#fig-retention" class="quarto-xref">Figure&nbsp;<span>9.3</span></a>). In addition, while only one of the eight studies compensated participants, that study had by far the highest retention, indicating that monetary incentives could play an important role to enhance engagement. Another review <span class="citation" data-cites="daniore2022enrollment">(<a href="references.html#ref-daniore2022enrollment" role="doc-biblioref">Daniore et al. 2022</a>)</span> looked at 37 digital health studies - defined as longitudinal studies that use mobile technology to perform all key steps online - to assess retention. It tested the hypotheses that incentives and nudges would increase study enrollment and completion, and that increased task complexity would decrease them. However, and perhaps surprisingly, no such effects could be found. One should of course be careful in interpreting these results, as the numbers of digital health cohorts and trials is still relatively small. And while high drop-off rates may be concerning from a study perspective, the data may nevertheless provide key insights into why people stop participating in a study. Future work would certainly benefit from incorporating insights from the social sciences in order to increase enrollment and maximize retention.</p>
+<div id="fig-retention" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-retention-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch9/retention.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-retention-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.3: Survival analysis in digital cohorts and trials. Top left panel shows higher retention with older age; the top right panel shows high retention when participants have a clinical condition of interest; and the bottom panel shows higher retention when participants are referred to the study by clinicians. Source: <span class="citation" data-cites="pratap2020indicators"><span class="nocase">Pratap et al.</span> (<a href="references.html#ref-pratap2020indicators" role="doc-biblioref">2020</a>)</span>
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="data-collection" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="data-collection"><span class="header-section-number">9.4</span> Data collection</h2>
+<p>Data collection is at the core of any cohort or trial, and a key aspect about digital cohorts and trials is the digital nature of data collection. Collecting data digitally has a number of important consequences. Perhaps the most important is that data can be collected in the situation in which study participants’ lives unfold, rather than at a clinical site. This <strong>in situ data collection</strong> - in situ meaning “in the original place” - is a tremendous advantage, because the resulting data has the potential to be a more accurate description of reality than data collected in a clinical environment. Of course, data collected in a clinical environment will continue to be extremely useful, but that is in spite of the location of data collection, not because of it. Clinical data collection benefits from cutting-edge technological and scientific instruments, which can be very expensive, large, and complicated to use. Over time, most technology undergoes a process of miniaturization, and as it evolves for mass usage, it becomes more affordable and easy to use. Furthermore, in situ data collection enables the continuous, longitudinal capture of data, providing a more information-rich picture of the exposures and outcomes of interest. The approach of in situ data collection has a long history in the psychological sciences, where it is known as <strong>experience sampling method</strong>, or <strong>ecological momentary assessment (EMA)</strong> <span class="citation" data-cites="shiffman2008ecological">(<a href="references.html#ref-shiffman2008ecological" role="doc-biblioref">Shiffman et al. 2008</a>)</span>.</p>
+<p>In situ data collection means that the participants have to collect the data themselves, which has a number of important consequences. The first is that the work of data collection is handed over to participants, which can have negative effects on retention, as discussed above. A special focus should thus be on the reduction of the burden associated with data collection. In this context, an important difference has to be made between <strong>active and passive data collection</strong>. Active data collection refers to the collection of data in which participants actively engage in the collection process, for example by filling out surveys. Passive data collection, on the other hand, refers to the collection of data that happens automatically, for example through sensors. As an example, let us take a look at the data collection efforts of the Food &amp; You study<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> on personalized nutrition. In this study, participants collected data of various types: demographic data, nutritional data, blood glucose data, physical activity, microbiota data, sleep data, and other data collected by survey. Some of the data was collected actively, including all the survey data, as well as the nutritional data, which participants record though an AI-assisted food tracking app (MyFoodRepo). Some of the data was collected passively, such as the blood glucose levels, which were recorded using an continuous glucose monitor sensor attached to the upper arm. Some data could be collected in either fashion, active or passive, depending on the preference of the participant. For example, some participants have activity trackers or smartwatches, and can thus collect physical activity data passively. Others prefer to report physical activity data in the form of survey responses.</p>
+<p>In general, cohorts will increasingly attempt to collect data passively, as the burden on participants is much smaller. <a href="#fig-food-and-you-retention" class="quarto-xref">Figure&nbsp;<span>9.4</span></a> shows data collection success in the Food &amp; You cohort for blood glucose data, which was collected passively; for diet, which was collected actively; and for sleep and physical activity data, which was collected both actively and passively. The figure clearly shows the higher retention for fully passively collected data. Unless the blood glucose sensor fell off prematurely, the retention is close to 100%. Interestingly, data collection wasn’t fully passive, as participants had to collect the data from the on-body sensor to their mobile phone by hovering their phone over the sensor at least every 8 hours. In cases where the data wasn’t collected after 8 hours, it was lost. This active part of blood glucose data collection led to some data loss, as can be seend in the top panel of <a href="#fig-food-and-you-retention" class="quarto-xref">Figure&nbsp;<span>9.4</span></a>. Similarly, while the percentage of food data is very high (especially considering that participants were asked to track every single dietary intake), there is nevertheless a clear pattern of fatigue visible in the data.</p>
+<div id="fig-food-and-you-retention" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-food-and-you-retention-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch9/food_and_you_retention.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-food-and-you-retention-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.4: Retention data from the Food &amp; You cohort. The top panel shows the number of available days of data, per participant, from a continuous glucose monitor (cgm). The lower panel shows the number of available days of data, per participant, from a food tracking app, MyFoodRepo. Cohort B is the largest subcohort with 869 participants.
+</figcaption>
+</figure>
+</div>
+<p>The second important consequence of participant-driven data collection is <strong>data quality</strong>. Because study investigators are not with the participant when the data are collected, the question about data quality naturally arises. In general, self-reported data is known to suffer from potential biases <span class="citation" data-cites="althubaiti2016information">(<a href="references.html#ref-althubaiti2016information" role="doc-biblioref">Althubaiti 2016</a>)</span>, such as the <em>social desirability bias</em>, where participants may preferably provide data that they perceive to be viewed positively by others (a known problem for example in nutrition tracking <span class="citation" data-cites="hebert1995social">(<a href="references.html#ref-hebert1995social" role="doc-biblioref">Hebert et al. 1995</a>)</span>), or <em>recall bias</em>, where participants don’t remember a particular activity correctly. Objective measurements, such as those coming from sensors, are not free from data quality issues either. These <strong>digital biomarkers</strong> <span class="citation" data-cites="coravos2019developing">(<a href="references.html#ref-coravos2019developing" role="doc-biblioref">Coravos et al. 2019</a>)</span> have to be continuously assessed for accuracy and precision. This type of validation, however, typically falls on the shoulders of the producer, rather than on the study investigators, although the validation of a digital biomarker could very well be the focus of a study. In addition, study investigators may even develop bespoke technology to measure an exposure or outcome of interest, in which case they have to ensure themselves that the data they collect are accurate.</p>
+<p>As an example, consider the MyFoodRepo app, a mobile app for nutritional tracking, originally specifically designed for the Food &amp; You cohort on personalized nutrition. The app captures nutrition by asking users to take pictures of food, or scan barcodes of packaged products (with a simple text-based fall back option). How much can we trust the data? There are multiple options to increase confidence in the data. First, by the design, the images are assessed by an AI model <span class="citation" data-cites="mohanty2022food">(<a href="references.html#ref-mohanty2022food" role="doc-biblioref">Mohanty et al. 2022</a>)</span>, and then verified or corrected by a human annotator. Thus, all the data that’s collected is ultimately undergoing manual check. However, it’s still possible that participants forget to collect data, or submit data that does not reflect their actual food intake (for example due to social desirability). The Food &amp; You study team decided to compare the data to two other data sources. On the one hand, a comparison with dietary data previously collected with the help of dietician-assisted 24 hour recalls in the same country <span class="citation" data-cites="krieger2018dietary">(<a href="references.html#ref-krieger2018dietary" role="doc-biblioref">Krieger et al. 2018</a>)</span> showed that the population level dietary statistics, even where stratified by age or gender, were very similar. On the other hand, because participants also wore a continuous glucose monitor, study investigators were able to compare time-stamped dietary data to objective, time-stamped glucose response data. While neither method is perfect, they can provide additional insights into the quality of the data. Further validation studies would shed even more light on the ability of the app to capture dietary intake accurately. Given the rapid development of technology, it’s likely that digital cohorts or trials will want to develop or use bespoke technology to measure exposures or outcomes, which then have to be validated separately. Using such technology early on, or even developing it for a given study, does carry a risk of data quality concerns. On the other hand, waiting until technology is independently validated and widespread carries the risk of missing out on new and potentially much better data sources. Ultimately, it will be up to study investigators to strike the right balance. While exploratory studies may be more open to use new technologies, clinical trials of pharmaceutical interventions will likely be much more conservative in their approach.</p>
+</section>
+<section id="data-analysis" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="data-analysis"><span class="header-section-number">9.5</span> Data analysis</h2>
+<p>Digital cohorts and trials have the potential to collect an unprecedented variety and volume of data, which presents unique challenges and opportunities in the realm of data analysis. The diversity of data generated through active and passive data collection methods necessitates the development and adoption of advanced analytical techniques to accurately interpret and derive meaningful insights. Multimodal AI <span class="citation" data-cites="acosta2022multimodal">(<a href="references.html#ref-acosta2022multimodal" role="doc-biblioref">Acosta et al. 2022</a>)</span>, which involves the integration of multiple data types and sources, has emerged as a promising approach to address this need.</p>
+<p>In digital cohorts and trials, data can be collected through various modalities, such as textual (e.g., surveys, questionnaires), visual (e.g., images, videos), auditory (e.g., voice recordings), and sensor-based (e.g., wearables, continuous glucose monitors) inputs. Each modality provides unique insights into the participants’ behaviors, exposures, and outcomes. However, analyzing these diverse data types in isolation may lead to incomplete or even erroneous conclusions. For example, in the absence of dietary intake data, data on physical activity and blood glucose may easily be misinterpreted as being causal, when the main driver of glucose peaks was the consumed food, which is missing in the data.</p>
+<p>Integrating and analyzing multimodal data can be challenging. Each data source has its specific issues, which need to be approached with domain-specific know how. Data for certain modalities may be missing for certain time periods, and may need to be imputed <span class="citation" data-cites="van2021approaches">(<a href="references.html#ref-van2021approaches" role="doc-biblioref">Smeden et al. 2021</a>)</span>. Furthermore, data may be highly distributed for privacy reasons, and thus require decentralized or federated learning approaches to analyze the data while preserving privacy. Additionally, the data may be noisy or unstructured, necessitating the use of advanced machine learning techniques, such as deep learning, to process and extract meaningful patterns. As always, it will be crucial to account for potential biases, both in the data collection process and in the analysis, to ensure valid and generalizable conclusions. Ultimately, the integration of multimodal data necessitates collaboration between domain experts, data scientists, and engineers to develop tailored analytical approaches and models that can effectively handle the complexities and challenges associated with diverse data types coming from digital cohorts and trials.</p>
+</section>
+<section id="the-future-of-digital-cohorts-and-trials" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="the-future-of-digital-cohorts-and-trials"><span class="header-section-number">9.6</span> The future of digital cohorts and trials</h2>
+<p>In the previous chapter, we have looked at modern digital participatory surveillance studies such as the COVID Symptom study, and the DETECT study which combined self-reported symptoms with wearable data. There is a strong overlap between such surveillance studies, and digital cohort studies. Such an overlap is not unique to the digital realm: cohort studies have throughout their existence served as a data source for public health surveillance (see also our earlier discussion on public health surveillance as a Swiss army knife). But digital cohort studies go beyond providing data for public health surveillance. As we’ve seen before, one of the key goals of cohort studies is to understand the association of a specific outcome to different levels of exposure. The collection of longitudinal in situ data from digital devices - often referred to as digital phenotyping <span class="citation" data-cites="onnela2021opportunities">(<a href="references.html#ref-onnela2021opportunities" role="doc-biblioref">Onnela 2021</a>)</span> - allows cohorts to track outcomes and exposures of interest at an unparalleled level of detail. Long-term cohorts, such as the Framingham heart study (initiated in 1948) are now also adopting digital data collection tools. The study launched the electronic Framingham Heart Study (eFHS) app, inviting participants to install the app on their phones while co-deploying a digital blood pressure (BP) cuff and offering a smartwatch <span class="citation" data-cites="mcmanus2019design">(<a href="references.html#ref-mcmanus2019design" role="doc-biblioref"><span class="nocase">McManus et al.</span> 2019</a>)</span>. While these are first steps, the study may one day be fully digital.</p>
+<p>As technology advances and data privacy and security concerns continue to evolve, digital cohorts and trials will need to adapt and adopt emerging best practices. Innovations in areas such as federated learning, secure multi-party computation, and differential privacy can help address the challenges of data privacy and security while enabling collaboration and data sharing among researchers. By embracing these advancements and proactively addressing privacy and security concerns, digital cohorts and trials can maximize the potential of diverse data while safeguarding participants’ rights and interests <span class="citation" data-cites="de2021empowering">(<a href="references.html#ref-de2021empowering" role="doc-biblioref">De Brouwer et al. 2021</a>)</span>.</p>
+<p>As we’ve seen above, retention is often a key challenge of digital cohorts and trials. Recent developments in artificial intelligence in the form of large language models (LLMs) like GPT have the potential to address the engagement and retention problem often encountered in digital cohorts and trials. With their ability to generate human-like text, LLMs can create personalized and contextually relevant content for participants, enhancing their overall experience. By leveraging these models to tailor messages, reminders, and educational content to individual needs, researchers may soon be able to stimulate motivation and improve adherence to study protocols. Furthermore, LLMs may facilitate real-time, interactive support, answering participants’ questions and addressing concerns promptly, making it easier for them to stay engaged and committed to the study. Indeed, the integration of LLMs into digital cohorts and trials promises to revolutionize the way we approach participant retention, ultimately leading to more robust and representative study results. However, the ethical and legal challenges of integrating bot-driven communication into a digital cohort or trial are not trivial, and we’ll dicsuss some of them in the next chapter.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-acosta2022multimodal" class="csl-entry" role="listitem">
+Acosta, Julián N, Guido J Falcone, Pranav Rajpurkar, and Eric J Topol. 2022. <span>“Multimodal Biomedical AI.”</span> <em>Nature Medicine</em> 28 (9): 1773–84.
+</div>
+<div id="ref-ali2020virtual" class="csl-entry" role="listitem">
+Ali, Zarqa, John Robert Zibert, and Simon Francis Thomsen. 2020. <span>“Virtual Clinical Trials: Perspectives in Dermatology.”</span> <em>Dermatology</em> 236 (4): 375–82.
+</div>
+<div id="ref-althubaiti2016information" class="csl-entry" role="listitem">
+Althubaiti, Alaa. 2016. <span>“Information Bias in Health Research: Definition, Pitfalls, and Adjustment Methods.”</span> <em>Journal of Multidisciplinary Healthcare</em>, 211–17.
+</div>
+<div id="ref-bent2014internet" class="csl-entry" role="listitem">
+Bent, Stephen, Robert L Hendren, Tara Zandi, et al. 2014. <span>“Internet-Based, Randomized, Controlled Trial of Omega-3 Fatty Acids for Hyperactivity in Autism.”</span> <em>Journal of the American Academy of Child &amp; Adolescent Psychiatry</em> 53 (6): 658–66.
+</div>
+<div id="ref-bot2016mpower" class="csl-entry" role="listitem">
+<span class="nocase">Bot, Brian M, Christine Suver, Elias Chaibub Neto, et al.</span> 2016. <span>“The mPower Study, Parkinson Disease Mobile Data Collected Using ResearchKit.”</span> <em>Scientific Data</em> 3 (1): 1–9.
+</div>
+<div id="ref-boulware2020randomized" class="csl-entry" role="listitem">
+<span class="nocase">Boulware, David R, Matthew F Pullen, Ananta S Bangdiwala, et al.</span> 2020. <span>“A Randomized Trial of Hydroxychloroquine as Postexposure Prophylaxis for Covid-19.”</span> <em>New England Journal of Medicine</em> 383 (6): 517–25.
+</div>
+<div id="ref-carlisle2015unsuccessful" class="csl-entry" role="listitem">
+Carlisle, Benjamin, Jonathan Kimmelman, Tim Ramsay, and Nathalie MacKinnon. 2015. <span>“Unsuccessful Trial Accrual and Human Subjects Protections: An Empirical Analysis of Recently Closed Trials.”</span> <em>Clinical Trials</em> 12 (1): 77–83.
+</div>
+<div id="ref-chan2017asthma" class="csl-entry" role="listitem">
+<span class="nocase">Chan, Yu-Feng Yvonne, Pei Wang, Linda Rogers, et al.</span> 2017. <span>“The Asthma Mobile Health Study, a Large-Scale Clinical Observational Study Using ResearchKit.”</span> <em>Nature Biotechnology</em> 35 (4): 354–62.
+</div>
+<div id="ref-christensen2017costs" class="csl-entry" role="listitem">
+<span class="nocase">Christensen, Tina, Anders H Riis, Elizabeth E Hatch, et al.</span> 2017. <span>“Costs and Efficiency of Online and Offline Recruitment Methods: A Web-Based Cohort Study.”</span> <em>Journal of Medical Internet Research</em> 19 (3): e6716.
+</div>
+<div id="ref-coravos2019developing" class="csl-entry" role="listitem">
+Coravos, Andrea, Sean Khozin, and Kenneth D Mandl. 2019. <span>“Developing and Adopting Safe and Effective Digital Biomarkers to Improve Patient Outcomes.”</span> <em>NPJ Digital Medicine</em> 2 (1): 14.
+</div>
+<div id="ref-daniore2022enrollment" class="csl-entry" role="listitem">
+Daniore, Paola, Vasileios Nittas, and Viktor von Wyl. 2022. <span>“Enrollment and Retention of Participants in Remote Digital Health Studies: Scoping Review and Framework Proposal.”</span> <em>Journal of Medical Internet Research</em> 24 (9): e39910.
+</div>
+<div id="ref-de2021empowering" class="csl-entry" role="listitem">
+De Brouwer, Walter, Chirag J Patel, Arjun K Manrai, Isaac R Rodriguez-Chavez, and Nirav R Shah. 2021. <span>“Empowering Clinical Research in a Decentralized World.”</span> <em>NPJ Digital Medicine</em> 4 (1): 102.
+</div>
+<div id="ref-de2022digitizing" class="csl-entry" role="listitem">
+De Sutter, Evelien, Janos Meszaros, Pascal Borry, and Isabelle Huys. 2022. <span>“Digitizing the Informed Consent Process: A Review of the Regulatory Landscape in the European Union.”</span> <em>Frontiers in Medicine</em> 9.
+</div>
+<div id="ref-editors2021striving" class="csl-entry" role="listitem">
+Editors. 2021. <span>“Striving for Diversity in Research Studies.”</span> In <em>New England Journal of Medicine</em>, No. 15, vol. 385. Mass Medical Soc.
+</div>
+<div id="ref-fogel2018factors" class="csl-entry" role="listitem">
+Fogel, David B. 2018. <span>“Factors Associated with Clinical Trials That Fail and Opportunities for Improving the Likelihood of Success: A Review.”</span> <em>Contemporary Clinical Trials Communications</em> 11: 156–64.
+</div>
+<div id="ref-fruh2022attempts" class="csl-entry" role="listitem">
+<span class="nocase">Fruh, Victoria, Genevieve Lyons, Ariel L Scalise, et al.</span> 2022. <span>“Attempts to Conceive and the COVID-19 Pandemic: Data from the Apple Women’s Health Study.”</span> <em>American Journal of Obstetrics and Gynecology</em> 227 (3): 484–e1.
+</div>
+<div id="ref-gibson2022covid" class="csl-entry" role="listitem">
+<span class="nocase">Gibson, Elizabeth A, Huichu Li, Victoria Fruh, et al.</span> 2022. <span>“Covid-19 Vaccination and Menstrual Cycle Length in the Apple Women’s Health Study.”</span> <em>NPJ Digital Medicine</em> 5 (1): 165.
+</div>
+<div id="ref-grady2017changing" class="csl-entry" role="listitem">
+Grady, Christine, Steven R Cummings, Michael C Rowbotham, Michael V McConnell, Euan A Ashley, and Gagandeep Kang. 2017. <span>“The Changing Face of Informed Consent.”</span> <em>N Engl J Med</em> 376 (9): 856–59.
+</div>
+<div id="ref-hebert1995social" class="csl-entry" role="listitem">
+Hebert, James R, Lynn Clemow, Lori Pbert, Ira S Ockene, and Judith K Ockene. 1995. <span>“Social Desirability Bias in Dietary Self-Report May Compromise the Validity of Dietary Intake Measures.”</span> <em>International Journal of Epidemiology</em> 24 (2): 389–98.
+</div>
+<div id="ref-inan2020digitizing" class="csl-entry" role="listitem">
+<span class="nocase">Inan, OT, P Tenaerts, SA Prindiville, et al.</span> 2020. <span>“Digitizing Clinical Trials.”</span> <em>NPJ Digital Medicine</em> 3 (1): 101.
+</div>
+<div id="ref-jacobs2005internet" class="csl-entry" role="listitem">
+Jacobs, Bradly P, Stephen Bent, Jeffrey A Tice, Terri Blackwell, and Steven R Cummings. 2005. <span>“An Internet-Based Randomized, Placebo-Controlled Trial of Kava and Valerian for Anxiety and Insomnia.”</span> <em>Medicine</em> 84 (4): 197–207.
+</div>
+<div id="ref-jones2021comparative" class="csl-entry" role="listitem">
+<span class="nocase">Jones, W Schuyler, Hillary Mulder, Lisa M Wruck, et al.</span> 2021. <span>“Comparative Effectiveness of Aspirin Dosing in Cardiovascular Disease.”</span> <em>New England Journal of Medicine</em> 384 (21): 1981–90.
+</div>
+<div id="ref-krieger2018dietary" class="csl-entry" role="listitem">
+Krieger, Jean-Philippe, Giulia Pestoni, Sophie Cabaset, et al. 2018. <span>“Dietary Patterns and Their Sociodemographic and Lifestyle Determinants in Switzerland: Results from the National Nutrition Survey menuCH.”</span> <em>Nutrients</em> 11 (1): 62.
+</div>
+<div id="ref-lenze2020fluvoxamine" class="csl-entry" role="listitem">
+<span class="nocase">Lenze, Eric J, Caline Mattar, Charles F Zorumski, et al.</span> 2020. <span>“Fluvoxamine Vs Placebo and Clinical Deterioration in Outpatients with Symptomatic COVID-19: A Randomized Clinical Trial.”</span> <em>Jama</em> 324 (22): 2292–300.
+</div>
+<div id="ref-mahalingaiah2022design" class="csl-entry" role="listitem">
+<span class="nocase">Mahalingaiah, Shruthi, Victoria Fruh, Erika Rodriguez, et al.</span> 2022. <span>“Design and Methods of the Apple Women’s Health Study: A Digital Longitudinal Cohort Study.”</span> <em>American Journal of Obstetrics and Gynecology</em> 226 (4): 545–e1.
+</div>
+<div id="ref-marra2020quantifying" class="csl-entry" role="listitem">
+Marra, Caroline, Jacqueline L Chen, Andrea Coravos, and Ariel D Stern. 2020. <span>“Quantifying the Use of Connected Digital Products in Clinical Research.”</span> <em>NPJ Digital Medicine</em> 3 (1): 50.
+</div>
+<div id="ref-mcconnell2017feasibility" class="csl-entry" role="listitem">
+<span class="nocase">McConnell, Michael V, Anna Shcherbina, Aleksandra Pavlovic, et al.</span> 2017. <span>“Feasibility of Obtaining Measures of Lifestyle from a Smartphone App: The MyHeart Counts Cardiovascular Health Study.”</span> <em>JAMA Cardiology</em> 2 (1): 67–76.
+</div>
+<div id="ref-mcmanus2019design" class="csl-entry" role="listitem">
+<span class="nocase">McManus, David D, Ludovic Trinquart, Emelia J Benjamin, et al.</span> 2019. <span>“Design and Preliminary Findings from a New Electronic Cohort Embedded in the Framingham Heart Study.”</span> <em>Journal of Medical Internet Research</em> 21 (3): e12143.
+</div>
+<div id="ref-mohanty2022food" class="csl-entry" role="listitem">
+Mohanty, Sharada Prasanna, Gaurav Singhal, Eric Antoine Scuccimarra, et al. 2022. <span>“The Food Recognition Benchmark: Using Deep Learning to Recognize Food in Images.”</span> <em>Frontiers in Nutrition</em> 9.
+</div>
+<div id="ref-neitzel2022toward" class="csl-entry" role="listitem">
+Neitzel, Richard L, Lauren Smith, Linyan Wang, et al. 2022. <span>“Toward a Better Understanding of Nonoccupational Sound Exposures and Associated Health Impacts: Methods of the Apple Hearing Study.”</span> <em>The Journal of the Acoustical Society of America</em> 151 (3): 1476–89.
+</div>
+<div id="ref-nohr2018investigate" class="csl-entry" role="listitem">
+Nohr, Ellen A, and Zeyan Liew. 2018. <span>“How to Investigate and Adjust for Selection Bias in Cohort Studies.”</span> <em>Acta Obstetricia Et Gynecologica Scandinavica</em> 97 (4): 407–16.
+</div>
+<div id="ref-omberg2022remote" class="csl-entry" role="listitem">
+<span class="nocase">Omberg, Larsson, Elias Chaibub Neto, Thanneer M Perumal, et al.</span> 2022. <span>“Remote Smartphone Monitoring of Parkinson’s Disease and Individual Response to Therapy.”</span> <em>Nature Biotechnology</em> 40 (4): 480–87.
+</div>
+<div id="ref-onnela2021opportunities" class="csl-entry" role="listitem">
+Onnela, Jukka-Pekka. 2021. <span>“Opportunities and Challenges in the Collection and Analysis of Digital Phenotyping Data.”</span> <em>Neuropsychopharmacology</em> 46 (1): 45–54.
+</div>
+<div id="ref-orri2014web" class="csl-entry" role="listitem">
+Orri, Miguel, Craig H Lipset, Bradly P Jacobs, Anthony J Costello, and Steven R Cummings. 2014. <span>“Web-Based Trial to Evaluate the Efficacy and Safety of Tolterodine ER 4 Mg in Participants with Overactive Bladder: REMOTE Trial.”</span> <em>Contemporary Clinical Trials</em> 38 (2): 190–97.
+</div>
+<div id="ref-perez2019large" class="csl-entry" role="listitem">
+<span class="nocase">Perez, Marco V, Kenneth W Mahaffey, Haley Hedlin, et al.</span> 2019. <span>“Large-Scale Assessment of a Smartwatch to Identify Atrial Fibrillation.”</span> <em>New England Journal of Medicine</em> 381 (20): 1909–17.
+</div>
+<div id="ref-pierson2021daily" class="csl-entry" role="listitem">
+Pierson, Emma, Tim Althoff, Daniel Thomas, Paula Hillard, and Jure Leskovec. 2021. <span>“Daily, Weekly, Seasonal and Menstrual Cycles in Women’s Mood, Behaviour and Vital Signs.”</span> <em>Nature Human Behaviour</em> 5 (6): 716–25.
+</div>
+<div id="ref-pratap2020indicators" class="csl-entry" role="listitem">
+<span class="nocase">Pratap, Abhishek, Elias Chaibub Neto, Phil Snyder, et al.</span> 2020. <span>“Indicators of Retention in Remote Digital Health Studies: A Cross-Study Evaluation of 100,000 Participants.”</span> <em>NPJ Digital Medicine</em> 3 (1): 21.
+</div>
+<div id="ref-shiffman2008ecological" class="csl-entry" role="listitem">
+Shiffman, Saul, Arthur A Stone, and Michael R Hufford. 2008. <span>“Ecological Momentary Assessment.”</span> <em>Annu. Rev. Clin. Psychol.</em> 4: 1–32.
+</div>
+<div id="ref-skelton2020electronic" class="csl-entry" role="listitem">
+Skelton, Emily, Nicholas Drey, Mary Rutherford, Susan Ayers, and Christina Malamateniou. 2020. <span>“Electronic Consenting for Conducting Research Remotely: A Review of Current Practice and Key Recommendations for Using e-Consenting.”</span> <em>International Journal of Medical Informatics</em> 143: 104271.
+</div>
+<div id="ref-van2021approaches" class="csl-entry" role="listitem">
+Smeden, Maarten van, Bas BL Penning de Vries, Linda Nab, and Rolf HH Groenwold. 2021. <span>“Approaches to Addressing Missing Values, Measurement Error, and Confounding in Epidemiologic Studies.”</span> <em>Journal of Clinical Epidemiology</em> 131: 89–100.
+</div>
+<div id="ref-symul2019assessment" class="csl-entry" role="listitem">
+Symul, Laura, Katarzyna Wac, Paula Hillard, and Marcel Salathé. 2019. <span>“Assessment of Menstrual Health Status and Evolution Through Mobile Apps for Fertility Awareness.”</span> <em>NPJ Digital Medicine</em> 2 (1): 64.
+</div>
+<div id="ref-unger2019systematic" class="csl-entry" role="listitem">
+Unger, Joseph M, Riha Vaidya, Dawn L Hershman, Lori M Minasian, and Mark E Fleury. 2019. <span>“Systematic Review and Meta-Analysis of the Magnitude of Structural, Clinical, and Physician and Patient Barriers to Cancer Clinical Trial Participation.”</span> <em>JNCI: Journal of the National Cancer Institute</em> 111 (3): 245–55.
+</div>
+</div>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><a href="https://www.apple.com/newsroom/2017/11/apple-heart-study-launches-to-identify-irregular-heart-rhythms/">https://www.apple.com/newsroom/2017/11/apple-heart-study-launches-to-identify-irregular-heart-rhythms/</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="https://blog.google/technology/health/expanding-research-on-digital-wellbeing/">https://blog.google/technology/health/expanding-research-on-digital-wellbeing/</a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="https://blog.google/technology/health/google-health-studies-app/">https://blog.google/technology/health/google-health-studies-app/</a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><a href="http://researchstack.org/">http://researchstack.org/</a><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><a href="https://projectredcap.org/">https://projectredcap.org/</a><a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><a href="https://www.fda.gov/media/116850/download">https://www.fda.gov/media/116850/download</a><a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><a href="https://www.foodandyou.org">https://www.foodandyou.org</a><a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch8.html" class="pagination-link" aria-label="Digital Public Health Surveillance">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Digital Public Health Surveillance</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch11.html" class="pagination-link" aria-label="Ethics of Digital Epidemiology">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Ethics of Digital Epidemiology</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2024, Marcel Salathé. All Rights Reserved.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

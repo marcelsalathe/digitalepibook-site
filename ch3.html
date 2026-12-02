@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Epidemiological Studies – Digital Epidemiology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch4.html" rel="next">
+<link href="./ch2.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e6294f8a9fdd415bba75efa9e95c64b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script defer="" data-domain="digitalepibook.com" src="https://plausible.io/js/script.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="interactive/interactive.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Digital Epidemiology</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/salathe/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://mastodon.social/%40marcelsalathe"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch3.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Epidemiological Studies</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Testing &amp; Diagnostics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Epidemiological Studies</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Infectious Disease Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Modeling Infectious Diseases</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Spatial Models &amp; Network Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Digital Contact Tracing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Digital Public Health Surveillance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Digital Health Cohorts &amp; Trials</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Ethics of Digital Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#case-reports-and-case-series" id="toc-case-reports-and-case-series" class="nav-link active" data-scroll-target="#case-reports-and-case-series"><span class="header-section-number">3.1</span> Case reports and case series</a></li>
+  <li><a href="#ecological-studies" id="toc-ecological-studies" class="nav-link" data-scroll-target="#ecological-studies"><span class="header-section-number">3.2</span> Ecological studies</a></li>
+  <li><a href="#cross-sectional-studies" id="toc-cross-sectional-studies" class="nav-link" data-scroll-target="#cross-sectional-studies"><span class="header-section-number">3.3</span> Cross-sectional studies</a></li>
+  <li><a href="#case-control-studies" id="toc-case-control-studies" class="nav-link" data-scroll-target="#case-control-studies"><span class="header-section-number">3.4</span> Case-control studies</a></li>
+  <li><a href="#cohort-studies" id="toc-cohort-studies" class="nav-link" data-scroll-target="#cohort-studies"><span class="header-section-number">3.5</span> Cohort studies</a></li>
+  <li><a href="#randomized-controlled-trials" id="toc-randomized-controlled-trials" class="nav-link" data-scroll-target="#randomized-controlled-trials"><span class="header-section-number">3.6</span> Randomized controlled trials</a></li>
+  <li><a href="#systematic-reviews-and-meta-analyses" id="toc-systematic-reviews-and-meta-analyses" class="nav-link" data-scroll-target="#systematic-reviews-and-meta-analyses"><span class="header-section-number">3.7</span> Systematic reviews and meta-analyses</a></li>
+  <li><a href="#causal-inference" id="toc-causal-inference" class="nav-link" data-scroll-target="#causal-inference"><span class="header-section-number">3.8</span> Causal inference</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-epidemiological-studies" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Epidemiological Studies</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>How do we know what we know in epidemiology?</p>
+<p>Of course, this question can be asked in any field, not just epidemiology. Instead of getting bogged down in a potentially endless debate around the concept of objective truth, the goal of this chapter is to understand the different types of studies that can be conducted in epidemiology, and what level of evidence they provide. This is important so that we can make sound health decisions, either for populations at the policy level, or for individuals at the clinical level.</p>
+<p>Historically, health practice as performed by medical experts such as doctors was not based on science, due to the simple fact that modern natural science hadn’t emerged until a few centuries ago. Even after, medical practice was largely based on standard-of-care practices combined with the personal experiences and beliefs of medical experts. Interestingly, the term <em>evidence-based medicine</em> is barely 30 years old. It was first used in a published manuscript in 1992, entitled “Evidence-based medicine. A new approach to teaching the practice of medicine”<span class="citation" data-cites="evidence1992evidence">(<a href="references.html#ref-evidence1992evidence" role="doc-biblioref"><span class="nocase">Group et al.</span> 1992</a>)</span>. It argued that the traditional way of approaching medical decision-making - individual observations, understanding basic biological mechanisms, common sense - is insufficient, and needs to be superseded by systematic, unbiased evidence, for example on the accuracy of diagnostic tests, prognoses, and treatments.</p>
+<p>Consequently, the question of what constitutes sufficiently strong evidence became critically important. In the past few decades, a few heuristic hierarchies of evidence have emerged that share some generalities. There is a broad consensus that the strongest form of evidence is provided by meta-analyses of randomized controlled trials (RCTs). The weakest form is expert opinion. In between, there are cohort studies, case-control studies, cross-sectional studies, and other study types. Note that it would be foolish to dismiss expert opinion, as oftentimes, expert opinion is the best level of “evidence” that is available, especially at the beginning of a newly emerging disease. It is also neither necessary to answer all questions with a randomized controlled trial, nor is it possible. As has been said before, the effect of wearing a parachute on survival rates when skydiving has never been addressed with an RCT <span class="citation" data-cites="smith2003parachute">(<a href="references.html#ref-smith2003parachute" role="doc-biblioref">Smith and Pell 2003</a>)</span>, and yet, we have a pretty solid mechanistic understanding of what the outcome would be.</p>
+<p>Many textbooks on evidence-based medicine show a pyramid of the strength of evidence, stacking the different study types on top of each other, with RCTs at the top. We will work our way up this pyramid in this chapter. However, it’s important to be aware that this representation can be misleading as it suggests that RCTs are the strongest form of evidence in all circumstances, which is subsequently often interpreted to mean that no action should be taken on any given health issue until the data from RCTs are in. However, because RCTs are often not possible, and because they take time even when they are possible, this stance can lead to problematic situations, as we’ve seen during the COVID-19 pandemic. Early evidence on the importance of aerosol transmission and the benefits of mask-wearing were frequently dismissed because of the lack of RCTs. Put simply, RCTs were designed to assess the effect size of a particular intervention in a controlled setting. In contrast, an epidemic unfolds in a highly non-controlled setting with complex social and environmental dynamics. We thus need to understand what studies can provide what kind of evidence, rather than just blindly following a pyramid of study types, and dismissing everything that does not sit at the top of the pyramid <span class="citation" data-cites="greenhalgh2022adapt">(<a href="references.html#ref-greenhalgh2022adapt" role="doc-biblioref">Greenhalgh et al. 2022</a>)</span>. This is what this chapter is about. We will look at different study types, their strengths, and their weaknesses. We will also briefly discuss the issue of causality. In the end, you should have gained an overview of how evidence is obtained, how it can be interpreted, and in particular, you should be able to begin to read, and reason about, some of the literature describing these studies.</p>
+<p>Before we get started, it is critical to clearly define two terms: <strong>exposure</strong> and <strong>outcome</strong>. Generally, the framework to think about this is as follows: a certain factor or condition that people are exposed to (the <em>exposure</em>) may or may not be associated with a certain <em>outcome</em>. Assessing the link between exposure and outcome is what epidemiological studies are all about. Some studies may be largely descriptive, trying to figure out how much of the exposure or the outcome is there in the first place, and if the two often occur together, i.e.&nbsp;if they are associated. Other studies will want to know whether the exposure truly causes the outcome.</p>
+<div id="fig-link-vs-cause" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-link-vs-cause-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch3/link_vs_cause.png" class="img-fluid figure-img" width="200">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-link-vs-cause-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.1: The link between exposure (X) and outcome (Y). Many studies aim to identify a link, i.e.&nbsp;an association, between the two (top). However, a link does not automatically mean that the exposure causes the outcome (bottom).
+</figcaption>
+</figure>
+</div>
+<p>It would be easy to think that exposure is something external that individuals are exposed to, like a virus, or an environmental factor like heat; and that outcome means health or disease. While this is often the case, it does not need to be. For example, exposure could itself be the presence of a disease. Consider, for example, a study that starts with people with a given disease, and looks at some outcome of interest (perhaps the development of another disease). Exposure can really mean anything, such as age, location, disease, behavior, etc. - any factor that may be associated with a given outcome of interest. Equally, the outcome does not need to be health or disease. It can, for example, also be a behavior, such as the decision to vaccinate, or undergo a medical procedure.</p>
+<p>The distinction is important because, as we will see, studies will be called differently depending on whether people are selected based on the exposure, or on the outcome.</p>
+<p>The first group of studies we will look at are <strong>observational studies</strong>. As the name suggests, observational studies are studies where we simply observe a group, and in particular the potential association of a factor (exposure) and an outcome of interest in that group. The key aspect is that we <em>do not control</em> this factor. Study designs where we control this factor are called experiments, and we will get to them later in the chapter.</p>
+<section id="case-reports-and-case-series" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="case-reports-and-case-series"><span class="header-section-number">3.1</span> Case reports and case series</h2>
+<p>We will work our way up the evidence hierarchy. The first level of evidence is that of <strong>case reports</strong> and <strong>case series</strong>. A case report is a report on a particular patient with a certain outcome, such as a disease. A case series is a group of similar case reports. Case reports and case series are not designed to test a hypothesis, but they can be a trigger to formulate one. We would of course be interested in what type of exposure led to the outcome. However, because participants are sampled based on the outcome only, we won’t be able to calculate any risk of exposure, let alone establish any kind of causality. Case reports are often instrumental in the early description of newly emerging diseases, and in the development of early clinical guidelines.</p>
+<p>Among the earliest case descriptions of SARS-Cov2 - at the time named 2019 novel coronavirus (2019-nCov) - was a paper published online on January 24, 2020 <span class="citation" data-cites="huang2020clinical">(<a href="references.html#ref-huang2020clinical" role="doc-biblioref"><span class="nocase">Huang et al.</span> 2020</a>)</span>. Describing itself as a “modest-size case series of patients admitted to hospital”, the paper described 41 cases with a laboratory-confirmed infection, including their epidemiological history and clinical presentations. It reported a disconcertingly high morbidity and mortality rate, with one-third of patients admitted to ICU care, and 6 out of 41 (15%) dying. The majority of the cases had an epidemiological link to the Huanan seafood market, and presented with fever and cough. All patients had pneumonia. These early findings were critical in alerting the world to the pandemic potential of the new virus, and developing and adjusting case definitions.</p>
+<p>To take a more recent example, a 2022 paper on monkeypox described a case series enrolling all patients diagnosed with monkeypox at three hospitals in Spain <span class="citation" data-cites="tarin2022clinical">(<a href="references.html#ref-tarin2022clinical" role="doc-biblioref"><span class="nocase">Tarı́n-Vicente et al.</span> 2022</a>)</span>. The study assessed risk factors and outcomes, and performed PCR testing. The abstract of the paper states that “data were collected by means of interviews conducted by dermatologists or specialists in sexually transmitted infections and were recorded using a standard case report form.” Nevertheless, the term case series is not used anywhere in the paper. I mention this here because many studies are case series studies, but are not designating themselves as such. To highlight the importance of case series, the paper described, among other things, how samples taken from skin lesions - a typical symptom of monkeypox - contained about three orders more viral particles than samples taken from the throat. This underlined the importance of disease transmission via skin contact, for example during sex. There are many examples like this that show how critically important case series studies are, particularly also at the beginning of an outbreak.</p>
+</section>
+<section id="ecological-studies" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="ecological-studies"><span class="header-section-number">3.2</span> Ecological studies</h2>
+<p>Next are <strong>ecological studies</strong>. An ecological - or aggregate - study compares quantities of groups, rather than quantities of individuals. For example, a case series may have indicated that most people with a given disease of interest had a certain type of exposure. We could then design an ecological study, comparing different groups - for example, different countries, or different towns - by looking at their incidence of the disease, and their aggregate level of exposure. For example, research has accumulated evidence that arsenic is a carcinogen in humans. There are now numerous ecological studies linking arsenic exposure to cancer, based on aggregate data on cancer incidence and arsenic exposure (typically in drinking water). To give a concrete example, in 2016, a team of researchers compared the arsenic levels in community drinking water with the incidence of prostate cancer in different counties in the US state of Illinois <span class="citation" data-cites="bulka2016arsenic">(<a href="references.html#ref-bulka2016arsenic" role="doc-biblioref">Bulka et al. 2016</a>)</span>. They found significant dose-response, meaning that increasingly higher levels of arsenic exposure were associated with increasingly higher prostate cancer incidence in the counties.</p>
+<p>The key benefit of ecological studies is that aggregate data are easier to obtain. It would of course be interesting to have individual-level data - and we’ll learn more about such studies later on - but it is typically quite resource-intensive to collect data on individuals. Working with aggregate data, however, creates some problems. The most egregious problem is that we are working with average values, which may hide true associations. In the case of arsenic exposure and prostate cancer incidence, it may for example be that even though the dose response exists on the level of counties, the people who developed prostate cancer in these counties have individually had very low exposure to arsenic. This problem is an example of an <em>ecological fallacy</em>, a kind of misinterpretation of the data that happens when you find a relationship on the aggregate level, and take it to be a relationship on the individual level.</p>
+<p>Using the link between arsenic exposure and prostate cancer as an example, the authors of the study above state the following: “Since this study was performed on county-level data, individual-level inferences are limited. It is unknown whether prostate cancer cases in these Illinois counties were exposed to higher concentrations of arsenic than non-cases. Therefore, individual-level studies of prostate cancer incidence and arsenic exposure are needed to confirm the associations observed in this analysis.” This shows that the authors are clearly aware of the ecological fallacy, and provide ways to address it. Being clear about the limitations of your study, and thinking about future ways to resolve those limitations, is one of the hallmarks of good science.</p>
+<p>Let’s use a simple example. Say we’re performing an ecological study by comparing the average exposure with disease incidence in four different groups. It turns out that the average exposure is positively correlated with the disease incidence at the level of groups. Can we conclude that higher exposure means higher disease probability in individuals? No, that would be falling victim to the ecological fallacy. Yes, groups with higher exposure have higher incidence - but we cannot interpret that correlation on the aggregate level to mean that the relationship is also there on the individual level. To see why, let’s assume that we all of a sudden get access to individual-level data. In <a href="#fig-ecological-fallacy" class="quarto-xref">Figure&nbsp;<span>3.2</span></a>, we plot the exposure of all individuals, vertically separated by group.</p>
+<div id="fig-ecological-fallacy" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ecological-fallacy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch3/ecological_fallacy.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ecological-fallacy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.2: Exposure of individuals, visually separated by group. The vertical colored bars show the mean exposure per group.
+</figcaption>
+</figure>
+</div>
+<p>In each group, there are 100 people. The disease incidence per group is as follows: 5% in group 1, 10% in group 2, 15% in group 3, and 20% in group 4. The ecological analysis thus tells us that the higher the exposure, the higher the incidence - at the group level.</p>
+<p>To see whether this is true on the individual level as well, we will now plot the figure again, but this time, we are going to highlight the people who have the disease. <a href="#fig-ecological-fallacy-2" class="quarto-xref">Figure&nbsp;<span>3.3</span></a> shows that diseased individuals appear to be clustered around low to intermediary value of exposure. Indeed, a statistical test would show that there is no difference in the mean exposure of diseased and non-diseased.</p>
+<div id="fig-ecological-fallacy-2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ecological-fallacy-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch3/ecological_fallacy_2.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ecological-fallacy-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.3: Exposure of individuals, visually separated by group, with newly diseased individuals highlighted in black. The vertical colored bars show the mean exposure per group.
+</figcaption>
+</figure>
+</div>
+<p>What is going on here? The ecological study shows that indeed, the disease incidence was higher in the groups that had higher exposure - there is nothing wrong with this claim. But looking at the individual data, it’s likely that the exposure is not the driving factor for disease incidence. There may be other factors that contribute to some groups having higher disease incidence than others, and that also correlate with exposure. For example, it could be that our hypothetical disease is strongly influenced by age, and that the groups with the highest exposure also happen to be associated with the highest average age. In addition, bias may be at play, whereby people with the disease preferentially move to group 3 or group 4, perhaps because the healthcare system is better. It’s common to try and control for such factors in a study, if the corresponding data is available. For example, the arsenic study authors write in their discussion that “it is possible that confounding may have biased our results”, and that they “adjusted for age by standardizing, and further controlled for county-level covariates including race/ethnicity, socioeconomic status, and private well use”.</p>
+<p>Ecological studies are very common in digital health studies. The widespread use of wearable devices, for example, enables data collection on a large scale, which is sometimes made available to researchers in aggregated format. A well-known example is a large-scale study on physical activity, based on data from a smartphone app used to track physical activity <span class="citation" data-cites="althoff2017large">(<a href="references.html#ref-althoff2017large" role="doc-biblioref">Althoff et al. 2017</a>)</span>. The study analyzed 68 million days of physical activity for 717,527 people in 111 countries, and calculated an activity inequality index which measures how equally the activity is distributed in the population sample from a given country. The results revealed a strong association between physical inactivity (<a href="#fig-physical-activity" class="quarto-xref">Figure&nbsp;<span>3.4</span></a>), and that at the aggregate population level, physical inequality is a better predictor of obesity than average activity volume. We will return to digital health studies later in the book with a dedicated chapter.</p>
+<div id="fig-physical-activity" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-physical-activity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch3/physical_activity.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-physical-activity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.4: Associations between (a) activity equality and obesity prevalence; (b) activity inequality and average steps per day; and (c) average steps per day and obesity prevalence. Source: <span class="citation" data-cites="althoff2017large">Althoff et al. (<a href="references.html#ref-althoff2017large" role="doc-biblioref">2017</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<p>One of the most amusing ecological fallacies was published - tongue in cheek - in the New England Journal of Medicine in 2012 <span class="citation" data-cites="messerli2012chocolate">(<a href="references.html#ref-messerli2012chocolate" role="doc-biblioref">Messerli 2012</a>)</span>. In the paper, the author argues that chocolate consumption positively and significantly correlates with Nobel laureates per capita (<a href="#fig-chocolate-nobel" class="quarto-xref">Figure&nbsp;<span>3.5</span></a>), concluding that “it seems most likely that in a dose-dependent way, chocolate intake provides the abundant fertile ground needed for the sprouting of Nobel laureates.” Once again, the key point is that we do not know whether individual Nobel laureates ate more chocolate than other individuals. The author concludes by saying that “these findings are hypothesis-generating only and will have to be tested in a prospective, randomized trial.” Needless to say, such a trial is not possible, but the notion that an ecological study provides ground to move on to other study designs that can provide stronger forms of evidence is spot on.</p>
+<div id="fig-chocolate-nobel" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-chocolate-nobel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch3/chocolate_nobel.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-chocolate-nobel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.5: The strong positive correlation between per-country chocolate consumption and nobel laureates per capita. Source: <span class="citation" data-cites="messerli2012chocolate">Messerli (<a href="references.html#ref-messerli2012chocolate" role="doc-biblioref">2012</a>)</span>.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="cross-sectional-studies" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="cross-sectional-studies"><span class="header-section-number">3.3</span> Cross-sectional studies</h2>
+<p><strong>Cross-sectional studies</strong> are studies where data is collected at a given point in time (hence the term). Because cross-sectional studies are snapshots at a point in time, they are typically not able to say anything about incidence, which requires time. Cross-sectional studies can mostly assess prevalence, which is why they are often called <em>prevalence studies</em>. Another name that is used for cross-sectional studies is <em>survey studies</em>, as many studies using surveys collect data at one point in time. The main benefit is the same as that of ecological studies: they are relatively inexpensive to conduct. Like case series and ecological studies, they can be important in generating hypotheses, and in helping describe newly emerging diseases, or the consequences thereof.</p>
+<p>To take a recent example, cross-sectional studies were used early in the COVID-19 pandemic to assess students’ mental health. One study conducted an online survey on mental health among undergraduate and graduate students of Texas A&amp;M University in the first half of May 2020 <span class="citation" data-cites="wang2020investigating">(<a href="references.html#ref-wang2020investigating" role="doc-biblioref">Wang et al. 2020</a>)</span>. The survey found alarmingly high proportions of the 2,031 respondents showing depression (48.14%), anxiety (38.48%), and/or suicidal thoughts (18.04%). As with most observational studies, a key problem is bias. Respondents to surveys may self-select based on the interest of the survey (selection bias). In the mental health case, it’s possible that participants with mental health problems were more interested in participating in research about mental health. Further, because cross-sectional studies are snapshots, it’s often difficult to compare these numbers with numbers that would have been generated, say, one year before the pandemic.</p>
+<p>The opposite of a cross-sectional study is a <strong>longitudinal study</strong>, where data are collected at multiple time points. To stick with the topic of mental health during the COVID-19 pandemic, numerous longitudinal studies looked at how mental health evolved over time, and some were able to compare the results to pre-pandemic levels. For example, data from multiple surveys on mental health were compared with mental health data from the UK household longitudinal study collected between 2017 and 2019 <span class="citation" data-cites="daly2022longitudinal">(<a href="references.html#ref-daly2022longitudinal" role="doc-biblioref">Daly et al. 2022</a>)</span>, providing evidence that mental health deteriorated in the first half of 2020. More recent studies suggest that throughout the pandemic, mental health trajectories have continued to deviate from expected pre-pandemic levels <span class="citation" data-cites="wiedemann2022impact">(<a href="references.html#ref-wiedemann2022impact" role="doc-biblioref"><span class="nocase">Wiedemann et al.</span> 2022</a>)</span>.</p>
+</section>
+<section id="case-control-studies" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="case-control-studies"><span class="header-section-number">3.4</span> Case-control studies</h2>
+<p><strong>Case-control studies</strong> are studies that look at groups that differ in the outcome. Oftentimes, case-control studies compare a group with a disease to a group that does not have the disease (however, recall that the outcome does not necessarily need to be a disease). A good case-control study design compares two groups that are identical except for the outcome of interest. It then looks at the levels of exposure in the case group, and in the control group. The analysis should be able to show whether the exposure is associated with the outcome, and how. For example, assuming a binary exposure (present or absent) and a binary outcome, we’d expect our case group to have been exposed more frequently than the control group.</p>
+<p>In order to quantify the association between exposure and outcome, we can calculate an <em>odds ratio</em>. Imagine we designed a case-control study where we looked at the presence or absence of a disease as an outcome. We have two groups, patients with the disease (the case group), and an otherwise similar group without the disease (the control group). Starting from this, we assess how many in each group have been exposed. Let’s say the result of this assessment is the following table:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;">Disease</th>
+<th style="text-align: center;">No disease</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Exposed</td>
+<td style="text-align: center;">90</td>
+<td style="text-align: center;">150</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Not exposed</td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">570</td>
+</tr>
+</tbody>
+</table>
+<p>The odds ratio represents the odds that the disease occurred when exposed, relative to the odds that the disease did occur when not exposed. The odds that the disease occurred when exposed is <span class="math inline">\(\frac{90}{150} = 0.6\)</span>; the odds that the disease occurred when not exposed is <span class="math inline">\(\frac{30}{570} = 0.0526\)</span>. The odds ratio is thus <span class="math inline">\(\frac{0.6}{0.0526} = 11.4\)</span>. Such a high odds ratio means that the exposure is strongly associated with the disease. Note that from this information alone, we cannot establish causality, no matter how high the odds ratio. The odds ratio simply says that the odds are over 11 times higher of developing the disease when the exposure is present. There could for example still be an unknown confounding factor that causes the disease, and that is strongly associated with the exposure as well.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In reality, because our study participants are always just a sample of the total population from which they were drawn, we will need to report results like odds ratios with a <em>confidence interval</em>. A 95% confidence interval for the odds ratio can be calculated as</p>
+<p><span class="math display">\[95\%\ CI = OR * e^{\pm 1.96 \sqrt{\frac{1}{N_{D|E}}+\frac{1}{N_{D|¬E}}+\frac{1}{N_{¬D|E}}+\frac{1}{N_{¬D|¬E}}}}\]</span></p>
+<p>where <span class="math inline">\(N_{D|E}\)</span>, <span class="math inline">\(N_{D|¬E}\)</span>, <span class="math inline">\(N_{¬D|E}\)</span>, and <span class="math inline">\(N_{¬D|¬E}\)</span> are the numbers for the contingency table. Thus, for the values above, we would report the odds ratio as 11.4 (95% CI, 7.3 - 17.9).</p>
+</div>
+</div>
+<p>Case-control studies are very widespread in epidemiology. Here are just a few examples of influential case-control studies. In 2007, a case-control study of Human Papilloma Virus (HPV) and oropharyngeal cancer (a cancer in the back of the throat) reported an odds ratio of 32.2 (95% CI, 14.6 to 71.3) for oropharyngeal cancer and seropositivity for the HPV-16 L1 capsid protein <span class="citation" data-cites="d2007case">(<a href="references.html#ref-d2007case" role="doc-biblioref">D’Souza et al. 2007</a>)</span>, which is a measure of lifetime HPV-16 exposure. HPV-16 is one of many types of HPV that is now well-known to be a major cause of oropharyngeal and cervical cancers. In 2016, a case-control study of Guillain-Barré Syndrome, an autoimmune disorder leading to muscle weakness, and the Zika virus infection reported an odds ratio of 59.7 (95% CI, 10.4 to ∞) for Guillain-Barré syndrome and Zika virus IgM and/or IgG positivity <span class="citation" data-cites="cao2016guillain">(<a href="references.html#ref-cao2016guillain" role="doc-biblioref"><span class="nocase">Cao-Lormeau et al.</span> 2016</a>)</span>, a strong signal for recent Zika virus infection. Going back further in time, some of the first strong clues about the link between smoking and lung cancer came from a case-control study (even though it wasn’t called that at the time) in England. The researchers recruited 709 lung cancer patients, and 709 otherwise comparable non-cancer patients, and looked at the number of cigarettes smoked <span class="citation" data-cites="doll1950smoking">(<a href="references.html#ref-doll1950smoking" role="doc-biblioref">Doll and Hill 1950</a>)</span>. While the use of odds ratios was uncommon at the time, the data was convincing enough for them to conclude “that there is a real association between carcinoma of the lung and smoking“.</p>
+<p>One of the key advantages of case-control studies is that one can start with the outcome, and look back. As we’ll see shortly, starting with the exposure and looking at outcomes in the future, as is done in many cohort studies, can take a long time. Another advantage is that by starting with the outcome, one can also study rare outcomes. Even if a disease is rare - such as the Guillain-Barré Syndrome mentioned above - a case-control study can simply start with all or most of the cases, even if the disease itself is rare. This is particularly important at the beginning of an outbreak of a newly emerging disease, and one of the main reasons why case-control studies are often performed in the early stages of building up evidence to support a link between an exposure and an outcome.</p>
+<p>The key difficulty, on the other hand, is that bias can be difficult to avoid. The two types of bias that are particularly pertinent to case-control studies are selection bias and recall bias. <strong>Selection bias</strong> can occur when cases and controls are selected based on a factor related to exposure. For cases, this would mean that the selected cases are not representative of all cases; for controls, this would mean that the selected controls are not representative of the larger population. If we start with outcomes, and want to see if there is an effect of exposure on outcome, as we do in case-control studies, it is obviously highly problematic to select individuals based on exposure, or related factors. <strong>Recall bias</strong> is a type of information bias; it occurs when cases are more likely to recall and report exposure than the control individuals. This can easily lead to an underestimate of exposure in the control group, and therefore in the claim of having found an association between exposure and outcome when none exists.</p>
+</section>
+<section id="cohort-studies" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="cohort-studies"><span class="header-section-number">3.5</span> Cohort studies</h2>
+<p>The last type of observational study we will discuss is the <strong>cohort study</strong>. Cohort studies are studies that start with different levels of exposure, and try to see if the outcome of interest is associated with the levels of exposure. The goal - understanding if there is an association between exposure and outcome - is thus the same as in a case-control study; the key difference is that the cohort starts by comparing different levels of exposure, while the case-control study starts by comparing different levels of outcome.</p>
+<p>Notice that a case-control study, which starts with different groups of outcome, is necessarily a retrospective study, i.e.&nbsp;going back in time. The outcome is always the endpoint, thus you cannot design a prospective case-control study. With cohorts, that is different. Cohorts start with different groups of exposure. This could be now, and we can plan the cohort to observe the outcomes in the future. This is called a <strong>prospective cohort</strong>. However, we can also find different groups of exposure in the past, and see how the outcome developed. This would be called a <strong>retrospective cohort</strong>. Unless specified otherwise, when I use the simple term cohort, I mean a prospective cohort.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Both retrospective cohorts and case-control studies look backward in time. It’s thus easy to confuse them. The key difference is that in case-control studies, subjects are selected based on an outcome, with the goal of identifying differences in exposure, whereas in retrospective cohorts, subjects are selected based on exposure, with the goal of identifying differences in outcome.</p>
+</div>
+</div>
+<p>In the most straightforward study design, we begin with two groups, one exposed and one not exposed, and follow the individuals for some time, after which some will have developed the disease. We can then again create a disease vs exposure table, as we did before in the section on case-control studies. In fact, to simplify things, let’s assume that we obtain the same numbers in our hypothetical cohort as those that we used in our hypothetical case-control study:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"></th>
+<th style="text-align: center;">Disease</th>
+<th style="text-align: center;">No disease</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Exposed</td>
+<td style="text-align: center;">90</td>
+<td style="text-align: center;">150</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Not exposed</td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">570</td>
+</tr>
+</tbody>
+</table>
+<p>From this, we can now calculate the <em>relative risk</em>, or <em>risk ratio</em>. You may now ask, why relative risk, instead of odds ratio, as we did for the case-control study? We’ll get back to that question shortly.</p>
+<p>The relative risk is the risk of developing the disease when exposed, relative to the risk of developing the disease when not exposed. The latter is also called <em>baseline risk</em>. The disease risk when exposed in this example is <span class="math inline">\(\frac{90}{90+150} = 0.375\)</span>. This corresponds to the probability that you get the disease, given exposure, <span class="math inline">\(P(D|E)\)</span>. The baseline risk is <span class="math inline">\(\frac{30}{30 + 570} = 0.05\)</span>, which corresponds to the probability that you get the disease, given no exposure, <span class="math inline">\(P(D|¬E)\)</span>. The relative risk is simply:</p>
+<p><span class="math display">\[Relative\ risk = \frac{P(D|E)}{P(D|¬E)}\]</span></p>
+<p>With our numbers, that corresponds to <span class="math inline">\(\frac{0.375}{0.05}\)</span>, which is 7.5.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>As with odds ratios, risk ratios should be reported with a confidence interval. A 95% confidence interval for the risk ratio can be calculated as</p>
+<p><span class="math display">\[95\%\ CI = RR * e^{\pm 1.96 \sqrt{\frac{1-P(D|E)}{N_{D|E}} + \frac{1-P(D|¬E)}{N_{D|¬E}}}}\]</span></p>
+<p>Thus, for the values above, we would report the risk ratio as 7.5 (95% CI, 5.1 - 11).</p>
+</div>
+</div>
+<p>In the section on case-control studies above, we calculated the odds ratio, instead of the relative risk, which was 11.4. You will recall from the discussion about likelihood ratios in <a href="ch2.html" class="quarto-xref"><span>Chapter 2</span></a> that odds can easily be calculated from probabilities, and vice versa, as <span class="math inline">\(odds = \frac{probability}{1-probability}\)</span>. Thus, we can calculate the odds ratio in terms of risks (which correspond to probabilities) as follows:</p>
+<p><span class="math display">\[Odds\ ratio  =  \frac {\frac{P(D|E)}{1-P(D|E)}}{\frac{P(D|¬E)}{1-P(D|¬E)}}\]</span></p>
+<p>which also gives us 11.4.</p>
+<p>Given a disease vs exposure contingency table, we can calculate both odds ratio and relative risk. For cohorts, that is fine. But for case-control studies, calculating a risk ratio makes no sense. Why is that? It goes back to the definition of risk (probability) and odds. In the context of these studies, we are interested in the association of exposure and outcome, assuming that the exposure influences the outcome. Thus, when we start from the exposure, as we do in cohorts, it makes sense to talk about risk, or probability, of the outcome. But when we start from the outcome, as we do in case-control studies, it makes no sense to talk about the risk of outcome: we began at the outcome, after all. That’s why we use the odds ratio instead. Note that in the case of a retrospective cohort study, we could use both.</p>
+<p>How does one interpret the different values of odds ratio and relative risk? If you look again at the equations for relative risk and odds ratio above, you’ll notice that if <span class="math inline">\(P(D|E)\)</span> and <span class="math inline">\(P(D|¬E)\)</span> are small, then the two terms are almost identical (because of the division by ~1). This is the case in rare diseases, where the prevalence is very low. Generally, the odds ratio will always be greater than the relative risk, but we can see in <a href="#fig-rr-vs-or" class="quarto-xref">Figure&nbsp;<span>3.6</span></a> how the odds ratio relates to relative risk based on the baseline risk <span class="math inline">\(P(D|¬E)\)</span>.</p>
+<div id="fig-rr-vs-or" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rr-vs-or-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch3/rr_vs_or.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rr-vs-or-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.6: The Relationship between relative risk and odds ratio under different assumptions of baseline risk <span class="math inline">\(P(D|¬E)\)</span>.
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>We can easily calculate the odds ratio from the relative risk, because</p>
+<p><span class="math display">\[Odds\ ratio  =  \frac {\frac{P(D|E)}{1-P(D|E)}}{\frac{P(D|¬E)}{1-P(D|¬E)}} \]</span> <span class="math display">\[= \frac{P(D|E)}{1-P(D|E)} * \frac{1-P(D|¬E)}{P(D|¬E)}\\\]</span> <span class="math display">\[= \frac{P(D|E)}{P(D|¬E)} * \frac{1-P(D|¬E)}{1-P(D|E)}\\\]</span> <span class="math display">\[= relative\ risk * \frac{1-P(D|¬E)}{1-P(D|E)}\]</span></p>
+<p>We can confirm that <span class="math inline">\(11.4 = 7.5 * \frac{1-0.05}{1-0.375}\)</span>.</p>
+</div>
+</div>
+<p>The biggest advantage of (prospective) cohorts is that cohort study designers can specifically determine what data should be gathered, and how. This is not possible for case-control studies, or retrospective cohorts, where the data has already been collected. The downside is that cohorts are difficult for diseases that take a long time to develop, or are rare (or both). On the other hand, because cohorts start from the exposure, it is a study design that is well suited for rare exposures.</p>
+<p>Cohorts can also look at multiple outcomes. Oftentimes, cohorts are based on people being part of the same group, such as a geographic location, and particular professional position, or being born in the same year (birth cohort). Well-designed, long-term cohorts are expensive, but have been providing tremendously valuable insights into various public health aspects. For example, the Framingham heart study is a cohort that began in Framingham, Massachusetts (US) in 1948 in order to better understand the development and risk factors of cardiovascular diseases <span class="citation" data-cites="mahmooda2014framingham">(<a href="references.html#ref-mahmooda2014framingham" role="doc-biblioref">Mahmooda et al. 2014</a>)</span>. The Nurses’ Health study is a cohort starting in 1976, recruiting female registered nurses with the goal of studying contraceptive use, smoking, cancer, and cardiovascular disease <span class="citation" data-cites="bao2016origin">(<a href="references.html#ref-bao2016origin" role="doc-biblioref">Bao et al. 2016</a>)</span>. Both studies have since then continuously expanded in scope, enrolling hundreds of thousands of participants, and resulting in thousands of scientific publications on various exposure / outcome associations. Another famous long-term cohort is the British Doctor’s study, which ran from 1951 to 2001, and provided critical evidence for the detrimental health effects of smoking <span class="citation" data-cites="doll1954mortality">(<a href="references.html#ref-doll1954mortality" role="doc-biblioref">Doll and Hill 1954</a>)</span>. It was launched after the publication of the case-control study mentioned above.</p>
+</section>
+<section id="randomized-controlled-trials" class="level2" data-number="3.6">
+<h2 data-number="3.6" class="anchored" data-anchor-id="randomized-controlled-trials"><span class="header-section-number">3.6</span> Randomized controlled trials</h2>
+<p>We now leave the realm of observational studies and move towards experimental studies. Here, we don’t just observe the exposure; we control it with interventions. Studies that experimentally test interventions are called <strong>trials</strong>. These types of studies have become increasingly common (<a href="#fig-trials" class="quarto-xref">Figure&nbsp;<span>3.7</span></a>). Experimentally controlling interventions is obviously only possible if the deliberate application of the intervention is ethically justifiable. For example, it would be highly unethical for researchers to ask people to start to smoke, or to deliberately engage in unsafe sex, just so one can obtain high-quality evidence. Thus, in many trials, the goal is to assess a type of intervention where one can assume that it is relatively safe. We’ll talk more about arriving at that assumption later on.</p>
+<div id="fig-trials" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-trials-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch3/trials.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-trials-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.7: The number of trials in each year since 1990 (numbers extracted from CENTRAL, the Cochrane Central Register of Controlled Trials<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>).
+</figcaption>
+</figure>
+</div>
+<p>The state-of-the-art study design is the <strong>randomized controlled trial</strong>. In this study design, participants are assigned randomly to one of two (or more) groups. In the classical scenario of two groups, one group receives the intervention, and the other doesn’t. The point of the randomization is to avoid confounding. Ideally, nobody knows in which group they are, in order to avoid any effects that could be associated with knowing which group one is in. This is called blinding, or masking. In a <strong>single-blind</strong> trial, only the participants are unaware of their group assignment. In a <strong>double-blind</strong> trial, neither the participants not the researchers know the group assignments during the trial. An <strong>open label</strong> trial is a study where there is no blinding. Blinding is easiest with placebo, but depending on the intervention under study, placebos may not always be available. For example, when a study assesses the efficacy of a behavioral intervention, it may be difficult to hide group assignments. In general, with more and more data available to individuals directly - for example through sensors, smart watches, and other devices - it may become increasingly difficult to ensure full blinding.</p>
+<p>To take a recent and much-discussed example, let us take a look at the studies that evaluated the efficacy of COVID-19 vaccines. The first study to be published after peer-review looked at the efficacy of the Astrazeneca (ChAdOx1) vaccine <span class="citation" data-cites="voysey2021safety">(<a href="references.html#ref-voysey2021safety" role="doc-biblioref"><span class="nocase">Voysey et al.</span> 2021</a>)</span>. The authors write in the abstract, “This analysis includes data from four ongoing blinded, randomised, controlled trials done across the UK, Brazil, and South Africa. Participants aged 18 years and older were randomly assigned (1:1) to ChAdOx1 nCoV-19 vaccine or control”. They later say that “vaccine efficacy was calculated as 1 − relative risk”. Without going into the statistical details, we already have a basic understanding from these statements how the trial was set up and evaluated.</p>
+<p>The second study looked at the efficacy of the Pfizer-BioNTech (BNT162b2) mRNA vaccine <span class="citation" data-cites="polack2020safety">(<a href="references.html#ref-polack2020safety" role="doc-biblioref"><span class="nocase">Polack et al.</span> 2020</a>)</span>. The authors write, “In an ongoing multinational, placebo-controlled, observer-blinded, pivotal efficacy trial, we randomly assigned persons 16 years of age or older in a 1:1 ratio to receive two doses, 21 days apart, of either placebo or the BNT162b2 vaccine candidate (30 μg per dose).” Observer-blinded here means that everyone was blinded. Further down in the article, they write that “Vaccine efficacy was estimated by 100×(1−IRR), where IRR is the calculated ratio of confirmed cases of Covid-19 illness per 1000 person-years of follow-up in the active vaccine group to the corresponding illness rate in the placebo group”. Without going into the details of why the rate was expressed per 1000 person-years, the idea here is exactly the same as in the first study; IRR here corresponds to the risk ratio as defined above, i.e.&nbsp;<span class="math inline">\(\frac{P(D|E)}{P(D|¬E)}\)</span>.</p>
+<p>The third study looked at the efficacy of the Moderna (mRNA-1273) mRNA vaccine <span class="citation" data-cites="baden2021efficacy">(<a href="references.html#ref-baden2021efficacy" role="doc-biblioref"><span class="nocase">Baden et al.</span> 2021</a>)</span>. The authors write, “This phase 3 randomized, observer-blinded, placebo-controlled trial was conducted at 99 centers across the United States. Persons at high risk for SARS-CoV-2 infection or its complications were randomly assigned in a 1:1 ratio to receive two intramuscular injections of mRNA-1273 (100 μg) or placebo 28 days apart”. Further down, they write that “Vaccine efficacy was defined as the percentage reduction in the hazard ratio for the primary end point (mRNA-1273 vs.&nbsp;placebo)”, which is not quite correct; the reduction is in the hazard, not the hazard ratio. The authors clarify this in the supplementary appendix, where they state that “Vaccine efficacy (VE) is defined as the percent reduction in the hazard, i.e.&nbsp;one minus the hazard ratio (HR, mRNA 1273 vs.&nbsp;placebo).“ Note the primary endpoint refers to the effect that the study tries to measure. Here, the authors use a hazard ratio, instead of a risk ratio. These two are quite similar, but risk usually refers to a cumulative risk of a certain outcome occurring over the entire study period, while hazard refers to the instantaneous risk of the outcome at any point in time.</p>
+<p>Let’s take these three studies to introduce the concept of <em>validity</em>. When designing a study such as a randomized controlled trial, we need to ask ourselves how valid our findings are. <strong>Internal validity</strong> refers to the strength of the conclusions in the study. In the case of a randomized controlled trial, internal validity refers to our ability to establish causality between the exposure and the outcome, which depends on study design, removal of bias, appropriate blinding, and other factors. <strong>External validity</strong> refers to the extent to which our results can be generalized beyond the study setting. An important factor to increase external validity is to ensure diverse, representative study populations. When it comes to assessing how well a treatment works, these two concepts are mapped onto the terms <strong>efficacy</strong> and <strong>effectiveness</strong>. You will note that in the discussions of the vaccine trials above, all studies referred to <em>vaccine efficacy</em>. They did that because efficacy refers to how well the vaccine worked in the study. Later studies assessed how well the vaccine worked out in the real world, and these studies always refer to <em>vaccine effectiveness</em> <span class="citation" data-cites="lau2023real">(<a href="references.html#ref-lau2023real" role="doc-biblioref"><span class="nocase">Lau et al.</span> 2023</a>)</span>. The two can be different, because trials are often done under highly controlled conditions that the real world won’t provide.</p>
+<p>We can see from these three examples that the concepts discussed in this chapter already help us understand the abstracts of very important studies. Randomized controlled trials are indeed the gold standard to evaluate how well an intervention works. So why don’t we always go straight to randomized-controlled trials, provided we have the resources? We touched on one of the answers above, which is that the intervention must be ethically justifiable. In the case of pharmacological interventions such as drugs or vaccines, there is a framework in place to guide the decision. The third vaccine study that we just discussed alluded to this briefly, by mentioning that the trial was a <em>phase 3</em> trial.</p>
+<p>The development of medical interventions typically goes through a number of stages<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>. The earliest stage is called the <strong>pre-clinical phase</strong>, which means that a candidate intervention is tested outside of the human, either in vitro, or in animals. <strong>Phase I</strong> is the phase where the intervention is for the first time tested in humans, typically in small groups of usually dozens of participants. The goal is not to evaluate efficacy - phase 1 studies are often too small for that anyways - but rather to evaluate tolerability and safety, and the optimal dosing with respect to side effects. If an intervention appears safe in certain doses, it can then be evaluated for initial efficacy and continued safety in a <strong>phase 2</strong> trial, which is larger (usually hundreds of participants). This is a kind of pilot trial to demonstrate if the intervention has the desired beneficial effects without serious negative side effects, and to identify the dose with the best benefit / risk ratio. About half of the studies get past this stage. Those who do, can enter <strong>phase 3</strong>, which is now the full efficacy and safety assessment of the intervention. Again about half of the phase 3 trials eventually make it to market <span class="citation" data-cites="wouters2020estimated">(<a href="references.html#ref-wouters2020estimated" role="doc-biblioref">Wouters et al. 2020</a>)</span>. Of course, the intervention first needs to go to the health authorities for regulatory approval before it can be offered on the market.</p>
+<p>Going through all the phases takes time and resources. Given that most of the intervention candidates fail, the costs for an intervention to successfully pass all phases until regulatory approval are estimated to be on average 1.3 Billion US dollars. A large part of those costs are the costs of failed trials. But the system in place ensures that drugs that are available to patients on the market are generally quite safe. Nevertheless, in order to ensure continued safety, so-called <strong>phase 4</strong> studies, or <em>post-marketing</em> studies, assess how the intervention performs in the real world. Once an intervention is prescribed to millions of people, infrequent side effects that were missed in the previous phases may manifest themselves. In rare cases, reanalysis of data has shown that a drug has negative side effects that were not seen, or not considered problematic in the original analysis before approval. This is a type of <strong>pharmacovigilance</strong> that can sometimes take years or even decades. In some cases, drugs have been recalled that had been on the market for many decades <span class="citation" data-cites="safer2001pemoline">(<a href="references.html#ref-safer2001pemoline" role="doc-biblioref">Safer et al. 2001</a>)</span>. In other cases, some drugs <span class="citation" data-cites="topol2004failing">(<a href="references.html#ref-topol2004failing" role="doc-biblioref">Topol 2004</a>)</span> were believed to cause tens of thousands of deaths <span class="citation" data-cites="graham2005risk">(<a href="references.html#ref-graham2005risk" role="doc-biblioref">Graham et al. 2005</a>)</span> while on the market, because the drug was prescribed to tens of millions before recall. One of the most well-known examples is rofecoxib (most commonly sold under the brand name Vioxx), which was prescribed to over 80 million people worldwide before being pulled from the market. Thankfully, these are rare events, but they go to show the extreme rigor that needs to be applied in conducting and analyzing all studies, from the original case report all the way to the final randomized controlled trial before market approval, and pharmacovigilance studies afterward.</p>
+<p>Cohorts and trials, which can provide some of the strongest epidemiological evidence, are resource-intensive. Digitization can help address this issue, and we’ll get back to that topic in a later chapter on digital cohorts and trials.</p>
+</section>
+<section id="systematic-reviews-and-meta-analyses" class="level2" data-number="3.7">
+<h2 data-number="3.7" class="anchored" data-anchor-id="systematic-reviews-and-meta-analyses"><span class="header-section-number">3.7</span> Systematic reviews and meta-analyses</h2>
+<p>While randomized controlled trials are the gold standard for demonstrating whether an intervention works as expected, each study nevertheless provides only one data point - for example, reporting a relative risk. Over time, multiple studies on a given association between exposure and outcome may appear, with different results. The evidence from such studies can be collected, analyzed, and synthesized in <strong>systematic reviews</strong>. As the name suggests, systematic reviews systematically select and assess the studies for a given topic, minimizing biases and errors. Systematic reviews can be done with different types of studies, not just randomized controlled trials.</p>
+<p>Systematic reviews in health research emerged in the 1980s. The key problem with “non-systematic” reviews is that the inclusion of studies and their results is highly subjective, entirely left to the authors’ liking. Consequently, the conclusions of non-systematic reviews may be highly biased. Systematic reviews address this shortcoming by following a systematic process. This includes, among other things, the definition of clear inclusion and exclusion criteria, the preparation of a study protocol, the assessment of risks and biases, and the analysis of the data. A reader should in principle be able to reproduce the review and come to the same conclusions.</p>
+<p>If the studies are similar enough, and the corresponding data available, a statistical pooling of the results - a so-called <strong>meta-analysis</strong> - may be done to determine the size of the effect, reported over multiple studies. The overall goal of such a meta-analysis is to produce a single estimate of the effect of the intervention. Meta-analyses weigh studies according to their size - or rather by the inverse of the variance, which itself relates closely to trial size. The results of the different studies can be shown in a so-called <em>forest plot</em>. An example is shown in <a href="#fig-meta1" class="quarto-xref">Figure&nbsp;<span>3.8</span></a>, which shows the risk ratios - with their 95% confidence intervals - of studies investigating the mortality-preventing effect of beta‐blockers after myocardial infarction.</p>
+<div id="fig-meta1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-meta1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch3/meta1.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-meta1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.8: A forest plot showing the means and 95% confidence intervals of studies investigating the mortality-preventing effect of beta‐blockers after myocardial infarction, as well as the combined risk (dotted line). Source: Egger et al.&nbsp;Systematic Reviews in Health Research: An Introduction<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>
+</figcaption>
+</figure>
+</div>
+<p>The plot also shows the mean and confidence interval of the combined relative risk, showing a 20% reduction in risk. One can see from the plot that some individual studies showed an increase in risk, but also that they tended to be smaller.</p>
+<p>A meta-analysis can also be done in a temporally cumulative fashion. Note that in <a href="#fig-meta1" class="quarto-xref">Figure&nbsp;<span>3.8</span></a>, the studies span the time period from 1967 to 1997. What would the mean risk have been after every new study? In other words, if the meta-analysis had been performed upon publication of every single new study, at what point could we have had enough evidence showing that beta blockers reduce the risk of mortality after a heart attack? This is the goal of a <strong>cumulative meta-analysis</strong>, whose corresponding forest plot is shown in <a href="#fig-meta2" class="quarto-xref">Figure&nbsp;<span>3.9</span></a>:</p>
+<div id="fig-meta2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-meta2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch3/meta2.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-meta2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.9: A forest plot of a cumulative meta-analysis, ordered by study date. Source: Egger et al.&nbsp;Systematic Reviews in Health Research: An Introduction<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>
+</figcaption>
+</figure>
+</div>
+<p>The cumulative forest plot clearly shows that a significant risk reduction became evident in 1981, which also raises ethical questions about the need for further studies even a decade later, in which people were given a placebo instead of a beta-blocker, despite the clear evidence of the latter’s beneficial effect.</p>
+<p>Indeed, <a href="#fig-meta2" class="quarto-xref">Figure&nbsp;<span>3.9</span></a> raises general questions about the timing of the studies, and the drawing of conclusions. Studies take time to plan, and to execute. Publication through a peer review process can also take a lot of time. Once a study is published, the time until its inclusion in a systematic review or meta-analysis can be significant. Meta-analyses themselves can take a long time to produce and publish. After their publication, they are rarely updated. Because of all of these delays, systematic reviews may quickly become inaccurate. Given that such reviews are strongly influencing health guidelines, such inaccuracies can have serious negative consequences. In recent years, the emergence of <strong>living systematic reviews</strong> has tried to address these challenges. Cochrane, an international network of researchers that performs systematic reviews, defines living systematic reviews as reviews which are “continually updated, incorporating relevant new evidence as it becomes available”<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>. In general, the question of how digital technology can help with the (semi-)automated assessment of new published studies - given the massive growth in recent decades - is highly relevant to digital epidemiology. For example, a recent review looked at deep learning language models to support the creation of living systematic reviews for the COVID-19 literature <span class="citation" data-cites="knafou2023ensemble">(<a href="references.html#ref-knafou2023ensemble" role="doc-biblioref"><span class="nocase">Knafou et al.</span> 2023</a>)</span> and found that modern natural language processing (NLP) approaches can serve as alternative assistants for the curation of systematic living reviews. It’s quite likely that future versions of large language models like GPT-3 and its descendants like ChatGPT will be able to systematically assess and summarize with only very limited input from experts.</p>
+</section>
+<section id="causal-inference" class="level2" data-number="3.8">
+<h2 data-number="3.8" class="anchored" data-anchor-id="causal-inference"><span class="header-section-number">3.8</span> Causal inference</h2>
+<p>We’ve now worked our way up the “hierarchy of evidence” pyramid. Once again, we should remind ourselves that the stacking of the pyramid should not be taken too figuratively - all levels of hierarchy can provide useful information, and all study types have both strengths and weaknesses. A core reason why RCTs are near the top of the pyramid is that they are the only study type that can establish causality. At least, that is what most textbooks would make you believe. And indeed, while RCTs are a well-established method to establish causality, observational studies do not have to be completely silent on the topic. Let’s briefly look at why causality is important, why the RCT design allows us to establish causality, and why observational studies have in the past decades begun to slowly emerge from the shadows when it comes to saying anything about causality.</p>
+<p>Establishing causality means that we can say something about the causes of a given phenomenon of interest. When we try to understand the patterns of certain outcomes, like health and disease, we would like to know what causes these outcomes. I must underline again that this does in no way diminish other study types. For example, when we want to know where a disease is present geographically, causality won’t be at the center of attention while we try to develop appropriate surveillance methods. But understanding the causes of health outcomes is nevertheless a critical step for preventing or treating negative outcomes, and promoting positive outcomes.</p>
+<p>Many observational studies try to find a relationship between exposure and outcome. They typically report whether exposure and outcome are associated, and how. But as every student of statistics would know, <em>correlation does not equal causation</em>. What is meant by this is that if we find a correlation between an exposure and an outcome, this does not mean that the exposure causes the outcome. This is often framed as “correlation does not imply causation”, which is not entirely correct. In fact, correlation does imply causation somewhere - but the cause could be somewhere completely different. For example, the outcome could actually cause the exposure, or there could be other <strong>confounding factors</strong> that are responsible for linking the exposure to the outcome. Moreover, our data could already be heavily biased by the process through which it has been collected, generating the correlation. Thus, the correct statement would be “correlation between X and Y does not imply that X causes Y.”</p>
+<div id="fig-confounder" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-confounder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch3/confounder.png" class="img-fluid figure-img" width="200">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-confounder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.10: A confounder Z can introduce a spurious correlation between X and Y.
+</figcaption>
+</figure>
+</div>
+<p>As an example, consider the causal diagram shown in <a href="#fig-confounder" class="quarto-xref">Figure&nbsp;<span>3.10</span></a>. We might be interested in understanding if the exposure X causes the outcome Y. Perhaps we have already established a strong association between the two. However, there could be a confounder X that influences both the exposure and the outcome. To use an often-mentioned example, consider the correlation between height (X) and mathematical ability (Y) in children. The taller the child, the higher the math competence. In this case, we intuitively understand that height doesn’t actually cause mathematical ability. Instead, age (Z) is a confounder, because age influences both height (through biological development) and mathematical ability (through schooling), explaining the observed correlation. In epidemiological studies, the situation is often not quite as straightforward as that. For example, we mentioned above that early case-control studies in the 1950ies showed that smoking and lung cancer are strongly associated. A subsequent prospective cohort study of British doctors confirmed the association. But this wasn’t enough to convince many people at the time. Some - including none other than R.A. Fisher, one of the founders of the statistical sciences - argued that the individual genotype could be a confounder, causing people to crave smoking as well as making them more susceptible to lung cancer<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a>.</p>
+<p>To his credit, Fisher is also the scientist to develop the ideal study design to establish causality, the randomized control trial. Fisher’s insight was that if we can assign the exposure X randomly, then we break any causal link between confounders and the exposure. In an RCT that is trying to establish a causal link between exposure X and outcome Y, our causal diagram would thus look like <a href="#fig-no-confounder" class="quarto-xref">Figure&nbsp;<span>3.11</span></a>. Through the random assignment of the exposure (e.g.&nbsp;a treatment), our exposed and non-exposed groups become comparable before we apply the exposure. Note that there can still be many factors Z affecting the outcome Y. But because of randomization, the effect of Z on the outcome Y is comparable in both groups, and any difference we observe in outcome Y is caused by exposure X.</p>
+<div id="fig-no-confounder" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-no-confounder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch3/no_confounder.png" class="img-fluid figure-img" width="200">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-no-confounder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.11: Random assignment of exposure (X) removes the link between any confounding variables (Z), known or unknown, and the exposure.
+</figcaption>
+</figure>
+</div>
+<p>Throughout most of the history of statistics, RCTs have been widely considered the only reliable means of establishing causality. Consequently, observational studies were thought to be entirely incapable of providing any insight into causation. If this were indeed the case, it would be highly problematic, because RCTs are often impossible for ethical or practical reasons. This is why you will (thankfully) never be reading about an RCT where participants were randomly assigned to start smoking. Today, we understand that while causality cannot be proven from observational models, we can nevertheless establish causality with some confidence, provided we are careful and explicit about the underlying causal model that generated our data. This is the domain of causal inference, which deals with the estimation of causal parameters in observational studies <span class="citation" data-cites="savitz2022can">(<a href="references.html#ref-savitz2022can" role="doc-biblioref">Savitz and Wellenius 2022</a>)</span>, and which has seen tremendous development and interest from the scientific community in the past 20 years. The mathematical framework behind causal inference is beyond the scope of this book, but readers are encouraged to explore the growing literature in this interesting area<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a>.</p>
+<p>Finally, even if we are not able to establish causation, associations can nonetheless be valuable. First, an association means that something interesting is going on somewhere, and we should find out where the association comes from. Secondly, an association, even if not causal, is valuable for prediction. A known association between X and Y allows us to predict Y if we know X, which can often be very useful. For example, many of the impressive results in artificial intelligence in recent years are the result of predictive power due to correlations learned from observational data. But in order to establish causality from observational data, we need to build causal models that incorporate expert knowledge <span class="citation" data-cites="robins2001data">(<a href="references.html#ref-robins2001data" role="doc-biblioref">Robins 2001</a>)</span>. We will now turn our attention to some key concepts that will help us build up our expert knowledge in the domain of infectious diseases.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-althoff2017large" class="csl-entry" role="listitem">
+Althoff, Tim, Rok Sosič, Jennifer L Hicks, Abby C King, Scott L Delp, and Jure Leskovec. 2017. <span>“Large-Scale Physical Activity Data Reveal Worldwide Activity Inequality.”</span> <em>Nature</em> 547 (7663): 336–39.
+</div>
+<div id="ref-baden2021efficacy" class="csl-entry" role="listitem">
+<span class="nocase">Baden, Lindsey R, Hana M El Sahly, Brandon Essink, et al.</span> 2021. <span>“Efficacy and Safety of the mRNA-1273 SARS-CoV-2 Vaccine.”</span> <em>New England Journal of Medicine</em> 384 (5): 403–16.
+</div>
+<div id="ref-bao2016origin" class="csl-entry" role="listitem">
+Bao, Ying, Monica L Bertoia, Elizabeth B Lenart, et al. 2016. <span>“Origin, Methods, and Evolution of the Three Nurses’ Health Studies.”</span> <em>American Journal of Public Health</em> 106 (9): 1573–81.
+</div>
+<div id="ref-bulka2016arsenic" class="csl-entry" role="listitem">
+Bulka, Catherine M, Rachael M Jones, Mary E Turyk, Leslie T Stayner, and Maria Argos. 2016. <span>“Arsenic in Drinking Water and Prostate Cancer in Illinois Counties: An Ecologic Study.”</span> <em>Environmental Research</em> 148: 450–56.
+</div>
+<div id="ref-cao2016guillain" class="csl-entry" role="listitem">
+<span class="nocase">Cao-Lormeau, Van-Mai, Alexandre Blake, Sandrine Mons, et al.</span> 2016. <span>“Guillain-Barr<span>é</span> Syndrome Outbreak Associated with Zika Virus Infection in French Polynesia: A Case-Control Study.”</span> <em>The Lancet</em> 387 (10027): 1531–39.
+</div>
+<div id="ref-d2007case" class="csl-entry" role="listitem">
+D’Souza, Gypsyamber, Aimee R Kreimer, Raphael Viscidi, et al. 2007. <span>“Case–Control Study of Human Papillomavirus and Oropharyngeal Cancer.”</span> <em>New England Journal of Medicine</em> 356 (19): 1944–56.
+</div>
+<div id="ref-daly2022longitudinal" class="csl-entry" role="listitem">
+Daly, Michael, Angelina R Sutin, and Eric Robinson. 2022. <span>“Longitudinal Changes in Mental Health and the COVID-19 Pandemic: Evidence from the UK Household Longitudinal Study.”</span> <em>Psychological Medicine</em> 52 (13): 2549–58.
+</div>
+<div id="ref-doll1950smoking" class="csl-entry" role="listitem">
+Doll, Richard, and A Bradford Hill. 1950. <span>“Smoking and Carcinoma of the Lung.”</span> <em>British Medical Journal</em> 2 (4682): 739.
+</div>
+<div id="ref-doll1954mortality" class="csl-entry" role="listitem">
+Doll, Richard, and A Bradford Hill. 1954. <span>“The Mortality of Doctors in Relation to Their Smoking Habits.”</span> <em>British Medical Journal</em> 1 (4877): 1451.
+</div>
+<div id="ref-graham2005risk" class="csl-entry" role="listitem">
+Graham, David J, David Campen, Rita Hui, et al. 2005. <span>“Risk of Acute Myocardial Infarction and Sudden Cardiac Death in Patients Treated with Cyclo-Oxygenase 2 Selective and Non-Selective Non-Steroidal Anti-Inflammatory Drugs: Nested Case-Control Study.”</span> <em>The Lancet</em> 365 (9458): 475–81.
+</div>
+<div id="ref-greenhalgh2022adapt" class="csl-entry" role="listitem">
+Greenhalgh, Trisha, David Fisman, Danielle J Cane, Matthew Oliver, and Chandini Raina Macintyre. 2022. <span>“Adapt or Die: How the Pandemic Made the Shift from EBM to EBM+ More Urgent.”</span> <em>BMJ Evidence-Based Medicine</em> 27 (5): 253–60.
+</div>
+<div id="ref-evidence1992evidence" class="csl-entry" role="listitem">
+<span class="nocase">Group, Evidence-Based Medicine Working et al.</span> 1992. <span>“Evidence-Based Medicine. A New Approach to Teaching the Practice of Medicine.”</span> <em>Jama</em> 268: 2420–25.
+</div>
+<div id="ref-huang2020clinical" class="csl-entry" role="listitem">
+<span class="nocase">Huang, Chaolin, Yeming Wang, Xingwang Li, et al.</span> 2020. <span>“Clinical Features of Patients Infected with 2019 Novel Coronavirus in Wuhan, China.”</span> <em>The Lancet</em> 395 (10223): 497–506.
+</div>
+<div id="ref-knafou2023ensemble" class="csl-entry" role="listitem">
+<span class="nocase">Knafou, Julien, Quentin Haas, Nikolay Borissov, et al.</span> 2023. <span>“Ensemble of Deep Learning Language Models to Support the Creation of Living Systematic Reviews for the COVID-19 Literature: A Retrospective Study.”</span> <em>bioRxiv</em>, 2023–01.
+</div>
+<div id="ref-lau2023real" class="csl-entry" role="listitem">
+<span class="nocase">Lau, Jonathan J, Samuel MS Cheng, Kathy Leung, et al.</span> 2023. <span>“Real-World COVID-19 Vaccine Effectiveness Against the Omicron BA. 2 Variant in a SARS-CoV-2 Infection-Naive Population.”</span> <em>Nature Medicine</em>, 1–1.
+</div>
+<div id="ref-mahmooda2014framingham" class="csl-entry" role="listitem">
+Mahmooda, Syed S, Daniel Levy, Ramachandran S Vasan, and Thomas J Wang. 2014. <span>“The Framingham Heart Study and the Epidemiology of Cardiovascular Diseases: A Historical Perspective.”</span> <em>Lancet</em> 383 (9921): 999–1008.
+</div>
+<div id="ref-messerli2012chocolate" class="csl-entry" role="listitem">
+Messerli, Franz H. 2012. <span>“Chocolate Consumption, Cognitive Function, and Nobel Laureates.”</span> <em>N Engl J Med</em> 367 (16): 1562–64.
+</div>
+<div id="ref-polack2020safety" class="csl-entry" role="listitem">
+<span class="nocase">Polack, Fernando P, Stephen J Thomas, Nicholas Kitchin, et al.</span> 2020. <span>“Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine.”</span> <em>New England Journal of Medicine</em> 383 (27): 2603–15.
+</div>
+<div id="ref-robins2001data" class="csl-entry" role="listitem">
+Robins, James M. 2001. <span>“Data, Design, and Background Knowledge in Etiologic Inference.”</span> <em>Epidemiology</em>, 313–20.
+</div>
+<div id="ref-safer2001pemoline" class="csl-entry" role="listitem">
+Safer, Daniel J, Julie Magno Zito, and James F Gardner. 2001. <span>“Pemoline Hepatotoxicity and Postmarketing Surveillance.”</span> <em>Journal of the American Academy of Child &amp; Adolescent Psychiatry</em> 40 (6): 622–29.
+</div>
+<div id="ref-savitz2022can" class="csl-entry" role="listitem">
+Savitz, David A, and Gregory A Wellenius. 2022. <span>“Can Cross-Sectional Studies Contribute to Causal Inference? It Depends.”</span> <em>American Journal of Epidemiology</em>.
+</div>
+<div id="ref-smith2003parachute" class="csl-entry" role="listitem">
+Smith, Gordon CS, and Jill P Pell. 2003. <span>“Parachute Use to Prevent Death and Major Trauma Related to Gravitational Challenge: Systematic Review of Randomised Controlled Trials.”</span> <em>Bmj</em> 327 (7429): 1459–61.
+</div>
+<div id="ref-tarin2022clinical" class="csl-entry" role="listitem">
+<span class="nocase">Tarı́n-Vicente, Eloy José, Andrea Alemany, Manuel Agud-Dios, et al.</span> 2022. <span>“Clinical Presentation and Virological Assessment of Confirmed Human Monkeypox Virus Cases in Spain: A Prospective Observational Cohort Study.”</span> <em>The Lancet</em> 400 (10353): 661–69.
+</div>
+<div id="ref-topol2004failing" class="csl-entry" role="listitem">
+Topol, Eric J. 2004. <span>“Failing the Public Health—Rofecoxib, Merck, and the FDA.”</span> <em>New England Journal of Medicine</em> 351 (17): 1707–9.
+</div>
+<div id="ref-voysey2021safety" class="csl-entry" role="listitem">
+<span class="nocase">Voysey, Merryn, Sue Ann Costa Clemens, Shabir A Madhi, et al.</span> 2021. <span>“Safety and Efficacy of the ChAdOx1 nCoV-19 Vaccine (AZD1222) Against SARS-CoV-2: An Interim Analysis of Four Randomised Controlled Trials in Brazil, South Africa, and the UK.”</span> <em>The Lancet</em> 397 (10269): 99–111.
+</div>
+<div id="ref-wang2020investigating" class="csl-entry" role="listitem">
+Wang, Xiaomei, Sudeep Hegde, Changwon Son, Bruce Keller, Alec Smith, and Farzan Sasangohar. 2020. <span>“Investigating Mental Health of US College Students During the COVID-19 Pandemic: Cross-Sectional Survey Study.”</span> <em>Journal of Medical Internet Research</em> 22 (9): e22817.
+</div>
+<div id="ref-wiedemann2022impact" class="csl-entry" role="listitem">
+<span class="nocase">Wiedemann, Anna, Jan Stochl, Sharon AS Neufeld, et al.</span> 2022. <span>“The Impact of the Initial COVID-19 Outbreak on Young Adults’ Mental Health: A Longitudinal Study of Risk and Resilience Factors.”</span> <em>Scientific Reports</em> 12 (1): 16659.
+</div>
+<div id="ref-wouters2020estimated" class="csl-entry" role="listitem">
+Wouters, Olivier J, Martin McKee, and Jeroen Luyten. 2020. <span>“Estimated Research and Development Investment Needed to Bring a New Medicine to Market, 2009-2018.”</span> <em>Jama</em> 323 (9): 844–53.
+</div>
+</div>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><a href="https://www.cochranelibrary.com/central">https://www.cochranelibrary.com/central</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="https://vaccination-info.eu/en/vaccine-facts/approval-vaccines-european-union">https://vaccination-info.eu/en/vaccine-facts/approval-vaccines-european-union</a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="https://onlinelibrary.wiley.com/doi/book/10.1002/9781119099369">https://onlinelibrary.wiley.com/doi/book/10.1002/9781119099369</a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><a href="https://onlinelibrary.wiley.com/doi/book/10.1002/9781119099369">https://onlinelibrary.wiley.com/doi/book/10.1002/9781119099369</a><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><a href="https://community.cochrane.org/review-production/production-resources/living-systematic-reviews">https://community.cochrane.org/review-production/production-resources/living-systematic-reviews</a><a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><a href="https://www.york.ac.uk/depts/maths/histstat/fisher269.pdf">https://www.york.ac.uk/depts/maths/histstat/fisher269.pdf</a><a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>A few interesting books: <a href="https://www.amazon.com/Book-Why-Science-Cause-Effect-ebook/dp/B075DCKP7V/">The Book of Why: The New Science of Cause and Effect</a>, <a href="https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/">Causal Inference: What If</a>, <a href="https://www.amazon.com/Causality-Reasoning-Inference-Judea-Pearl/dp/052189560X">Causality: Models, Reasoning and Inference</a>, <a href="https://www.amazon.com/Causal-Inference-Statistics-Judea-Pearl/dp/1119186846">Causal Inference in Statistics - A Primer</a>, and <a href="https://www.amazon.com/Causal-Inference-Mixtape-Scott-Cunningham/dp/0300251688">Causal Inference: The Mixtape</a>.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch2.html" class="pagination-link" aria-label="Testing &amp; Diagnostics">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Testing &amp; Diagnostics</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch4.html" class="pagination-link" aria-label="Infectious Disease Epidemiology">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Infectious Disease Epidemiology</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2024, Marcel Salathé. All Rights Reserved.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

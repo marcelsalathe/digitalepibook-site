@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Spatial Models &amp; Network Models – Digital Epidemiology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch7.html" rel="next">
+<link href="./ch5.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e6294f8a9fdd415bba75efa9e95c64b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script defer="" data-domain="digitalepibook.com" src="https://plausible.io/js/script.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="interactive/interactive.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Digital Epidemiology</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/salathe/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://mastodon.social/%40marcelsalathe"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch6.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Spatial Models &amp; Network Models</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Testing &amp; Diagnostics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Epidemiological Studies</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Infectious Disease Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Modeling Infectious Diseases</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch6.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Spatial Models &amp; Network Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Digital Contact Tracing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Digital Public Health Surveillance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Digital Health Cohorts &amp; Trials</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Ethics of Digital Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#making-models-more-complex" id="toc-making-models-more-complex" class="nav-link active" data-scroll-target="#making-models-more-complex"><span class="header-section-number">6.1</span> Making models more complex</a></li>
+  <li><a href="#a-basic-spatial-model" id="toc-a-basic-spatial-model" class="nav-link" data-scroll-target="#a-basic-spatial-model"><span class="header-section-number">6.2</span> A basic spatial model</a></li>
+  <li><a href="#nonspatial-dynamics-in-a-spatial-world" id="toc-nonspatial-dynamics-in-a-spatial-world" class="nav-link" data-scroll-target="#nonspatial-dynamics-in-a-spatial-world"><span class="header-section-number">6.3</span> Nonspatial dynamics in a spatial world</a></li>
+  <li><a href="#metapopulations" id="toc-metapopulations" class="nav-link" data-scroll-target="#metapopulations"><span class="header-section-number">6.4</span> Metapopulations</a></li>
+  <li><a href="#a-first-network-model" id="toc-a-first-network-model" class="nav-link" data-scroll-target="#a-first-network-model"><span class="header-section-number">6.5</span> A first network model</a></li>
+  <li><a href="#small-world-networks" id="toc-small-world-networks" class="nav-link" data-scroll-target="#small-world-networks"><span class="header-section-number">6.6</span> Small-world networks</a></li>
+  <li><a href="#fat-tailed-networks" id="toc-fat-tailed-networks" class="nav-link" data-scroll-target="#fat-tailed-networks"><span class="header-section-number">6.7</span> Fat-tailed networks</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-spatial-network-models" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Spatial Models &amp; Network Models</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>We’ve seen in the previous chapter how very simple models can give us a tremendous amount of insights into the dynamics of infectious diseases. There is a rich literature on infectious diseases dynamics that build on, and extend, these simple models. Covering this literature would go beyond the scope of this book, but there are two extensions that we want to take a look at. Both of them address the simplifying assumption we’ve made so far that individuals have random contacts with each other. This assumption of homogeneous, random mixing allowed us to keep the models simple, following the logic of mass action in physical and chemical systems. It is clear, however, that we don’t interact with others on a random basis. Our contacts depend instead on where we are, and of the social networks we are embedded in. These two factors will be our focus in this chapter.</p>
+<section id="making-models-more-complex" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="making-models-more-complex"><span class="header-section-number">6.1</span> Making models more complex</h2>
+<p>Before we get started, it’s worth making a more general observation about the level of detail we’d want in a model. Simple models have very clear benefits. Their simplicity makes them relatively easy to understand, and amenable to quantitative analysis that doesn’t require very advanced mathematics. Simple models also have disadvantages. The most obvious one is that they don’t describe reality well, given that they only make very few <em>explicit</em> assumptions. Furthermore, an often overlooked fact is that even though a simple model has only a few parameters, there are many <em>implicit</em> assumptions baked in that are not always appreciated. The assumption about homogenous mixing is a good example: while the model makes no explicit assumption about how contacts come about, it implicitly makes the assumption of random contacts, something that only becomes evident upon closer inspection.</p>
+<p>One can therefore be tempted to use ever more detailed, and thus ever more realistic models. But more complex models equally have costs and benefits. The advantage is that more complex models are a more realistic description of the real world. The disadvantage, however, is that they have many more parameters that we can change, which makes the analysis of the full model space increasingly challenging due to the combinatorial explosion of values. Consider for example a model with just three parameters (with values between 0 and 1 for the sake of the argument). If you’d want to understand the system at the resolution of 0.01, you’d have a million (100<sup>3</sup>) of combinations to consider, something that is feasible computationally even when keeping in mind that we may want hundreds or thousands of repeat runs with the same parameters in case of stochastic models. With 10 parameters, and repeat runs for stochastic simulations, you are already looking at simulation runs that are equal to the number of stars in the known universe (~10<sup>23</sup>). In other words, a thorough examination of the parameter space very quickly becomes infeasible. And very complex models may have hundreds of parameters.</p>
+<p>Thus, we are left with the challenge of finding the ideal middle ground. As Einstein famously noted, a model should be as simple as possible, but not simpler (or, to use his exact words, “It can scarcely be denied that the supreme goal of all theory is to make the irreducible basic elements as simple and as few as possible without having to surrender the adequate representation of a single datum of experience” <span class="citation" data-cites="robinson2018einstein">(<a href="references.html#ref-robinson2018einstein" role="doc-biblioref">Robinson 2018</a>)</span>). A physical map provides the best analogy that I am aware of. The map, a very abstract representation of reality, captures the elements necessary for its purpose - that is, to navigate the space that the map represents. You can of course make more and more detailed maps, at higher and higher resolutions, but at some point, you will begin to realize that the maps become too large, and that the details of the maps stand in the way and are not useful anymore. Finding the ideal middle ground also means deciding on which elements to include. For example, in the previous chapter, we began with the minimal requirements to model infectious disease spread, such as the transmission parameter, and the recovery parameter. If you’d argue that we could have begun with an even simpler model than the SIR model, by ignoring recovery altogether (i.e.&nbsp;start with an SI model), you would of course be absolutely right. I chose the SIR model as a starting point because it is the simplest model to have non-trivial results (e.g.&nbsp;some individuals remain susceptible when the outbreak is over, which isn’t the case in an SI model).</p>
+<p>Our goal now will be to add parameters to these simple models, and in doing so, make them more realistic - but only if absolutely necessary. We will be mindful to increasing the complexity in the most minimalistic way possible. For example, as you will see, when we will model space, we will make extremely simplified assumptions about the structure of space, how individuals move in space, and so on. It is important to add one parameter at a time, rather than adding multiple parameters at once. Only by adding one parameter at a time will we understand what the effect of that parameter is on disease dynamics.</p>
+</section>
+<section id="a-basic-spatial-model" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="a-basic-spatial-model"><span class="header-section-number">6.2</span> A basic spatial model</h2>
+<p>As mentioned previously, the infectious disease models developed above assume random mixing, following a mass action approach borrowed from physics and chemistry. In order to model the effect of space, we need to find a way to make some aspects of the model space-dependent. We will start again from the simple SIR model, which has two key processes, disease transmission and recovery. While one may come up with a situation where recovery depends on the location of the individual, it’s rather intuitive that recovery should generally be independent of space. We will thus focus mainly on the disease transmission process.</p>
+<p>Disease transmission can happen when two individuals are in contact with each other. The contact, as we’ve seen before, depends on the mode of transmission. Here, we will stick to the assumption of transmission modes that require somewhat close proximity (which is the case for most respiratory diseases). For these diseases, there need to be susceptible individuals nearby an infectious individual for the disease to be passed on. We thus need a concept of spatial proximity. One way to do this would be to think of individuals as having a location in one-dimensional space, along a line. While that would indeed be the most simple way of representing space, it’s much more intuitive - and visually more satisfying - to go straight to two-dimensional models, and to think of individuals as living on a plane defined by x and y coordinates.</p>
+<p>We could in principle try to do this with a deterministic approach, in which case we would use partial differential equations. However, this is a good moment to introduce a new type of model, the so-called <strong>individual-based model</strong> (also called <strong>agent-based model</strong>). In this model, we are keeping track of every single individual in the population, their location, their states, and their interactions with other individuals. We thus have again a discrete model, similar to the model that used the Gillespie algorithm. But unlike the Gillespie model, where we simply kept track of the number of individuals in each state, the individual-based model that we will develop now will keep track of every single individual.</p>
+<p>To keep things simple, we will set up a two-dimensional, regular grid, where each grid cell is occupied by one individual. The individuals can be in one of three states, <span class="math inline">\(S\)</span>, <span class="math inline">\(I\)</span>, or <span class="math inline">\(R\)</span>, which correspond to the same states as in the original SIR model described in <a href="ch5.html" class="quarto-xref"><span>Chapter 5</span></a>. We assume for further simplicity that individuals don’t move. We now need to define how individuals interact with each other. The most simple rule we can come up with is that each cell interacts with its 8 neighboring cells, and thus each individual has 8 contacts along which a disease can be transmitted. To make sure we don’t run into any strange border phenomena, we will set up the space such that a cell at the border of the grid has direct neighbors on the other side of the grid - i.e.&nbsp;if you would try and exit the grid by crossing the border on the right side, you would immediately enter the grid at the border on the left side. The same logic applies to the horizontal borders (<a href="#fig-space" class="quarto-xref">Figure&nbsp;<span>6.1</span></a>).</p>
+<div id="fig-space" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-space-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/space.png" class="img-fluid figure-img" width="400">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-space-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.1: Grid structure in the spatial model. For the red infected individual 1, its eight susceptible neighbors are shown in blue, also labeled 1. For the red infected individual 2, its eight susceptible neighbors are shown in blue, also labeled 2. Notice the continuity of space across borders.
+</figcaption>
+</figure>
+</div>
+<p>We are now in a position to set up our model. There is an individual in each cell, and initially , all individuals are susceptible. Next, we randomly select an individual to be infectious. We are now ready to start the simulation. The logic is straightforward. Each infected individual infects their susceptible neighbors with probability <span class="math inline">\(β\)</span>, and recovers with probability <span class="math inline">\(𝛾\)</span>.</p>
+<p>Practically speaking, if we implement this in code, then in each timestep, we go through each individual, and check its state. If the state is <span class="math inline">\(I\)</span>, we go through each of the eight neighboring individuals. If a neighboring individual’s state is <span class="math inline">\(S\)</span>, we temporarily set it to <span class="math inline">\(I_{temp}\)</span> with probability <span class="math inline">\(β\)</span>. Having gone through all the neighboring individuals, we set the state of the current individual to <span class="math inline">\(R\)</span> with probability <span class="math inline">\(𝛾\)</span>. At the end, after having gone through each individual, we’ll set the state of all individuals who have a temporary state <span class="math inline">\(I_{temp}\)</span> to <span class="math inline">\(I\)</span>, and discard all temporary states. The reason why we use temporary states is to avoid changing states in the middle of a timestep iteration that could accidentally percolate across cells. In an extreme case, a single individual could infect a neighbor, who would at their turn infect their neighbor, who would at their turn infect their neighbor, and so on, which is not what we want.</p>
+<p>In what follows, we will use a transmission rate of <span class="math inline">\(β = \frac{0.25}{8} = 0.03125\)</span> per contact per timestep, and a recovery rate of <span class="math inline">\(𝛾 = 0.1\)</span>. We’ll assume a timestep to correspond to one day. Given 8 contacts, this should correspond to an R<sub>0</sub> of 2.5, and thus generate similar dynamics to the non-spatial SIR from the previous chapter. However, we quickly realize that all of the outbreaks fizzle out, rather than infecting most individuals on the grid (<a href="#fig-spatial-model" class="quarto-xref">Figure&nbsp;<span>6.2</span></a>). Why is that?</p>
+<div id="fig-spatial-model" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-spatial-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/spatial_model.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spatial-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.2: Three different outbreaks in their final stage with <span class="math inline">\(β = 0.03125\)</span> and <span class="math inline">\(𝛾 = 0.1\)</span>. Susceptible individuals are shown in blue, recovered individuals are shown in orange. There are no more infected individuals because the outbreaks have ended. None of the three outbreaks managed to turn into a full outbreak as we would have expected from the non-spatial SIR model. The outbreaks ended (from left to right) on days 305, 122, and 117.
+</figcaption>
+</figure>
+</div>
+<p>If we look at the pattern by which a spatial outbreak expands, the reason becomes clear. While the initial individual is surrounded by 8 susceptible individuals, the new cases are not surrounded by 8 susceptible individuals anymore, but are neighbors to other infected or recovered individuals. In a deterministic spatial model, the outbreak would expand in a circular fashion, and the outbreak would grow at the edge of the expanding circle. In the non-spatial model, infected individuals are in contact with a practically fully susceptible population, and R<sub>e</sub> will thus decrease only slowly (see black line in <a href="#fig-Re" class="quarto-xref">Figure&nbsp;<span>6.3</span></a>). In contrast, the number of individuals that an infected individual can potentially infect in the spatial model is severely constrained by its local neighborhood, where many individuals are already infected or recovered. We can measure R<sub>e</sub> by calculating <span class="math inline">\(\frac{I_t}{I_{t-1}}\)</span>. The results are shown in <a href="#fig-Re" class="quarto-xref">Figure&nbsp;<span>6.3</span></a>. Indeed, we can see that R<sub>e</sub> hovers more or less around 1 all the time, with a slight tendency to be larger than 1. The outbreak is thus consistently on the verge of dying out, which finally happens at day 117.</p>
+<div id="fig-Re" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-Re-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/Re.png" class="img-fluid figure-img" width="500">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-Re-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.3: R<sub>e</sub> measured in the simulation producing the rightmost plot in <a href="#fig-spatial-model" class="quarto-xref">Figure&nbsp;<span>6.2</span></a> above.
+</figcaption>
+</figure>
+</div>
+<p>When we increase <span class="math inline">\(β\)</span> to 0.05, we can observe very different dynamics. Now, the outbreak quickly grows, and keeps growing on the edges (<a href="#fig-spatial-model-2" class="quarto-xref">Figure&nbsp;<span>6.4</span></a>).</p>
+<div id="fig-spatial-model-2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-spatial-model-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/spatial_model_2.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spatial-model-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.4: The temporal dynamics of a single spatial outbreak with <span class="math inline">\(β = 0.05\)</span> and <span class="math inline">\(𝛾 = 0.1\)</span>. Infected individuals are shown in red. The three panels show the stages of an outbreak at day 100 and day 200, and in its final stage at day 447. Note how a small fraction of the grid cells remains susceptible (blue) when all infected individuals (red) have recovered.
+</figcaption>
+</figure>
+</div>
+<p>We can once again plot R<sub>s</sub> of this outbreak (<a href="#fig-Re-2" class="quarto-xref">Figure&nbsp;<span>6.5</span></a>), and note again that R<sub>e</sub> keeps hovering above 1. However, in this case, R<sub>e</sub> appears to be high enough so that the fate of the stochastic die-out can be avoided.</p>
+<div id="fig-Re-2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-Re-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/Re_2.png" class="img-fluid figure-img" width="500">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-Re-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.5: R<sub>e</sub> measured in the simulation producing the outbreak plotted in <a href="#fig-spatial-model-2" class="quarto-xref">Figure&nbsp;<span>6.4</span></a> above.
+</figcaption>
+</figure>
+</div>
+<p>Also note that due to the limited growth potential - constrained by the local neighborhood - we won’t see the rapid exponential growth in infections as we do in the nonspatial model (contrast <a href="#fig-It-spatial" class="quarto-xref">Figure&nbsp;<span>6.6</span></a> with <a href="ch5.html#fig-basic-SIR" class="quarto-xref">Figure&nbsp;<span>5.2</span></a>). The growth is more linear, and the outbreaks take longer.</p>
+<div id="fig-It-spatial" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-It-spatial-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/I(t)_spatial.png" class="img-fluid figure-img" width="500">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-It-spatial-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.6: Spatial outbreak with <span class="math inline">\(β = 0.05\)</span> and <span class="math inline">\(𝛾 = 0.1\)</span>. By the time of the peak of this outbreak, the outbreak in the nonspatial model is long over (compare with <a href="ch5.html#fig-basic-SIR" class="quarto-xref">Figure&nbsp;<span>5.2</span></a>).
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="nonspatial-dynamics-in-a-spatial-world" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="nonspatial-dynamics-in-a-spatial-world"><span class="header-section-number">6.3</span> Nonspatial dynamics in a spatial world</h2>
+<p>When developing spatial models, it is often important to compare their outcomes to those from nonspatial models, in order to understand the effect of space. Because each modeling approach makes slightly different assumptions, it would be very useful to be able to compare these two scenarios, spatial vs nonspatial, without having to switch between modeling approaches.</p>
+<p>Luckily, we can “trick” the spatial model into simulating a nonspatial process. The trick consists in keeping the spatial set up with the grid, but to randomize those aspects where location matters. In our simple SIR setup here, the only part where location matters is in the contacts, which are limited to neighboring cells. Thus, if we want to simulate “nonspatial” dynamics within our spatial setup, we simply need to redefine the eight neighbors to be randomly chosen cells in the grid. <em>When we do that, all aspects of the model become independent of location - even though every individual has a specific location.</em></p>
+<p>Plotting the dynamics of <span class="math inline">\(I(t)\)</span> on a grid of size <span class="math inline">\(N = 10,000\)</span> with nonspatial (i.e.&nbsp;random) contacts, <span class="math inline">\(β = 0.03125\)</span> and <span class="math inline">\(𝛾 = 0.1\)</span> (i.e.&nbsp;an R<sub>0</sub> of 2.5 given 8 contacts), it is quite clearly visible (<a href="#fig-spatial-model-I-randomspace" class="quarto-xref">Figure&nbsp;<span>6.7</span></a>) how closely the dynamics resemble those of the deterministic, nonspatial basic SIR model from <a href="ch5.html" class="quarto-xref"><span>Chapter 5</span></a> shown in <a href="ch5.html#fig-basic-SIR" class="quarto-xref">Figure&nbsp;<span>5.2</span></a>. The peak of <span class="math inline">\(I(t)\)</span> is about 24%, at around day 65. By day 120, the outbreak is largely over.</p>
+<div id="fig-spatial-model-I-randomspace" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-spatial-model-I-randomspace-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/spatial_model_I_randomspace.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spatial-model-I-randomspace-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.7: Dynamics of I(t) in a spatial model where location does not matter, recovering nonspatial dynamics.
+</figcaption>
+</figure>
+</div>
+<p>As we can see above in <a href="#fig-It-spatial" class="quarto-xref">Figure&nbsp;<span>6.6</span></a>, the dynamics of a fully spatial model - with even higher <span class="math inline">\(β\)</span> - are much, much slower.</p>
+<p>We will now turn to an intermediary model, which reflects human reality more accurately. While it is true that most of our interactions occur in our local neighborhoods (of which we have many, for example at work, at home, in school, etc.), it is also true that through travel, we occasionally interact with people in other neighborhoods. We are going to implement this idea by returning to our original implementation of eight neighboring grid cells, but by replacing a local neighboring contact with a random contact anywhere on the grid with probability <span class="math inline">\(p\)</span>.</p>
+<p>If we use the values above (<span class="math inline">\(β = 0.03125\)</span> and <span class="math inline">\(𝛾 = 0.1\)</span>) which rarely lead to large outbreaks under the fully spatial model (<span class="math inline">\(p = 0\)</span>, see <a href="#fig-spatial-model" class="quarto-xref">Figure&nbsp;<span>6.2</span></a>), and add a 1% chance of occasional transmissions randomly anywhere in space, we can observe a new phenomenon of disease dynamics (<a href="#fig-spatial-randomlink-model" class="quarto-xref">Figure&nbsp;<span>6.8</span></a>).</p>
+<div id="fig-spatial-randomlink-model" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-spatial-randomlink-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/spatial_randomlink_model.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spatial-randomlink-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.8: An outbreak with <span class="math inline">\(N = 10,000\)</span>, <span class="math inline">\(β = 0.03125\)</span>, <span class="math inline">\(𝛾 = 0.1\)</span>, and <span class="math inline">\(p = 0.01\)</span>. Note how smaller local outbreaks generate repeated peaks, teethering on the edge of extinction, until eventually a few of them spark a larger local outbreak.
+</figcaption>
+</figure>
+</div>
+<p>Now, multiple smaller outbreaks can form, which on their own will all die out eventually, but as long as they manage to each spark at least one new small outbreak elsewhere, the overall epidemic can continue for quite some time - the outbreak shown in <a href="#fig-spatial-randomlink-model" class="quarto-xref">Figure&nbsp;<span>6.8</span></a> lasts over 2 years. It’s quite remarkable what a few transmissions across space can do.</p>
+<p>If we increase <span class="math inline">\(p\)</span>, the rate of newly seeded outbreaks will increase correspondingly. Indeed, we can plot the effect of <span class="math inline">\(p\)</span> on the average outbreak size, and see that there is a continuous increase in the final size of the outbreak (<a href="#fig-p-vs-finalsize" class="quarto-xref">Figure&nbsp;<span>6.9</span></a>).</p>
+<div id="fig-p-vs-finalsize" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p-vs-finalsize-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/p_vs_finalsize_N=10000,R0=2.5,repeats=500,size_gt_0.0005.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p-vs-finalsize-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.9: Average outbreak size from 500 independent simulation runs per <span class="math inline">\(p\)</span> value tested. For all simulations, <span class="math inline">\(N = 10,000\)</span>, <span class="math inline">\(β = 0.03125\)</span>, and <span class="math inline">\(𝛾 = 0.1\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>We can thus see the enormous effect of long-distance infections, which could correspond to importations due to travel. One could reasonably ask whether it makes sense to model space without long-distance jumps, as travel is frequent - before the COVID-19 pandemic, the world was approaching 40 million domestic and international flights per year. However, the models developed here can of course also be applied to other animal species, as well as plant species. In addition, it’s worthwhile recalling that widespread long distance travel is still a relatively new phenomenon. If we go back a few centuries, to when diseases like the plague would wipe out large parts of the population, long-distance travel was rather limited, and extremely slow. Correspondingly, infectious diseases would spread in a wave-like fashion, similar to what we see in the spatial models without any long-distance jumps. The map for the spread of the plague across Europe in the 14th century is particularly illuminating in this regard (<a href="#fig-spatial-plague" class="quarto-xref">Figure&nbsp;<span>6.10</span></a>).</p>
+<div id="fig-spatial-plague" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-spatial-plague-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/spatial_plague.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spatial-plague-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.10: The spread of plague (“the Black Death”) across Europe in the 14th century. Source: <span class="citation" data-cites="marvel2013small">Marvel et al. (<a href="references.html#ref-marvel2013small" role="doc-biblioref">2013</a>)</span>
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="metapopulations" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="metapopulations"><span class="header-section-number">6.4</span> Metapopulations</h2>
+<p>A metapopulation model is a model of a group of subpopulations that are connected to one another through migration. In some sense, the metapopulation model is trying to find a middle ground between the fully mixed model (like the deterministic SIR model in the previous chapter, or the spatial model above with p = 1) and the fully spatial model. It starts with the view that some spatial structure needs to be taken into account, but at the level of groups rather than at the level of individuals. It divides populations into subpopulations, within which the homogenous mixing assumption is a sufficient approximation, and then connects these subpopulations to one another by migration. This way, subpopulations experience a constant in- and outflow of susceptible, infected, or recovered individuals.</p>
+<p>Metapopulation models have had their origins in ecology, where they have become an important conceptual tool. In infectious diseases, metapopulations have successfully been applied to a number of diseases, perhaps most notably to measles. We have briefly discussed pre-vaccine measles dynamics in <a href="ch4.html" class="quarto-xref"><span>Chapter 4</span></a>, where we noticed that in populations smaller than a critical community size, measles will spread so fast through the population that it will locally exhaust all susceptible individuals, and thus go extinct. Over the years, the number of susceptible individuals will slowly increase through births until the pool of susceptibles in large enough for even a single imported case to spark a new local outbreak.</p>
+<p>Such dynamics can be modeled with a metapopulaion approach, where cities, towns, and villages are subpopulations connected through transportation, creating migration flows between the subpopulations. Modeling has shown that a “gravity model”, which assumes that migration flows depend on distance between subpopulations as well as their population sizes, can capture all the spatiotemporal dynamics of prevaccination measles epidemics in England and Wales <span class="citation" data-cites="xia2004measles">(<a href="references.html#ref-xia2004measles" role="doc-biblioref">Xia et al. 2004</a>)</span>. Epidemic waves spread from large cities to smaller towns, highlighting the importance of “core-satellite” structures, where a few large cities (cores) above the critical community size serve as a constant source to spark new outbreaks in smaller communities (satellites) <span class="citation" data-cites="grenfell2001travelling">(<a href="references.html#ref-grenfell2001travelling" role="doc-biblioref">Grenfell et al. 2001</a>)</span>.</p>
+<p>The utility of the metapopulation approach is not limited to measles, or measles-like diseases. For example, the approach has been used to demonstrate that in the US, seasonal influenza shows regional spatial spread that correlates closely with movement rates from and to workplaces, which is well described by a gravity model <span class="citation" data-cites="viboud2006synchrony">(<a href="references.html#ref-viboud2006synchrony" role="doc-biblioref">Viboud et al. 2006</a>)</span>. Similarly, metapopulation models were used frequently to model the spread of SARS-CoV-2. One study used mobile-phone geolocation data from 98 million people in the US, overlaying a metapopulation SEIR model <span class="citation" data-cites="chang2021mobility">(<a href="references.html#ref-chang2021mobility" role="doc-biblioref">Chang et al. 2021</a>)</span>. This digital epidemiology approach showed, among other things, that disadvantaged socioeconomic groups could not reduce their mobility sufficiently, explaining their disproportionally high infection rates. Another metapopulation SEIR model simulated the transmission of SARS-CoV-2 among 3142 US counties, assuming both work commuting and random movement <span class="citation" data-cites="pei2020differential">(<a href="references.html#ref-pei2020differential" role="doc-biblioref">Pei et al. 2020</a>)</span>. Metapopulation approaches are quite common in infectious disease models, and digital data sources are increasingly used to parameterize the migration flows.</p>
+<div id="fig-metapopulation-covid" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-metapopulation-covid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/metapopulation_covid.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-metapopulation-covid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.11: Use of a metapopulation model to estimate the temporal reduction of R<sub>e</sub>. Colors correspond to dates at which R<sub>e</sub> crossed below the threshold shown, until the 3rd of May 2020. Gray counties never reached the threshold or failed to remain there. Source: <span class="citation" data-cites="pei2020differential">Pei et al. (<a href="references.html#ref-pei2020differential" role="doc-biblioref">2020</a>)</span>
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="a-first-network-model" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="a-first-network-model"><span class="header-section-number">6.5</span> A first network model</h2>
+<p>Spatial models take into account the fact that our contacts are not random, but depend on location, i.e.&nbsp;where we are. Network models take into account that they also depend on the social structure we’re embedded in. But network models go beyond that. Fundamentally, every population structure can be modeled with a network.</p>
+<p>Before we get to that, let’s introduce some basic networking concepts. We can represent a network as a <strong>graph</strong>, which consists of a set of <strong>nodes</strong> (or vertices) that can be connected to one another by <strong>edges</strong> (or arcs). The edges can be directional, i.e.&nbsp;going from node A to node B, but not in the other direction, or non-directional. The latter is common when modeling infectious diseases, where nodes represent individuals, and edges represent the contacts <em>relevant to infectious disease spread</em> between them. The number of nodes any given node is connected to is called the node’s <strong>degree</strong>. The number of edges between any two nodes in the network is called the <strong>path length</strong>, and a common task in networks is finding the <strong>shortest path</strong>. The <strong>average path length</strong> of a network is the average of the shortest path of all possible node pairs in the network.</p>
+<p>It’s easy to see that we can use the network approach to model all population structures assumed so far (implicitly or explicitly). In the previous chapter, our deterministic models made an implication assumption of random, homogenous mixing. In other words, everybody had the same average number of contacts, and those contacts were random. We could model this assumption explicitly by using a random graph, where nodes are randomly connected (<a href="#fig-random-network" class="quarto-xref">Figure&nbsp;<span>6.12</span></a>). In the spatial model above, we connected the individuals (grid cells) in the grid through each other either by direct proximity (see <a href="#fig-spatial-network" class="quarto-xref">Figure&nbsp;<span>6.13</span></a>), or randomly if <span class="math inline">\(p &gt; 0\)</span>. We can model this assumption as a graph, where the nodes span a grid and have occasional random connections. Finally, we can model any structure as a graph, including those that represent social structures (<a href="#fig-social-network" class="quarto-xref">Figure&nbsp;<span>6.14</span></a>).</p>
+<div id="fig-random-network" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-random-network-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/random_network.png" class="img-fluid figure-img" width="500">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-random-network-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.12: A random network with 100 nodes. Edges have been placed randomly between the nodes.
+</figcaption>
+</figure>
+</div>
+<div id="fig-spatial-network" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-spatial-network-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/spatial_network.png" class="img-fluid figure-img" width="500">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spatial-network-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.13: A grid network with 100 nodes. This lattice network can serve as a network for a spatial model (but note that border nodes would need to be connected to nodes on the opposite sides to replicate the grids used in the spatial models above).
+</figcaption>
+</figure>
+</div>
+<div id="fig-social-network" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-social-network-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/social_network.png" class="img-fluid figure-img" width="500">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-social-network-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.14: A network resembling social structures, with some groups of nodes (cliques) being densely connected, and a few edges between these groups.
+</figcaption>
+</figure>
+</div>
+<p>Beyond the conceptual utility of networks that allows us to model any kind of population structure, network structures are useful because they can quite drastically affect disease dynamics. In what follows, we will look at two classes of network structures that have been well described in the past two decades, and that are relevant for a number of social structures: small-world networks, and fat-tailed networks.</p>
+</section>
+<section id="small-world-networks" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="small-world-networks"><span class="header-section-number">6.6</span> Small-world networks</h2>
+<p>The small-world phenomenon describes the observation that humans are separated by only a few degrees of separation (often referred to as “six degrees of separation”). This remarkable idea was first experimentally assessed by a research study in the 1960ies now known as Milgram’s experiment <span class="citation" data-cites="travers1977experimental">(<a href="references.html#ref-travers1977experimental" role="doc-biblioref">Travers and Milgram 1977</a>)</span>, where random people were sent a letter, asking them if they knew a target person in Boston, and if so, to forward them the letter. In the more likely case where they did not know the person, they were asked to forward the letter with their name to a friend who might be more likely to know the target person. Among the letters that arrived at the target destination, the average path length from the origin was about six.</p>
+<p>The structural network underlying this phenomenon was described formally in a seminal paper by <span class="citation" data-cites="watts1998collective">Watts and Strogatz (<a href="references.html#ref-watts1998collective" role="doc-biblioref">1998</a>)</span>. The paper introduced a model (now known as the Watts-Strogatz model) to generate small-world graphs by starting with a ring network of n vertices that are each connected to its <span class="math inline">\(k\)</span> nearest neighbors. Each edge is rewired randomly with probability <span class="math inline">\(p\)</span>. Thus, with <span class="math inline">\(p = 0\)</span>, we obtain a regular, lattice-like ring structure; with <span class="math inline">\(p = 1\)</span>, we obtain a random graph. With <span class="math inline">\(0 &lt; p &lt; 1\)</span>, we obtain a small-world network, which is “highly clustered like a regular graph, yet with small characteristic path length, like a random graph” (<a href="#fig-watts-strogatz-network" class="quarto-xref">Figure&nbsp;<span>6.15</span></a>).</p>
+<div id="fig-watts-strogatz-network" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-watts-strogatz-network-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/watts_strogatz_network.png" class="img-fluid figure-img" width="500">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-watts-strogatz-network-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.15: A Watts-Strogatz (small-world) network with <span class="math inline">\(N = 100\)</span>, <span class="math inline">\(k = 4\)</span>, and <span class="math inline">\(p = 0.05\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>Structurally, the generated graphs are largely identical to the grids from our spatial model from above, where we set up the grid as a two-dimensional lattice, connected each cell to its eight nearest neighbors, and introduced random connections at a rate <span class="math inline">\(p\)</span>. Indeed, we can confirm this by noting that the 1998 paper specifically highlights the role of small-world networks on infectious disease dynamics. It develops a simple SIR model with a recovery rate of <span class="math inline">\(𝛾 = 1\)</span>, and asks what value <span class="math inline">\(β\)</span> should be in order for a single infected individual to cause an outbreak that infects at least half of the network (<a href="#fig-p-vs-r" class="quarto-xref">Figure&nbsp;<span>6.16</span></a>). Note that in the paper, <span class="math inline">\(β\)</span> is described as <span class="math inline">\(r\)</span>, in that “each infective individual can infect each of its healthy neighbors with probability r”). If we use our spatial model with random rewiring developed above, we can reproduce those results by running a number of independent simulations under different assumptions of <span class="math inline">\(p\)</span>, and randomly vary <span class="math inline">\(β\)</span>. <a href="#fig-p-vs-beta" class="quarto-xref">Figure&nbsp;<span>6.17</span></a> shows the minimum number of <span class="math inline">\(β\)</span> for a given <span class="math inline">\(p\)</span> where the final epidemic size was at least half of the population.</p>
+<div id="fig-p-vs-r" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p-vs-r-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/p_vs_r.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p-vs-r-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.16: The infection rate r<sub>half</sub> (corresponding to <span class="math inline">\(β\)</span> in our model) of an infectious disease outbreak on a small-world network where at least half of the population gets infected. Source: <span class="citation" data-cites="watts1998collective">Watts and Strogatz (<a href="references.html#ref-watts1998collective" role="doc-biblioref">1998</a>)</span>
+</figcaption>
+</figure>
+</div>
+<div id="fig-p-vs-beta" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-p-vs-beta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/p_vs_beta.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-p-vs-beta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.17: The minimum value of <span class="math inline">\(β\)</span> for an infectious disease outbreak on our spatial model where at least half of the population gets infected (out of 500 independent simulation runs per <span class="math inline">\(p\)</span>).
+</figcaption>
+</figure>
+</div>
+<p>We have already made a similar observation before, in <a href="#fig-p-vs-finalsize" class="quarto-xref">Figure&nbsp;<span>6.9</span></a>, noting how the final size of an epidemic was crucially influenced by the rate of random rewirings. The small-world model provides a structural explanation: random rewirings substantially reduce the average path length in the network, and thus even just a few such rewirings (or long-distance jumps) can distribute an infectious disease outbreak very rapidly all over the network.</p>
+<p>The small-world network structure allows us to reflect on another property of the network that is highly relevant to infectious disease spread: that of <strong>clustering</strong>. Clustering refers to the extent that nodes connected to a given node are connected among themselves. From a social perspective, it asks to what extent your friends are also friends of each other. Watts &amp; Strogatz define the <strong>local clustering coefficient</strong> of a node as the fraction of realized connections relative to the possible connections among neighboring nodes. For example, if node A is connected to nodes B, C, and D, then there could be three possible connections among the connected nodes (B-C, B-D, and C-D). If all these connections exist, the local clustering coefficient of the node is 1, if none exists it is 0. The <strong>global clustering coefficient</strong>, or the clustering coefficient of the network, is simply the average of the local clustering coefficient of all nodes.</p>
+<p>The reason why that is important for infectious disease spread is that high clustering means that locally, susceptible nodes quickly get depleted. This is exactly the phenomenon we described when we first analyzed why spatial infectious disease spread is slower and less forceful than nonspatial disease spread. We noticed above that the contacts an infected individual can infect in a spatial model are severely constrained by its local neighborhood, where many individuals may already have been infected or recovered. The clustering coefficient provides us with a quantitative measure of this phenomenon. It is therefore interesting to measure the clustering coefficient of different network types. Random networks have low clustering coefficients. The network shown in <a href="#fig-random-network" class="quarto-xref">Figure&nbsp;<span>6.12</span></a> has a clustering coefficient of 0.113. In other words, on average, there is an 11.3% chance that two nodes that are connected to a given node are also connected among themselves. The spatial grid network shown in <a href="#fig-spatial-network" class="quarto-xref">Figure&nbsp;<span>6.13</span></a> has a clustering coefficient of 0.506. Regular lattices generally have high clustering coefficients. The social graph shown in <a href="#fig-social-network" class="quarto-xref">Figure&nbsp;<span>6.14</span></a> with many densely connected cliques has an even higher clustering coefficient of 0.732. Friendship networks very often have high clustering coefficients, because someone’s friends are likely to be friends with each other. Cliques are highly connected groups with a very high clustering coefficient. Finally, the small-world network shown in <a href="#fig-watts-strogatz-network" class="quarto-xref">Figure&nbsp;<span>6.15</span></a> has a clustering coefficient of 0.444. This is still relatively high, reflecting the regular-lattice-like structure. At the same time, thanks to the random connections, the average path length is short, making disease outbreaks much more likely, and more explosive, than in purely spatial networks.</p>
+</section>
+<section id="fat-tailed-networks" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="fat-tailed-networks"><span class="header-section-number">6.7</span> Fat-tailed networks</h2>
+<p>Shortly after the Watts &amp; Strogatz paper, another seminal paper appeared that rocked the network world for good. The paper, by <span class="citation" data-cites="barabasi1999emergence">Barabási and Albert (<a href="references.html#ref-barabasi1999emergence" role="doc-biblioref">1999</a>)</span>, argued that in most complex networks, <em>“the probability P(k) that a vertex in the network interacts with k other vertices decays as a power law, following P(k) ~ k<sup>-𝛾</sup>”</em>, with an exponent <span class="math inline">\(𝛾\)</span> typically between 2 and 4. These networks were referred to as <em>scale-free networks</em> because their degree distribution is scale-invariant. Plotting the degree distribution on a log-log scale would show a straight line, meaning that the majority of nodes would have a relatively low degree, but a few nodes would have a very high degree (<a href="#fig-scale-free" class="quarto-xref">Figure&nbsp;<span>6.18</span></a>). This is a key distinction from all the other networks we discussed so far, which all have fairly narrow degree distributions, i.e.&nbsp;all nodes have roughly the same number of neighbors. The paper also proposed a mechanism by which these networks can be generated, called the <em>preferential attachment</em> mechanism, where, in a growing network, nodes preferentially attach to well connected nodes (i.e.&nbsp;the probability that a new node will attach to an existing node depends on the degree of the existing node in the network).</p>
+<div id="fig-scale-free" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-scale-free-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/scale_free_dist.png" class="img-fluid figure-img" width="500">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scale-free-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.18: The degree distribution of a scale-free network with 100,000 nodes, generated by the preferential attachment algorithm by Barabási &amp; Albert. 33.4% of nodes have the minimum degree of 4, while the most connected node has a degree of 1,295. The black line has an exponent <span class="math inline">\(𝛾 = -2.7\)</span> (note the log scale of both axes).
+</figcaption>
+</figure>
+</div>
+<p>Today, we know that strictly scale-free networks are relatively rare <span class="citation" data-cites="broido2019scale">(<a href="references.html#ref-broido2019scale" role="doc-biblioref">Broido and Clauset 2019</a>)</span>. However, many networks show a <strong>fat-tailed degree distribution</strong>, where most nodes have few connections, but a few nodes have many connections (these distributions can also be described with a log-normal or exponential distribution). This phenomenon is very important for infectious disease dynamics, in that the degree distribution affects R<sub>0</sub>. We noticed in a previous chapter that the correction estimate for R<sub>0</sub> is <span class="math inline">\(R_0 = rk(1 + CV^2)\)</span>, where <span class="math inline">\(r\)</span> is the probability of transmission (over the entire infectious period) per contact, <span class="math inline">\(k\)</span> is the average node degree, and <span class="math inline">\(CV\)</span> is the coefficient of variation of the degree distribution. Thus, the critical quantity is the coefficient of variation, i.e.&nbsp;the standard deviation divided by the mean.</p>
+<p>The network plotted in <a href="#fig-scale-free" class="quarto-xref">Figure&nbsp;<span>6.18</span></a> has a mean of 8, but a standard deviation of = 13.3. The coefficient of variation <span class="math inline">\(CV\)</span> is thus 1.66, and the correcting factor <span class="math inline">\((1 + CV^2) = 3.76\)</span>. This means that if we would estimate R<sub>0</sub> based solely on the mean degree, not considering the variation around that mean, we’d underestimate it by almost factor 4, which is enormous. Even in a network with an exponential distribution - which also has a fat tail, but not as extreme - where the <span class="math inline">\(CV\)</span> is 1, we would underestimate R<sub>0</sub> by factor 2 if we ignored the variance of the degree.</p>
+<p>Networks with fat-tailed distributions can be particularly important in sexual contact networks, where most individuals have a relatively small number of sex partners, while a few individuals (such as sex workers) may have an enormous number of sexual contacts. As the high degree variance leads to large increases in R<sub>0</sub>, this poses challenges to the control of the disease on such contact networks. Recent work <span class="citation" data-cites="endo2022heavy">(<a href="references.html#ref-endo2022heavy" role="doc-biblioref">Endo et al. 2022</a>)</span> during the mpox outbreak of 2022 demonstrated how the fat-tailed distribution in the sexual contact network of men who have sex with men (MSM, <a href="#fig-distribution-MSM" class="quarto-xref">Figure&nbsp;<span>6.19</span></a>) could explain the sustained growth of the disease, despite previous estimates of <span class="math inline">\(R_0 &lt; 1\)</span>. Luckily, the highly connected nodes that drive the increase in R<sub>0</sub> also provide a solution, in that they are ideal targets for vaccination (or other protection) campaigns. It is intuitive that in a network where all nodes have roughly the same number of contacts, prioritized vaccination based on the node degree alone may not make a big difference. However, in networks where some nodes have a very high number of contacts, focusing on those nodes early on can have quite dramatic epidemiological consequences.</p>
+<div id="fig-distribution-MSM" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-distribution-MSM-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/distribution_MSM.png" class="img-fluid figure-img" width="500">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-distribution-MSM-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.19: The degree distribution of the sexual contact networks of heterosexual men and women, and MSM. The bars and the dots in the right panel are observed data, the lines in the right panel are data from simulations. Observed data from the British national survey of sexual attitudes and lifestyles, Natsal<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. Source: <span class="citation" data-cites="endo2022heavy">Endo et al. (<a href="references.html#ref-endo2022heavy" role="doc-biblioref">2022</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<p>This phenomenon was first observed in a study on error tolerance and attack vulnerability in scale-free networks <span class="citation" data-cites="albert2000error">(<a href="references.html#ref-albert2000error" role="doc-biblioref">Albert et al. 2000</a>)</span>. Thinking about networks as functional structures, we can imagine attacks on nodes resulting in nodes effectively being removed from the network, which may disturb the functioning of the network. Looking from the perspective of disease dynamics, we note that giving nodes sterilizing immunity through vaccination is a kind of attack on the network (the good kind!), effectively removing nodes from the contact network, as immune nodes cannot transmit the infection anymore. Removing highly connected nodes in this way breaks the contact network apart into many smaller sub-networks, such that an outbreak in one part of the network cannot easily - or at all - spread to other parts of the network.</p>
+<p>We can demonstrate this effect by comparing disease dynamics on different network structures. To do this, we can simulate the spread of a disease - following the SIR model - along the edges of the network, starting from a single, randomly chosen, infected individual. Once the network has no more infected individuals, we can count the total number of recovered individuals, giving us the final epidemic size. In order to simulate vaccination, we simply select certain nodes in the network to be vaccinated before the spread of the disease, by setting their status to “recovered” before the epidemic begins. When we calculate the final epidemic size, we then simply have to subtract the number of vaccinated individuals from the total count of recovered individuals. This will give us the total number of individuals infected by the disease.</p>
+<p><a href="#fig-network-SIR-vaccination" class="quarto-xref">Figure&nbsp;<span>6.20</span></a> shows the results on two types of networks: the fat-tailed networks generated through a preferential attachment algorithm, and random networks. All networks are of size <span class="math inline">\(N = 5,000\)</span> and have an average degree of 4. The vaccination coverage is relatively low, between 1% and 10%, and we compare two vaccination strategies, random and targeted. Random vaccination simply means that nodes are chosen at random to be vaccinated. Targeted vaccination means that we target those nodes that have the highest degree. We can see clearly that targeting vaccination according to degree - i.e.&nbsp;vaccinating high-contact nodes first - can have a dramatic effect on the final epidemic size in the fat-tailed networks. The effect is already quite strong at 1% and 2% vaccination coverage; at 5%, the average final size is substantially reduced, and at 10%, it has all but disappeared. This is markedly different in the random networks, where these low vaccination rates do have some impact, but not as dramatic as in the fat-tailed networks. These results highlight the importance of focusing public health measures on high-contact individuals.</p>
+<div id="fig-network-SIR-vaccination" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-network-SIR-vaccination-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch6/network_SIR_vaccination.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-network-SIR-vaccination-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.20: Effect of random vs.&nbsp;targeted vaccination in fat-tailed networks and random networks. All networks are size <span class="math inline">\(N = 5,000\)</span> with an average degree of 4. Each bar shows the average of 500 independent simulation runs with <span class="math inline">\(β = 0.1\)</span> and <span class="math inline">\(𝛾 = 0.1\)</span>.
+</figcaption>
+</figure>
+</div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-albert2000error" class="csl-entry" role="listitem">
+Albert, Réka, Hawoong Jeong, and Albert-László Barabási. 2000. <span>“Error and Attack Tolerance of Complex Networks.”</span> <em>Nature</em> 406 (6794): 378–82.
+</div>
+<div id="ref-barabasi1999emergence" class="csl-entry" role="listitem">
+Barabási, Albert-László, and Réka Albert. 1999. <span>“Emergence of Scaling in Random Networks.”</span> <em>Science</em> 286 (5439): 509–12.
+</div>
+<div id="ref-broido2019scale" class="csl-entry" role="listitem">
+Broido, Anna D, and Aaron Clauset. 2019. <span>“Scale-Free Networks Are Rare.”</span> <em>Nature Communications</em> 10 (1): 1017.
+</div>
+<div id="ref-chang2021mobility" class="csl-entry" role="listitem">
+Chang, Serina, Emma Pierson, Pang Wei Koh, et al. 2021. <span>“Mobility Network Models of COVID-19 Explain Inequities and Inform Reopening.”</span> <em>Nature</em> 589 (7840): 82–87.
+</div>
+<div id="ref-endo2022heavy" class="csl-entry" role="listitem">
+Endo, Akira, Hiroaki Murayama, Sam Abbott, et al. 2022. <span>“Heavy-Tailed Sexual Contact Networks and Monkeypox Epidemiology in the Global Outbreak, 2022.”</span> <em>Science</em> 378 (6615): 90–94.
+</div>
+<div id="ref-grenfell2001travelling" class="csl-entry" role="listitem">
+Grenfell, Bryan T, Ottar N Bjørnstad, and Jens Kappey. 2001. <span>“Travelling Waves and Spatial Hierarchies in Measles Epidemics.”</span> <em>Nature</em> 414 (6865): 716–23.
+</div>
+<div id="ref-marvel2013small" class="csl-entry" role="listitem">
+Marvel, Seth A, Travis Martin, Charles R Doering, David Lusseau, and Mark EJ Newman. 2013. <span>“The Small-World Effect Is a Modern Phenomenon.”</span> <em>arXiv Preprint arXiv:1310.2636</em>.
+</div>
+<div id="ref-pei2020differential" class="csl-entry" role="listitem">
+Pei, Sen, Sasikiran Kandula, and Jeffrey Shaman. 2020. <span>“Differential Effects of Intervention Timing on COVID-19 Spread in the United States.”</span> <em>Science Advances</em> 6 (49): eabd6370.
+</div>
+<div id="ref-robinson2018einstein" class="csl-entry" role="listitem">
+Robinson, Andrew. 2018. <span>“Einstein Said That–Didn’t He?’”</span> <em>Nature</em> 557 (7703): 30–30.
+</div>
+<div id="ref-travers1977experimental" class="csl-entry" role="listitem">
+Travers, Jeffrey, and Stanley Milgram. 1977. <span>“An Experimental Study of the Small World Problem.”</span> In <em>Social Networks</em>. Elsevier.
+</div>
+<div id="ref-viboud2006synchrony" class="csl-entry" role="listitem">
+Viboud, Cécile, Ottar N Bjørnstad, David L Smith, Lone Simonsen, Mark A Miller, and Bryan T Grenfell. 2006. <span>“Synchrony, Waves, and Spatial Hierarchies in the Spread of Influenza.”</span> <em>Science</em> 312 (5772): 447–51.
+</div>
+<div id="ref-watts1998collective" class="csl-entry" role="listitem">
+Watts, Duncan J, and Steven H Strogatz. 1998. <span>“Collective Dynamics of ‘Small-World’networks.”</span> <em>Nature</em> 393 (6684): 440–42.
+</div>
+<div id="ref-xia2004measles" class="csl-entry" role="listitem">
+Xia, Yingcun, Ottar N Bjørnstad, and Bryan T Grenfell. 2004. <span>“Measles Metapopulation Dynamics: A Gravity Model for Epidemiological Coupling and Dynamics.”</span> <em>The American Naturalist</em> 164 (2): 267–81.
+</div>
+</div>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><a href="https://www.natsal.ac.uk/">https://www.natsal.ac.uk/</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch5.html" class="pagination-link" aria-label="Modeling Infectious Diseases">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Modeling Infectious Diseases</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch7.html" class="pagination-link" aria-label="Digital Contact Tracing">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Digital Contact Tracing</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2024, Marcel Salathé. All Rights Reserved.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

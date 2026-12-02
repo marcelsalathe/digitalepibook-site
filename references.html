@@ -1,0 +1,2754 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>References – Digital Epidemiology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch11.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e6294f8a9fdd415bba75efa9e95c64b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script defer="" data-domain="digitalepibook.com" src="https://plausible.io/js/script.js"></script>
+
+
+<link rel="stylesheet" href="interactive/interactive.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Digital Epidemiology</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/salathe/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://mastodon.social/%40marcelsalathe"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./references.html">References</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Testing &amp; Diagnostics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Epidemiological Studies</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Infectious Disease Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Modeling Infectious Diseases</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Spatial Models &amp; Network Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Digital Contact Tracing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Digital Public Health Surveillance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Digital Health Cohorts &amp; Trials</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Ethics of Digital Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">References</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-acosta2022multimodal" class="csl-entry" role="listitem">
+Acosta, Julián N, Guido J Falcone, Pranav Rajpurkar, and Eric J Topol.
+2022. <span>“Multimodal Biomedical AI.”</span> <em>Nature Medicine</em>
+28 (9): 1773–84.
+</div>
+<div id="ref-adrover2015identifying" class="csl-entry" role="listitem">
+<span class="nocase">Adrover, Cosme, Todd Bodnar, Zhuojie Huang, Amalio
+Telenti, Marcel Salathé, et al.</span> 2015. <span>“Identifying Adverse
+Effects of HIV Drug Treatment and Associated Sentiments Using
+Twitter.”</span> <em>JMIR Public Health and Surveillance</em> 1 (2):
+e4488.
+</div>
+<div id="ref-albert2000error" class="csl-entry" role="listitem">
+Albert, Réka, Hawoong Jeong, and Albert-László Barabási. 2000.
+<span>“Error and Attack Tolerance of Complex Networks.”</span>
+<em>Nature</em> 406 (6794): 378–82.
+</div>
+<div id="ref-ali2020virtual" class="csl-entry" role="listitem">
+Ali, Zarqa, John Robert Zibert, and Simon Francis Thomsen. 2020.
+<span>“Virtual Clinical Trials: Perspectives in Dermatology.”</span>
+<em>Dermatology</em> 236 (4): 375–82.
+</div>
+<div id="ref-allen2017global" class="csl-entry" role="listitem">
+Allen, Toph, Kris A Murray, Carlos Zambrana-Torrelio, et al. 2017.
+<span>“Global Hotspots and Correlates of Emerging Zoonotic
+Diseases.”</span> <em>Nature Communications</em> 8 (1): 1124.
+</div>
+<div id="ref-althaus2015measles" class="csl-entry" role="listitem">
+Althaus, Christian L, and Marcel Salathé. 2015. <span>“Measles
+Vaccination Coverage and Cases Among Vaccinated Persons.”</span>
+<em>Emerging Infectious Diseases</em> 21 (8): 1480.
+</div>
+<div id="ref-althoff2017large" class="csl-entry" role="listitem">
+Althoff, Tim, Rok Sosič, Jennifer L Hicks, Abby C King, Scott L Delp,
+and Jure Leskovec. 2017. <span>“Large-Scale Physical Activity Data
+Reveal Worldwide Activity Inequality.”</span> <em>Nature</em> 547
+(7663): 336–39.
+</div>
+<div id="ref-althouse2015enhancing" class="csl-entry" role="listitem">
+<span class="nocase">Althouse, Benjamin M, Samuel V Scarpino, Lauren
+Ancel Meyers, et al.</span> 2015. <span>“Enhancing Disease Surveillance
+with Novel Data Streams: Challenges and Opportunities.”</span> <em>EPJ
+Data Science</em> 4 (1): 1–8.
+</div>
+<div id="ref-althubaiti2016information" class="csl-entry" role="listitem">
+Althubaiti, Alaa. 2016. <span>“Information Bias in Health Research:
+Definition, Pitfalls, and Adjustment Methods.”</span> <em>Journal of
+Multidisciplinary Healthcare</em>, 211–17.
+</div>
+<div id="ref-altizer2006seasonality" class="csl-entry" role="listitem">
+Altizer, Sonia, Andrew Dobson, Parviez Hosseini, Peter Hudson, Mercedes
+Pascual, and Pejman Rohani. 2006. <span>“Seasonality and the Dynamics of
+Infectious Diseases.”</span> <em>Ecology Letters</em> 9 (4): 467–84.
+</div>
+<div id="ref-antia2003role" class="csl-entry" role="listitem">
+Antia, Rustom, Roland R Regoes, Jacob C Koella, and Carl T Bergstrom.
+2003. <span>“The Role of Evolution in the Emergence of Infectious
+Diseases.”</span> <em>Nature</em> 426 (6967): 658–61.
+</div>
+<div id="ref-arbel2022nirmatrelvir" class="csl-entry" role="listitem">
+<span class="nocase">Arbel, Ronen, Yael Wolff Sagy, Moshe Hoshen, et
+al.</span> 2022. <span>“Nirmatrelvir Use and Severe Covid-19 Outcomes
+During the Omicron Surge.”</span> <em>New England Journal of
+Medicine</em> 387 (9): 790–98.
+</div>
+<div id="ref-ashcroft2020covid" class="csl-entry" role="listitem">
+Ashcroft, Peter, Jana S Huisman, Sonja Lehtinen, et al. 2020.
+<span>“COVID-19 Infectivity Profile Correction.”</span> <em>Swiss
+Medical Weekly</em> 150 (3132): w20336–36.
+</div>
+<div id="ref-ashcroft2021quantifying" class="csl-entry" role="listitem">
+Ashcroft, Peter, Sonja Lehtinen, Daniel C Angst, Nicola Low, and
+Sebastian Bonhoeffer. 2021. <span>“Quantifying the Impact of Quarantine
+Duration on COVID-19 Transmission.”</span> <em>Elife</em> 10: e63704.
+</div>
+<div id="ref-baden2021efficacy" class="csl-entry" role="listitem">
+<span class="nocase">Baden, Lindsey R, Hana M El Sahly, Brandon Essink,
+et al.</span> 2021. <span>“Efficacy and Safety of the mRNA-1273
+SARS-CoV-2 Vaccine.”</span> <em>New England Journal of Medicine</em> 384
+(5): 403–16.
+</div>
+<div id="ref-bagheri2021upper" class="csl-entry" role="listitem">
+Bagheri, Gholamhossein, Birte Thiede, Bardia Hejazi, Oliver Schlenczek,
+and Eberhard Bodenschatz. 2021. <span>“An Upper Bound on One-to-One
+Exposure to Infectious Human Respiratory Particles.”</span>
+<em>Proceedings of the National Academy of Sciences</em> 118 (49):
+e2110117118.
+</div>
+<div id="ref-bakker2016digital" class="csl-entry" role="listitem">
+Bakker, Kevin M, Micaela Elvira Martinez-Bakker, Barbara Helm, and Tyler
+J Stevenson. 2016. <span>“Digital Epidemiology Reveals Global Childhood
+Disease Seasonality and the Effects of Immunization.”</span>
+<em>Proceedings of the National Academy of Sciences</em> 113 (24):
+6689–94.
+</div>
+<div id="ref-balcan2009multiscale" class="csl-entry" role="listitem">
+Balcan, Duygu, Vittoria Colizza, Bruno Gonçalves, Hao Hu, José J
+Ramasco, and Alessandro Vespignani. 2009. <span>“Multiscale Mobility
+Networks and the Spatial Spreading of Infectious Diseases.”</span>
+<em>Proceedings of the National Academy of Sciences</em> 106 (51):
+21484–89.
+</div>
+<div id="ref-bao2016origin" class="csl-entry" role="listitem">
+Bao, Ying, Monica L Bertoia, Elizabeth B Lenart, et al. 2016.
+<span>“Origin, Methods, and Evolution of the Three Nurses’ Health
+Studies.”</span> <em>American Journal of Public Health</em> 106 (9):
+1573–81.
+</div>
+<div id="ref-barabasi1999emergence" class="csl-entry" role="listitem">
+Barabási, Albert-László, and Réka Albert. 1999. <span>“Emergence of
+Scaling in Random Networks.”</span> <em>Science</em> 286 (5439): 509–12.
+</div>
+<div id="ref-bayram2022concept" class="csl-entry" role="listitem">
+Bayram, Firas, Bestoun S Ahmed, and Andreas Kassler. 2022. <span>“From
+Concept Drift to Model Degradation: An Overview on Performance-Aware
+Drift Detectors.”</span> <em>Knowledge-Based Systems</em>, 108632.
+</div>
+<div id="ref-behr2018revisiting" class="csl-entry" role="listitem">
+Behr, Marcel A, Paul H Edelstein, and Lalita Ramakrishnan. 2018.
+<span>“Revisiting the Timetable of Tuberculosis.”</span> <em>Bmj</em>
+362.
+</div>
+<div id="ref-bengtsson2015using" class="csl-entry" role="listitem">
+Bengtsson, Linus, Jean Gaudart, Xin Lu, et al. 2015. <span>“Using Mobile
+Phone Data to Predict the Spatial Spread of Cholera.”</span>
+<em>Scientific Reports</em> 5 (1): 8923.
+</div>
+<div id="ref-bengtsson2011improved" class="csl-entry" role="listitem">
+Bengtsson, Linus, Xin Lu, Anna Thorson, Richard Garfield, and Johan Von
+Schreeb. 2011. <span>“Improved Response to Disasters and Outbreaks by
+Tracking Population Movements with Mobile Phone Network Data: A
+Post-Earthquake Geospatial Study in Haiti.”</span> <em>PLoS
+Medicine</em> 8 (8): e1001083.
+</div>
+<div id="ref-bent2014internet" class="csl-entry" role="listitem">
+Bent, Stephen, Robert L Hendren, Tara Zandi, et al. 2014.
+<span>“Internet-Based, Randomized, Controlled Trial of Omega-3 Fatty
+Acids for Hyperactivity in Autism.”</span> <em>Journal of the American
+Academy of Child &amp; Adolescent Psychiatry</em> 53 (6): 658–66.
+</div>
+<div id="ref-bernoulli2004attempt" class="csl-entry" role="listitem">
+Bernoulli, Daniel, and Sally Blower. 2004. <span>“An Attempt at a New
+Analysis of the Mortality Caused by Smallpox and of the Advantages of
+Inoculation to Prevent It.”</span> <em>Reviews in Medical Virology</em>
+14 (5): 275.
+</div>
+<div id="ref-bhatt2013global" class="csl-entry" role="listitem">
+<span class="nocase">Bhatt, Samir, Peter W Gething, Oliver J Brady, et
+al.</span> 2013. <span>“The Global Distribution and Burden of
+Dengue.”</span> <em>Nature</em> 496 (7446): 504–7.
+</div>
+<div id="ref-bhutta2014global" class="csl-entry" role="listitem">
+Bhutta, Zulfiqar A, Johannes Sommerfeld, Zohra S Lassi, Rehana A Salam,
+and Jai K Das. 2014. <span>“Global Burden, Distribution, and
+Interventions for Infectious Diseases of Poverty.”</span> <em>Infectious
+Diseases of Poverty</em> 3 (1): 1–7.
+</div>
+<div id="ref-bi2020epidemiology" class="csl-entry" role="listitem">
+<span class="nocase">Bi, Qifang, Yongsheng Wu, Shujiang Mei, et
+al.</span> 2020. <span>“Epidemiology and Transmission of COVID-19 in 391
+Cases and 1286 of Their Close Contacts in Shenzhen, China: A
+Retrospective Cohort Study.”</span> <em>The Lancet Infectious
+Diseases</em> 20 (8): 911–19.
+</div>
+<div id="ref-boersma2020peer" class="csl-entry" role="listitem">
+Boersma, Peter, Lindsey I Black, and Brian W Ward. 2020. <span>“Peer
+Reviewed: Prevalence of Multiple Chronic Conditions Among US Adults,
+2018.”</span> <em>Preventing Chronic Disease</em> 17.
+</div>
+<div id="ref-bonilla2010adaptive" class="csl-entry" role="listitem">
+Bonilla, Francisco A, and Hans C Oettgen. 2010. <span>“Adaptive
+Immunity.”</span> <em>Journal of Allergy and Clinical Immunology</em>
+125 (2): S33–40.
+</div>
+<div id="ref-bot2016mpower" class="csl-entry" role="listitem">
+<span class="nocase">Bot, Brian M, Christine Suver, Elias Chaibub Neto,
+et al.</span> 2016. <span>“The mPower Study, Parkinson Disease Mobile
+Data Collected Using ResearchKit.”</span> <em>Scientific Data</em> 3
+(1): 1–9.
+</div>
+<div id="ref-boulware2020randomized" class="csl-entry" role="listitem">
+<span class="nocase">Boulware, David R, Matthew F Pullen, Ananta S
+Bangdiwala, et al.</span> 2020. <span>“A Randomized Trial of
+Hydroxychloroquine as Postexposure Prophylaxis for Covid-19.”</span>
+<em>New England Journal of Medicine</em> 383 (6): 517–25.
+</div>
+<div id="ref-brazeau2022estimating" class="csl-entry" role="listitem">
+<span class="nocase">Brazeau, Nicholas F, Robert Verity, Sara Jenks, et
+al.</span> 2022. <span>“Estimating the COVID-19 Infection Fatality Ratio
+Accounting for Seroreversion Using Statistical Modelling.”</span>
+<em>Communications Medicine</em> 2 (1): 54.
+</div>
+<div id="ref-breuer2020origin" class="csl-entry" role="listitem">
+Breuer, Judith. 2020. <span>“The Origin and Migration of Varicella
+Zoster Virus Strains.”</span> In <em>The Journal of Infectious
+Diseases</em>, No. 8, vol. 221. Oxford University Press US.
+</div>
+<div id="ref-brockmann2006scaling" class="csl-entry" role="listitem">
+Brockmann, Dirk, Lars Hufnagel, and Theo Geisel. 2006. <span>“The
+Scaling Laws of Human Travel.”</span> <em>Nature</em> 439 (7075):
+462–65.
+</div>
+<div id="ref-broido2019scale" class="csl-entry" role="listitem">
+Broido, Anna D, and Aaron Clauset. 2019. <span>“Scale-Free Networks Are
+Rare.”</span> <em>Nature Communications</em> 10 (1): 1017.
+</div>
+<div id="ref-broniatowski2018weaponized" class="csl-entry" role="listitem">
+Broniatowski, David A, Amelia M Jamison, SiHua Qi, et al. 2018.
+<span>“Weaponized Health Communication: Twitter Bots and Russian Trolls
+Amplify the Vaccine Debate.”</span> <em>American Journal of Public
+Health</em> 108 (10): 1378–84.
+</div>
+<div id="ref-brownstein2009digital" class="csl-entry" role="listitem">
+Brownstein, John S, Clark C Freifeld, and Lawrence C Madoff. 2009.
+<span>“Digital Disease Detection—Harnessing the Web for Public Health
+Surveillance.”</span> <em>The New England Journal of Medicine</em> 360
+(21): 2153.
+</div>
+<div id="ref-buckee2020aggregated" class="csl-entry" role="listitem">
+<span class="nocase">Buckee, Caroline O, Satchit Balsari, Jennifer Chan,
+et al.</span> 2020. <span>“Aggregated Mobility Data Could Help Fight
+COVID-19.”</span> <em>Science</em> 368 (6487): 145–46.
+</div>
+<div id="ref-buitrago2022occurrence" class="csl-entry" role="listitem">
+<span class="nocase">Buitrago-Garcia, Diana, Aziz Mert Ipekci, Leonie
+Heron, et al.</span> 2022. <span>“Occurrence and Transmission Potential
+of Asymptomatic and Presymptomatic SARS-CoV-2 Infections: Update of a
+Living Systematic Review and Meta-Analysis.”</span> <em>PLoS
+Medicine</em> 19 (5): e1003987.
+</div>
+<div id="ref-bulka2016arsenic" class="csl-entry" role="listitem">
+Bulka, Catherine M, Rachael M Jones, Mary E Turyk, Leslie T Stayner, and
+Maria Argos. 2016. <span>“Arsenic in Drinking Water and Prostate Cancer
+in Illinois Counties: An Ecologic Study.”</span> <em>Environmental
+Research</em> 148: 450–56.
+</div>
+<div id="ref-burns2021international" class="csl-entry" role="listitem">
+<span class="nocase">Burns, Jacob, Ani Movsisyan, Jan M Stratil, et
+al.</span> 2021. <span>“International Travel-Related Control Measures to
+Contain the COVID-19 Pandemic: A Rapid Review.”</span> <em>Cochrane
+Database of Systematic Reviews</em>, no. 3.
+</div>
+<div id="ref-callard2021and" class="csl-entry" role="listitem">
+Callard, Felicity, and Elisa Perego. 2021. <span>“How and Why Patients
+Made Long Covid.”</span> <em>Social Science &amp; Medicine</em> 268:
+113426.
+</div>
+<div id="ref-camacho2013estimation" class="csl-entry" role="listitem">
+Camacho, Anton, Ken Eames, Alma Adler, Sebastian Funk, and John Edmunds.
+2013. <span>“Estimation of the Quality of Life Effect of Seasonal
+Influenza Infection in the UK with the Internet-Based Flusurvey Cohort:
+An Observational Cohort Study.”</span> <em>The Lancet</em> 382: S8.
+</div>
+<div id="ref-cao2016guillain" class="csl-entry" role="listitem">
+<span class="nocase">Cao-Lormeau, Van-Mai, Alexandre Blake, Sandrine
+Mons, et al.</span> 2016. <span>“Guillain-Barr<span>é</span> Syndrome
+Outbreak Associated with Zika Virus Infection in French Polynesia: A
+Case-Control Study.”</span> <em>The Lancet</em> 387 (10027): 1531–39.
+</div>
+<div id="ref-carlisle2015unsuccessful" class="csl-entry" role="listitem">
+Carlisle, Benjamin, Jonathan Kimmelman, Tim Ramsay, and Nathalie
+MacKinnon. 2015. <span>“Unsuccessful Trial Accrual and Human Subjects
+Protections: An Empirical Analysis of Recently Closed Trials.”</span>
+<em>Clinical Trials</em> 12 (1): 77–83.
+</div>
+<div id="ref-carlson2022climate" class="csl-entry" role="listitem">
+Carlson, Colin J, Gregory F Albery, Cory Merow, et al. 2022.
+<span>“Climate Change Increases Cross-Species Viral Transmission
+Risk.”</span> <em>Nature</em> 607 (7919): 555–62.
+</div>
+<div id="ref-carter2018revitalizing" class="csl-entry" role="listitem">
+Carter, Dave, Marta Stojanovic, and Berry de Bruijn. 2018.
+<span>“Revitalizing the Global Public Health Intelligence Network
+(GPHIN).”</span> <em>Online Journal of Public Health Informatics</em> 10
+(1).
+</div>
+<div id="ref-cauchemez2008estimating" class="csl-entry" role="listitem">
+Cauchemez, Simon, Alain-Jacques Valleron, Pierre-Yves Boelle, Antoine
+Flahault, and Neil M Ferguson. 2008. <span>“Estimating the Impact of
+School Closure on Influenza Transmission from Sentinel Data.”</span>
+<em>Nature</em> 452 (7188): 750–54.
+</div>
+<div id="ref-chan2017asthma" class="csl-entry" role="listitem">
+<span class="nocase">Chan, Yu-Feng Yvonne, Pei Wang, Linda Rogers, et
+al.</span> 2017. <span>“The Asthma Mobile Health Study, a Large-Scale
+Clinical Observational Study Using ResearchKit.”</span> <em>Nature
+Biotechnology</em> 35 (4): 354–62.
+</div>
+<div id="ref-chang2021mobility" class="csl-entry" role="listitem">
+Chang, Serina, Emma Pierson, Pang Wei Koh, et al. 2021. <span>“Mobility
+Network Models of COVID-19 Explain Inequities and Inform
+Reopening.”</span> <em>Nature</em> 589 (7840): 82–87.
+</div>
+<div id="ref-chen2020short" class="csl-entry" role="listitem">
+Chen, Wenzhao, Nan Zhang, Jianjian Wei, Hui-Ling Yen, and Yuguo Li.
+2020. <span>“Short-Range Airborne Route Dominates Exposure of
+Respiratory Infection During Close Contact.”</span> <em>Building and
+Environment</em> 176: 106859.
+</div>
+<div id="ref-cheng2022predominant" class="csl-entry" role="listitem">
+<span class="nocase">Cheng, Pan, Kaiwei Luo, Shenglan Xiao, et
+al.</span> 2022. <span>“Predominant Airborne Transmission and
+Insignificant Fomite Transmission of SARS-CoV-2 in a Two-Bus COVID-19
+Outbreak Originating from the Same Pre-Symptomatic Index Case.”</span>
+<em>Journal of Hazardous Materials</em> 425: 128051.
+</div>
+<div id="ref-chew2010pandemics" class="csl-entry" role="listitem">
+Chew, Cynthia, and Gunther Eysenbach. 2010. <span>“Pandemics in the Age
+of Twitter: Content Analysis of Tweets During the 2009 H1N1
+Outbreak.”</span> <em>PloS One</em> 5 (11): e14118.
+</div>
+<div id="ref-christensen2017costs" class="csl-entry" role="listitem">
+<span class="nocase">Christensen, Tina, Anders H Riis, Elizabeth E
+Hatch, et al.</span> 2017. <span>“Costs and Efficiency of Online and
+Offline Recruitment Methods: A Web-Based Cohort Study.”</span>
+<em>Journal of Medical Internet Research</em> 19 (3): e6716.
+</div>
+<div id="ref-colizza2007modeling" class="csl-entry" role="listitem">
+Colizza, Vittoria, Alain Barrat, Marc Barthelemy, Alain-Jacques
+Valleron, and Alessandro Vespignani. 2007. <span>“Modeling the Worldwide
+Spread of Pandemic Influenza: Baseline Case and Containment
+Interventions.”</span> <em>PLoS Medicine</em> 4 (1): e13.
+</div>
+<div id="ref-colizza2021time" class="csl-entry" role="listitem">
+<span class="nocase">Colizza, Vittoria, Eva Grill, Rafael Mikolajczyk,
+et al.</span> 2021. <span>“Time to Evaluate COVID-19 Contact-Tracing
+Apps.”</span> <em>Nature Medicine</em> 27 (3): 361–62.
+</div>
+<div id="ref-cook2011assessing" class="csl-entry" role="listitem">
+Cook, Samantha, Corrie Conrad, Ashley L Fowlkes, and Matthew H Mohebbi.
+2011. <span>“Assessing Google Flu Trends Performance in the United
+States During the 2009 Influenza Virus a (H1N1) Pandemic.”</span>
+<em>PloS One</em> 6 (8): e23610.
+</div>
+<div id="ref-coravos2019developing" class="csl-entry" role="listitem">
+Coravos, Andrea, Sean Khozin, and Kenneth D Mandl. 2019.
+<span>“Developing and Adopting Safe and Effective Digital Biomarkers to
+Improve Patient Outcomes.”</span> <em>NPJ Digital Medicine</em> 2 (1):
+14.
+</div>
+<div id="ref-corley2010text" class="csl-entry" role="listitem">
+Corley, Courtney D, Diane J Cook, Armin R Mikler, and Karan P Singh.
+2010. <span>“Text and Structural Data Mining of Influenza Mentions in
+Web and Social Media.”</span> <em>International Journal of Environmental
+Research and Public Health</em> 7 (2): 596–615.
+</div>
+<div id="ref-cowling2009estimation" class="csl-entry" role="listitem">
+Cowling, Benjamin J, Vicky J Fang, Steven Riley, JS Malik Peiris, and
+Gabriel M Leung. 2009. <span>“Estimation of the Serial Interval of
+Influenza.”</span> <em>Epidemiology (Cambridge, Mass.)</em> 20 (3): 344.
+</div>
+<div id="ref-cowling2013aerosol" class="csl-entry" role="listitem">
+<span class="nocase">Cowling, Benjamin J, Dennis KM Ip, Vicky J Fang, et
+al.</span> 2013. <span>“Aerosol Transmission Is an Important Mode of
+Influenza a Virus Spread.”</span> <em>Nature Communications</em> 4 (1):
+1–6.
+</div>
+<div id="ref-crawley2019global" class="csl-entry" role="listitem">
+Crawley, AW, D Paolotti, C Dalton, J Brownstein, and M Smolinski. 2019.
+<span>“Global Flu View: A Platform to Connect Crowdsourced Disease
+Surveillance Around the World.”</span> <em>International Journal of
+Infectious Diseases</em> 79: 7.
+</div>
+<div id="ref-culotta2010towards" class="csl-entry" role="listitem">
+Culotta, Aron. 2010. <span>“Towards Detecting Influenza Epidemics by
+Analyzing Twitter Messages.”</span> <em>Proceedings of the First
+Workshop on Social Media Analytics</em>, 115–22.
+</div>
+<div id="ref-d2007case" class="csl-entry" role="listitem">
+D’Souza, Gypsyamber, Aimee R Kreimer, Raphael Viscidi, et al. 2007.
+<span>“Case–Control Study of Human Papillomavirus and Oropharyngeal
+Cancer.”</span> <em>New England Journal of Medicine</em> 356 (19):
+1944–56.
+</div>
+<div id="ref-dalton2009flutracking" class="csl-entry" role="listitem">
+<span class="nocase">Dalton, Craig, David Durrheim, John Fejsa, et
+al.</span> 2009. <span>“Flutracking: A Weekly Australian Community
+Online Survey of Influenza-Like Illness in 2006, 2007 and 2008.”</span>
+<em>Communicable Diseases Intelligence Quarterly Report</em> 33 (3):
+316–22.
+</div>
+<div id="ref-daly2022longitudinal" class="csl-entry" role="listitem">
+Daly, Michael, Angelina R Sutin, and Eric Robinson. 2022.
+<span>“Longitudinal Changes in Mental Health and the COVID-19 Pandemic:
+Evidence from the UK Household Longitudinal Study.”</span>
+<em>Psychological Medicine</em> 52 (13): 2549–58.
+</div>
+<div id="ref-daniore2022enrollment" class="csl-entry" role="listitem">
+Daniore, Paola, Vasileios Nittas, and Viktor von Wyl. 2022.
+<span>“Enrollment and Retention of Participants in Remote Digital Health
+Studies: Scoping Review and Framework Proposal.”</span> <em>Journal of
+Medical Internet Research</em> 24 (9): e39910.
+</div>
+<div id="ref-de2021empowering" class="csl-entry" role="listitem">
+De Brouwer, Walter, Chirag J Patel, Arjun K Manrai, Isaac R
+Rodriguez-Chavez, and Nirav R Shah. 2021. <span>“Empowering Clinical
+Research in a Decentralized World.”</span> <em>NPJ Digital Medicine</em>
+4 (1): 102.
+</div>
+<div id="ref-de2022digitizing" class="csl-entry" role="listitem">
+De Sutter, Evelien, Janos Meszaros, Pascal Borry, and Isabelle Huys.
+2022. <span>“Digitizing the Informed Consent Process: A Review of the
+Regulatory Landscape in the European Union.”</span> <em>Frontiers in
+Medicine</em> 9.
+</div>
+<div id="ref-dean2022tracking" class="csl-entry" role="listitem">
+Dean, Natalie. 2022. <span>“Tracking COVID-19 Infections: Time for
+Change.”</span> <em>Nature</em>, 185–85.
+</div>
+<div id="ref-deeks2004diagnostic" class="csl-entry" role="listitem">
+Deeks, Jonathan J, and Douglas G Altman. 2004. <span>“Diagnostic Tests
+4: Likelihood Ratios.”</span> <em>Bmj</em> 329 (7458): 168–69.
+</div>
+<div id="ref-devlin2018bert" class="csl-entry" role="listitem">
+Devlin, Jacob, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2018.
+<span>“Bert: Pre-Training of Deep Bidirectional Transformers for
+Language Understanding.”</span> <em>arXiv Preprint
+arXiv:1810.04805</em>.
+</div>
+<div id="ref-dinnes2022rapid" class="csl-entry" role="listitem">
+<span class="nocase">Dinnes, Jacqueline, Pawana Sharma, Sarah Berhane,
+et al.</span> 2022. <span>“Rapid, Point-of-Care Antigen Tests for
+Diagnosis of SARS-CoV-2 Infection.”</span> <em>Cochrane Database of
+Systematic Reviews</em>, no. 7: CD013705. <a href="https://doi.org/10.1002/14651858.CD013705.pub3">https://doi.org/10.1002/14651858.CD013705.pub3</a>.
+</div>
+<div id="ref-doll1950smoking" class="csl-entry" role="listitem">
+Doll, Richard, and A Bradford Hill. 1950. <span>“Smoking and Carcinoma
+of the Lung.”</span> <em>British Medical Journal</em> 2 (4682): 739.
+</div>
+<div id="ref-doll1954mortality" class="csl-entry" role="listitem">
+Doll, Richard, and A Bradford Hill. 1954. <span>“The Mortality of
+Doctors in Relation to Their Smoking Habits.”</span> <em>British Medical
+Journal</em> 1 (4877): 1451.
+</div>
+<div id="ref-drew2020rapid" class="csl-entry" role="listitem">
+<span class="nocase">Drew, David A, Long H Nguyen, Claire J Steves, et
+al.</span> 2020. <span>“Rapid Implementation of Mobile Technology for
+Real-Time Epidemiology of COVID-19.”</span> <em>Science</em> 368 (6497):
+1362–67.
+</div>
+<div id="ref-dunn2021wearable" class="csl-entry" role="listitem">
+<span class="nocase">Dunn, Jessilyn, Lukasz Kidzinski, Ryan Runge, et
+al.</span> 2021. <span>“Wearable Sensors Enable Personalized Predictions
+of Clinical Laboratory Measurements.”</span> <em>Nature Medicine</em> 27
+(6): 1105–12.
+</div>
+<div id="ref-duval2022long" class="csl-entry" role="listitem">
+Duval, Daphne, Jennifer C Palmer, Isobel Tudge, et al. 2022. <span>“Long
+Distance Airborne Transmission of SARS-CoV-2: Rapid Systematic
+Review.”</span> <em>Bmj</em> 377.
+</div>
+<div id="ref-dux2020measles" class="csl-entry" role="listitem">
+<span class="nocase">Düx, Ariane, Sebastian Lequime, Livia Victoria
+Patrono, et al.</span> 2020. <span>“Measles Virus and Rinderpest Virus
+Divergence Dated to the Sixth Century BCE.”</span> <em>Science</em> 368
+(6497): 1367–70.
+</div>
+<div id="ref-editors2021striving" class="csl-entry" role="listitem">
+Editors. 2021. <span>“Striving for Diversity in Research
+Studies.”</span> In <em>New England Journal of Medicine</em>, No. 15,
+vol. 385. Mass Medical Soc.
+</div>
+<div id="ref-edridge2020seasonal" class="csl-entry" role="listitem">
+<span class="nocase">Edridge, Arthur WD, Joanna Kaczorowska, Alexis CR
+Hoste, et al.</span> 2020. <span>“Seasonal Coronavirus Protective
+Immunity Is Short-Lasting.”</span> <em>Nature Medicine</em> 26 (11):
+1691–93.
+</div>
+<div id="ref-endo2022heavy" class="csl-entry" role="listitem">
+Endo, Akira, Hiroaki Murayama, Sam Abbott, et al. 2022.
+<span>“Heavy-Tailed Sexual Contact Networks and Monkeypox Epidemiology
+in the Global Outbreak, 2022.”</span> <em>Science</em> 378 (6615):
+90–94.
+</div>
+<div id="ref-engzell2021learning" class="csl-entry" role="listitem">
+Engzell, Per, Arun Frey, and Mark D Verhagen. 2021. <span>“Learning Loss
+Due to School Closures During the COVID-19 Pandemic.”</span>
+<em>Proceedings of the National Academy of Sciences</em> 118 (17):
+e2022376118.
+</div>
+<div id="ref-evans2015fever" class="csl-entry" role="listitem">
+Evans, Sharon S, Elizabeth A Repasky, and Daniel T Fisher. 2015.
+<span>“Fever and the Thermal Regulation of Immunity: The Immune System
+Feels the Heat.”</span> <em>Nature Reviews Immunology</em> 15 (6):
+335–49.
+</div>
+<div id="ref-eysenbach2006infodemiology" class="csl-entry" role="listitem">
+Eysenbach, Gunther. 2006. <span>“Infodemiology: Tracking Flu-Related
+Searches on the Web for Syndromic Surveillance.”</span> <em>AMIA Annual
+Symposium Proceedings</em> 2006: 244.
+</div>
+<div id="ref-ferretti2020quantifying" class="csl-entry" role="listitem">
+Ferretti, Luca, Chris Wymant, Michelle Kendall, et al. 2020.
+<span>“Quantifying SARS-CoV-2 Transmission Suggests Epidemic Control
+with Digital Contact Tracing.”</span> <em>Science</em> 368 (6491):
+eabb6936.
+</div>
+<div id="ref-ferretti2024digital" class="csl-entry" role="listitem">
+<span class="nocase">Ferretti, Luca, Chris Wymant, James Petrie, et
+al.</span> 2024. <span>“Digital Measurement of SARS-CoV-2 Transmission
+Risk from 7 Million Contacts.”</span> <em>Nature</em> 626 (7997):
+145–50.
+</div>
+<div id="ref-finger2016mobile" class="csl-entry" role="listitem">
+Finger, Flavio, Tina Genolet, Lorenzo Mari, et al. 2016. <span>“Mobile
+Phone Data Highlights the Role of Mass Gatherings in the Spreading of
+Cholera Outbreaks.”</span> <em>Proceedings of the National Academy of
+Sciences</em> 113 (23): 6421–26.
+</div>
+<div id="ref-fogel2018factors" class="csl-entry" role="listitem">
+Fogel, David B. 2018. <span>“Factors Associated with Clinical Trials
+That Fail and Opportunities for Improving the Likelihood of Success: A
+Review.”</span> <em>Contemporary Clinical Trials Communications</em> 11:
+156–64.
+</div>
+<div id="ref-fraser2004factors" class="csl-entry" role="listitem">
+Fraser, Christophe, Steven Riley, Roy M Anderson, and Neil M Ferguson.
+2004. <span>“Factors That Make an Infectious Disease Outbreak
+Controllable.”</span> <em>Proceedings of the National Academy of
+Sciences</em> 101 (16): 6146–51.
+</div>
+<div id="ref-freifeld2014digital" class="csl-entry" role="listitem">
+Freifeld, Clark C, John S Brownstein, Christopher M Menone, et al. 2014.
+<span>“Digital Drug Safety Surveillance: Monitoring Pharmaceutical
+Products in Twitter.”</span> <em>Drug Safety</em> 37: 343–50.
+</div>
+<div id="ref-freifeld2008healthmap" class="csl-entry" role="listitem">
+Freifeld, Clark C, Kenneth D Mandl, Ben Y Reis, and John S Brownstein.
+2008. <span>“HealthMap: Global Infectious Disease Monitoring Through
+Automated Classification and Visualization of Internet Media
+Reports.”</span> <em>Journal of the American Medical Informatics
+Association</em> 15 (2): 150–57.
+</div>
+<div id="ref-fruh2022attempts" class="csl-entry" role="listitem">
+<span class="nocase">Fruh, Victoria, Genevieve Lyons, Ariel L Scalise,
+et al.</span> 2022. <span>“Attempts to Conceive and the COVID-19
+Pandemic: Data from the Apple Women’s Health Study.”</span> <em>American
+Journal of Obstetrics and Gynecology</em> 227 (3): 484–e1.
+</div>
+<div id="ref-gao2022drivers" class="csl-entry" role="listitem">
+<span class="nocase">Gao, Golden, Raynell Lang, Robert J Oxoby, et
+al.</span> 2022. <span>“Drivers of Downloading and Reasons for Not
+Downloading COVID-19 Contact Tracing and Exposure Notification Apps: A
+National Cross-Sectional Survey.”</span> <em>Plos One</em> 17 (7):
+e0269783.
+</div>
+<div id="ref-gatto2020spread" class="csl-entry" role="listitem">
+Gatto, Marino, Enrico Bertuzzo, Lorenzo Mari, et al. 2020. <span>“Spread
+and Dynamics of the COVID-19 Epidemic in Italy: Effects of Emergency
+Containment Measures.”</span> <em>Proceedings of the National Academy of
+Sciences</em> 117 (19): 10484–91.
+</div>
+<div id="ref-generous2014global" class="csl-entry" role="listitem">
+Generous, Nicholas, Geoffrey Fairchild, Alina Deshpande, Sara Y Del
+Valle, and Reid Priedhorsky. 2014. <span>“Global Disease Monitoring and
+Forecasting with Wikipedia.”</span> <em>PLoS Computational Biology</em>
+10 (11): e1003892.
+</div>
+<div id="ref-ghafari2021mechanistic" class="csl-entry" role="listitem">
+Ghafari, Mahan, Peter Simmonds, Oliver G Pybus, and Aris Katzourakis.
+2021. <span>“A Mechanistic Evolutionary Model Explains the
+Time-Dependent Pattern of Substitution Rates in Viruses.”</span>
+<em>Current Biology</em> 31 (21): 4689–96.
+</div>
+<div id="ref-gibson2022covid" class="csl-entry" role="listitem">
+<span class="nocase">Gibson, Elizabeth A, Huichu Li, Victoria Fruh, et
+al.</span> 2022. <span>“Covid-19 Vaccination and Menstrual Cycle Length
+in the Apple Women’s Health Study.”</span> <em>NPJ Digital Medicine</em>
+5 (1): 165.
+</div>
+<div id="ref-ginsberg2009detecting" class="csl-entry" role="listitem">
+Ginsberg, Jeremy, Matthew H Mohebbi, Rajan S Patel, Lynnette Brammer,
+Mark S Smolinski, and Larry Brilliant. 2009. <span>“Detecting Influenza
+Epidemics Using Search Engine Query Data.”</span> <em>Nature</em> 457
+(7232): 1012–14.
+</div>
+<div id="ref-gligoric2022biased" class="csl-entry" role="listitem">
+Gligoric, Kristina, Irena Dordevic, and Robert West. 2022. <span>“Biased
+Bytes: On the Validity of Estimating Food Consumption from Digital
+Traces.”</span> <em>Proceedings of the ACM on Human-Computer
+Interaction</em> 6 (CSCW2): 1–27.
+</div>
+<div id="ref-grady2017changing" class="csl-entry" role="listitem">
+Grady, Christine, Steven R Cummings, Michael C Rowbotham, Michael V
+McConnell, Euan A Ashley, and Gagandeep Kang. 2017. <span>“The Changing
+Face of Informed Consent.”</span> <em>N Engl J Med</em> 376 (9): 856–59.
+</div>
+<div id="ref-graham2005risk" class="csl-entry" role="listitem">
+Graham, David J, David Campen, Rita Hui, et al. 2005. <span>“Risk of
+Acute Myocardial Infarction and Sudden Cardiac Death in Patients Treated
+with Cyclo-Oxygenase 2 Selective and Non-Selective Non-Steroidal
+Anti-Inflammatory Drugs: Nested Case-Control Study.”</span> <em>The
+Lancet</em> 365 (9458): 475–81.
+</div>
+<div id="ref-greenhalgh2022adapt" class="csl-entry" role="listitem">
+Greenhalgh, Trisha, David Fisman, Danielle J Cane, Matthew Oliver, and
+Chandini Raina Macintyre. 2022. <span>“Adapt or Die: How the Pandemic
+Made the Shift from EBM to EBM+ More Urgent.”</span> <em>BMJ
+Evidence-Based Medicine</em> 27 (5): 253–60.
+</div>
+<div id="ref-grenfell2002dynamics" class="csl-entry" role="listitem">
+Grenfell, Bryan T, Ottar N Bjørnstad, and Bärbel F Finkenstädt. 2002.
+<span>“Dynamics of Measles Epidemics: Scaling Noise, Determinism, and
+Predictability with the TSIR Model.”</span> <em>Ecological
+Monographs</em> 72 (2): 185–202.
+</div>
+<div id="ref-grenfell2001travelling" class="csl-entry" role="listitem">
+Grenfell, Bryan T, Ottar N Bjørnstad, and Jens Kappey. 2001.
+<span>“Travelling Waves and Spatial Hierarchies in Measles
+Epidemics.”</span> <em>Nature</em> 414 (6865): 716–23.
+</div>
+<div id="ref-evidence1992evidence" class="csl-entry" role="listitem">
+<span class="nocase">Group, Evidence-Based Medicine Working et
+al.</span> 1992. <span>“Evidence-Based Medicine. A New Approach to
+Teaching the Practice of Medicine.”</span> <em>Jama</em> 268: 2420–25.
+</div>
+<div id="ref-guan2022higher" class="csl-entry" role="listitem">
+Guan, Grace, Merav Mofaz, Gary Qian, et al. 2022. <span>“Higher
+Sensitivity Monitoring of Reactions to COVID-19 Vaccination Using
+Smartwatches.”</span> <em>NPJ Digital Medicine</em> 5 (1): 140.
+</div>
+<div id="ref-gudbjartsson2020spread" class="csl-entry" role="listitem">
+<span class="nocase">Gudbjartsson, Daniel F, Agnar Helgason, Hakon
+Jonsson, et al.</span> 2020. <span>“Spread of SARS-CoV-2 in the
+Icelandic Population.”</span> <em>New England Journal of Medicine</em>
+382 (24): 2302–15.
+</div>
+<div id="ref-guerrisi2019factors" class="csl-entry" role="listitem">
+<span class="nocase">Guerrisi, Caroline, Marie Ecollan, Cécile Souty, et
+al.</span> 2019. <span>“Factors Associated with Influenza-Like-Illness:
+A Crowdsourced Cohort Study from 2012/13 to 2017/18.”</span> <em>BMC
+Public Health</em> 19: 1–9.
+</div>
+<div id="ref-guerrisi2016participatory" class="csl-entry" role="listitem">
+<span class="nocase">Guerrisi, Caroline, Clément Turbelin, Thierry
+Blanchon, et al.</span> 2016. <span>“Participatory Syndromic
+Surveillance of Influenza in Europe.”</span> <em>The Journal of
+Infectious Diseases</em> 214 (suppl_4): S386–92.
+</div>
+<div id="ref-guerrisi2018potential" class="csl-entry" role="listitem">
+Guerrisi, Caroline, Clément Turbelin, Cécile Souty, et al. 2018.
+<span>“The Potential Value of Crowdsourced Surveillance Systems in
+Supplementing Sentinel Influenza Networks: The Case of France.”</span>
+<em>Eurosurveillance</em> 23 (25): 1700337.
+</div>
+<div id="ref-han2016global" class="csl-entry" role="listitem">
+Han, Barbara A, Andrew M Kramer, and John M Drake. 2016. <span>“Global
+Patterns of Zoonotic Disease in Mammals.”</span> <em>Trends in
+Parasitology</em> 32 (7): 565–77.
+</div>
+<div id="ref-hansen2016infectious" class="csl-entry" role="listitem">
+Hansen, Victoria, Eyal Oren, Leslie K Dennis, and Heidi E Brown. 2016.
+<span>“Infectious Disease Mortality Trends in the United States,
+1980-2014.”</span> <em>Jama</em> 316 (20): 2149–51.
+</div>
+<div id="ref-he2020temporal" class="csl-entry" role="listitem">
+<span class="nocase">He, Xi, Eric HY Lau, Peng Wu, et al.</span> 2020.
+<span>“Temporal Dynamics in Viral Shedding and Transmissibility of
+COVID-19.”</span> <em>Nature Medicine</em> 26 (5): 672–75.
+</div>
+<div id="ref-healton2006smoking" class="csl-entry" role="listitem">
+Healton, Cheryl G, Donna Vallone, Kristen L McCausland, Haijun Xiao, and
+Molly P Green. 2006. <span>“Smoking, Obesity, and Their Co-Occurrence in
+the United States: Cross Sectional Analysis.”</span> <em>Bmj</em> 333
+(7557): 25–26.
+</div>
+<div id="ref-hebert1995social" class="csl-entry" role="listitem">
+Hebert, James R, Lynn Clemow, Lori Pbert, Ira S Ockene, and Judith K
+Ockene. 1995. <span>“Social Desirability Bias in Dietary Self-Report May
+Compromise the Validity of Dietary Intake Measures.”</span>
+<em>International Journal of Epidemiology</em> 24 (2): 389–98.
+</div>
+<div id="ref-hegelich2020facebook" class="csl-entry" role="listitem">
+Hegelich, Simon. 2020. <span>“Facebook Needs to Share More with
+Researchers.”</span> <em>Nature</em> 579 (7800): 473–74.
+</div>
+<div id="ref-hirsch2022sars" class="csl-entry" role="listitem">
+<span class="nocase">Hirsch, Caroline, Yun Soo Park, Vanessa Piechotta,
+et al.</span> 2022. <span>“SARS-CoV-2-Neutralising Monoclonal Antibodies
+to Prevent COVID-19.”</span> <em>Cochrane Database of Systematic
+Reviews</em>, no. 6.
+</div>
+<div id="ref-hoffrage1998using" class="csl-entry" role="listitem">
+Hoffrage, Ulrich, and Gerd Gigerenzer. 1998. <span>“Using Natural
+Frequencies to Improve Diagnostic Inferences.”</span> <em>Academic
+Medicine</em> 73 (5): 538–40.
+</div>
+<div id="ref-holko2022wearable" class="csl-entry" role="listitem">
+Holko, Michelle, Tamara R Litwin, Fatima Munoz, et al. 2022.
+<span>“Wearable Fitness Tracker Use in Federally Qualified Health Center
+Patients: Strategies to Improve the Health of All of Us Using Digital
+Health Devices.”</span> <em>NPJ Digital Medicine</em> 5 (1): 53.
+</div>
+<div id="ref-howard2021evidence" class="csl-entry" role="listitem">
+<span class="nocase">Howard, Jeremy, Austin Huang, Zhiyuan Li, et
+al.</span> 2021. <span>“An Evidence Review of Face Masks Against
+COVID-19.”</span> <em>Proceedings of the National Academy of
+Sciences</em> 118 (4): e2014564118.
+</div>
+<div id="ref-huang2020clinical" class="csl-entry" role="listitem">
+<span class="nocase">Huang, Chaolin, Yeming Wang, Xingwang Li, et
+al.</span> 2020. <span>“Clinical Features of Patients Infected with 2019
+Novel Coronavirus in Wuhan, China.”</span> <em>The Lancet</em> 395
+(10223): 497–506.
+</div>
+<div id="ref-inan2020digitizing" class="csl-entry" role="listitem">
+<span class="nocase">Inan, OT, P Tenaerts, SA Prindiville, et al.</span>
+2020. <span>“Digitizing Clinical Trials.”</span> <em>NPJ Digital
+Medicine</em> 3 (1): 101.
+</div>
+<div id="ref-iuliano2018estimates" class="csl-entry" role="listitem">
+<span class="nocase">Iuliano, A Danielle, Katherine M Roguski, Howard H
+Chang, et al.</span> 2018. <span>“Estimates of Global Seasonal
+Influenza-Associated Respiratory Mortality: A Modelling Study.”</span>
+<em>The Lancet</em> 391 (10127): 1285–300.
+</div>
+<div id="ref-jabarian2025artificial" class="csl-entry" role="listitem">
+Jabarian, Brian, and Alex Imas. 2025. <em>Artificial Writing and
+Automated Detection</em>. NBER Working Paper No. 34223. National Bureau
+of Economic Research. <a href="https://doi.org/10.3386/w34223">https://doi.org/10.3386/w34223</a>.
+</div>
+<div id="ref-jacobs2005internet" class="csl-entry" role="listitem">
+Jacobs, Bradly P, Stephen Bent, Jeffrey A Tice, Terri Blackwell, and
+Steven R Cummings. 2005. <span>“An Internet-Based Randomized,
+Placebo-Controlled Trial of Kava and Valerian for Anxiety and
+Insomnia.”</span> <em>Medicine</em> 84 (4): 197–207.
+</div>
+<div id="ref-jaffe1985acquired" class="csl-entry" role="listitem">
+<span class="nocase">Jaffe, Harold W, William W Darrow, Dean F
+Echenberg, et al.</span> 1985. <span>“The Acquired Immunodeficiency
+Syndrome in a Cohort of Homosexual Men: A Six-Year Follow-up
+Study.”</span> <em>Annals of Internal Medicine</em> 103 (2): 210–14.
+</div>
+<div id="ref-jefferson2014oseltamivir" class="csl-entry" role="listitem">
+Jefferson, Tom, Mark Jones, Peter Doshi, Elizabeth A Spencer, Igho
+Onakpoya, and Carl J Heneghan. 2014. <span>“Oseltamivir for Influenza in
+Adults and Children: Systematic Review of Clinical Study Reports and
+Summary of Regulatory Comments.”</span> <em>Bmj</em> 348.
+</div>
+<div id="ref-jegerlehner2021diagnostic" class="csl-entry" role="listitem">
+Jegerlehner, Sabrina, Franziska Suter-Riniker, Philipp Jent, Pascal
+Bittel, and Michael Nagler. 2021. <span>“Diagnostic Accuracy of a
+SARS-CoV-2 Rapid Antigen Test in Real-Life Clinical Settings.”</span>
+<em>International Journal of Infectious Diseases</em> 109: 118–22.
+</div>
+<div id="ref-jia2020population" class="csl-entry" role="listitem">
+Jia, Jayson S, Xin Lu, Yun Yuan, Ge Xu, Jianmin Jia, and Nicholas A
+Christakis. 2020. <span>“Population Flow Drives Spatio-Temporal
+Distribution of COVID-19 in China.”</span> <em>Nature</em> 582 (7812):
+389–94.
+</div>
+<div id="ref-jimenez2022were" class="csl-entry" role="listitem">
+<span class="nocase">Jimenez, Jose L, Linsey C Marr, Katherine Randall,
+et al.</span> 2022. <span>“What Were the Historical Reasons for the
+Resistance to Recognizing Airborne Transmission During the COVID-19
+Pandemic?”</span> <em>Indoor Air</em> 32 (8): e13070.
+</div>
+<div id="ref-jones2008global" class="csl-entry" role="listitem">
+Jones, Kate E, Nikkita G Patel, Marc A Levy, et al. 2008. <span>“Global
+Trends in Emerging Infectious Diseases.”</span> <em>Nature</em> 451
+(7181): 990–93.
+</div>
+<div id="ref-jones2021estimating" class="csl-entry" role="listitem">
+<span class="nocase">Jones, Terry C, Guido Biele, Barbara Mühlemann, et
+al.</span> 2021. <span>“Estimating Infectiousness Throughout SARS-CoV-2
+Infection Course.”</span> <em>Science</em> 373 (6551): eabi5273.
+</div>
+<div id="ref-jones2021comparative" class="csl-entry" role="listitem">
+<span class="nocase">Jones, W Schuyler, Hillary Mulder, Lisa M Wruck, et
+al.</span> 2021. <span>“Comparative Effectiveness of Aspirin Dosing in
+Cardiovascular Disease.”</span> <em>New England Journal of Medicine</em>
+384 (21): 1981–90.
+</div>
+<div id="ref-kandula2019reappraising" class="csl-entry" role="listitem">
+Kandula, Sasikiran, and Jeffrey Shaman. 2019. <span>“Reappraising the
+Utility of Google Flu Trends.”</span> <em>PLoS Computational
+Biology</em> 15 (8): e1007258.
+</div>
+<div id="ref-kendall2023epidemiological" class="csl-entry" role="listitem">
+Kendall, Michelle, Daphne Tsallis, Chris Wymant, et al. 2023.
+<span>“Epidemiological Impacts of the NHS COVID-19 App in England and
+Wales Throughout Its First Year.”</span> <em>Nature Communications</em>
+14 (1): 1–10.
+</div>
+<div id="ref-kermack1927contribution" class="csl-entry" role="listitem">
+Kermack, William Ogilvy, and Anderson G McKendrick. 1927. <span>“A
+Contribution to the Mathematical Theory of Epidemics.”</span>
+<em>Proceedings of the Royal Society of London. Series A, Containing
+Papers of a Mathematical and Physical Character</em> 115 (772): 700–721.
+</div>
+<div id="ref-klein2023forecasting" class="csl-entry" role="listitem">
+<span class="nocase">Klein, Brennan, Ana C Zenteno, Daisha Joseph, et
+al.</span> 2023. <span>“Forecasting Hospital-Level COVID-19 Admissions
+Using Real-Time Mobility Data.”</span> <em>Communications Medicine</em>
+3 (1): 25.
+</div>
+<div id="ref-klunk2022evolution" class="csl-entry" role="listitem">
+<span class="nocase">Klunk, Jennifer, Tauras P Vilgalys, Christian E
+Demeure, et al.</span> 2022. <span>“Evolution of Immune Genes Is
+Associated with the Black Death.”</span> <em>Nature</em>, 1–8.
+</div>
+<div id="ref-knafou2023ensemble" class="csl-entry" role="listitem">
+<span class="nocase">Knafou, Julien, Quentin Haas, Nikolay Borissov, et
+al.</span> 2023. <span>“Ensemble of Deep Learning Language Models to
+Support the Creation of Living Systematic Reviews for the COVID-19
+Literature: A Retrospective Study.”</span> <em>bioRxiv</em>, 2023–01.
+</div>
+<div id="ref-kogan2021early" class="csl-entry" role="listitem">
+<span class="nocase">Kogan, Nicole E, Leonardo Clemente, Parker
+Liautaud, et al.</span> 2021. <span>“An Early Warning Approach to
+Monitor COVID-19 Activity with Multiple Digital Traces in Near Real
+Time.”</span> <em>Science Advances</em> 7 (10): eabd6989.
+</div>
+<div id="ref-koppeschaar2017influenzanet" class="csl-entry" role="listitem">
+<span class="nocase">Koppeschaar, Carl E, Vittoria Colizza, Caroline
+Guerrisi, et al.</span> 2017. <span>“Influenzanet: Citizens Among 10
+Countries Collaborating to Monitor Influenza in Europe.”</span> <em>JMIR
+Public Health and Surveillance</em> 3 (3): e7429.
+</div>
+<div id="ref-kraemer2019past" class="csl-entry" role="listitem">
+<span class="nocase">Kraemer, Moritz UG, Robert C Reiner Jr, Oliver J
+Brady, et al.</span> 2019. <span>“Past and Future Spread of the
+Arbovirus Vectors Aedes Aegypti and Aedes Albopictus.”</span> <em>Nature
+Microbiology</em> 4 (5): 854–63.
+</div>
+<div id="ref-kraemer2020effect" class="csl-entry" role="listitem">
+<span class="nocase">Kraemer, Moritz UG, Chia-Hung Yang, Bernardo
+Gutierrez, et al.</span> 2020. <span>“The Effect of Human Mobility and
+Control Measures on the COVID-19 Epidemic in China.”</span>
+<em>Science</em> 368 (6490): 493–97.
+</div>
+<div id="ref-krieger2018dietary" class="csl-entry" role="listitem">
+Krieger, Jean-Philippe, Giulia Pestoni, Sophie Cabaset, et al. 2018.
+<span>“Dietary Patterns and Their Sociodemographic and Lifestyle
+Determinants in Switzerland: Results from the National Nutrition Survey
+menuCH.”</span> <em>Nutrients</em> 11 (1): 62.
+</div>
+<div id="ref-kritikos2022comparison" class="csl-entry" role="listitem">
+Kritikos, Antonios, Giorgia Caruana, Catherine Lazor-Blanchet, et al.
+2022. <span>“Comparison of Nasopharyngeal and Saliva Swab Nucleic Acid
+Amplification and Rapid Antigen Testing to Detect Omicron SARS-CoV-2
+Variant of Concern: A Prospective Clinical Trial (OMICRON).”</span>
+<em>Microbiology Spectrum</em> 10 (6): e03923–22.
+</div>
+<div id="ref-lai2019measuring" class="csl-entry" role="listitem">
+Lai, Shengjie, Andrea Farnham, Nick W Ruktanonchai, and Andrew J Tatem.
+2019. <span>“Measuring Mobility, Disease Connectivity and Individual
+Risk: A Review of Using Mobile Phone Data and mHealth for Travel
+Medicine.”</span> <em>Journal of Travel Medicine</em> 26 (3): taz019.
+</div>
+<div id="ref-lampos2010tracking" class="csl-entry" role="listitem">
+Lampos, Vasileios, and Nello Cristianini. 2010. <span>“Tracking the Flu
+Pandemic by Monitoring the Social Web.”</span> <em>2010 2nd
+International Workshop on Cognitive Information Processing</em>, 411–16.
+</div>
+<div id="ref-lampos2021tracking" class="csl-entry" role="listitem">
+Lampos, Vasileios, Maimuna S Majumder, Elad Yom-Tov, et al. 2021.
+<span>“Tracking COVID-19 Using Online Search.”</span> <em>NPJ Digital
+Medicine</em> 4 (1): 17.
+</div>
+<div id="ref-lau2023real" class="csl-entry" role="listitem">
+<span class="nocase">Lau, Jonathan J, Samuel MS Cheng, Kathy Leung, et
+al.</span> 2023. <span>“Real-World COVID-19 Vaccine Effectiveness
+Against the Omicron BA. 2 Variant in a SARS-CoV-2 Infection-Naive
+Population.”</span> <em>Nature Medicine</em>, 1–1.
+</div>
+<div id="ref-lauer2020incubation" class="csl-entry" role="listitem">
+Lauer, Stephen A, Kyra H Grantz, Qifang Bi, et al. 2020. <span>“The
+Incubation Period of Coronavirus Disease 2019 (COVID-19) from Publicly
+Reported Confirmed Cases: Estimation and Application.”</span> <em>Annals
+of Internal Medicine</em> 172 (9): 577–82.
+</div>
+<div id="ref-lavezzo2020suppression" class="csl-entry" role="listitem">
+<span class="nocase">Lavezzo, Enrico, Elisa Franchin, Constanze
+Ciavarella, et al.</span> 2020. <span>“Suppression of a SARS-CoV-2
+Outbreak in the Italian Municipality of Vo’.”</span> <em>Nature</em> 584
+(7821): 425–29.
+</div>
+<div id="ref-lavine2021immunological" class="csl-entry" role="listitem">
+Lavine, Jennie S, Ottar N Bjornstad, and Rustom Antia. 2021.
+<span>“Immunological Characteristics Govern the Transition of COVID-19
+to Endemicity.”</span> <em>Science</em> 371 (6530): 741–45.
+</div>
+<div id="ref-laxminarayan2021sars" class="csl-entry" role="listitem">
+<span class="nocase">Laxminarayan, Ramanan, TG Vinay, KV Arjun Kumar,
+Brian Wahl, Joseph A Lewnard, et al.</span> 2021. <span>“SARS-CoV-2
+Infection and Mortality During the First Epidemic Wave in Madurai, South
+India: A Prospective, Active Surveillance Study.”</span> <em>The Lancet
+Infectious Diseases</em> 21 (12): 1665–76.
+</div>
+<div id="ref-lazer2014parable" class="csl-entry" role="listitem">
+Lazer, David, Ryan Kennedy, Gary King, and Alessandro Vespignani. 2014.
+<span>“The Parable of Google Flu: Traps in Big Data Analysis.”</span>
+<em>Science</em> 343 (6176): 1203–5.
+</div>
+<div id="ref-lehtinen2021relationship" class="csl-entry" role="listitem">
+Lehtinen, Sonja, Peter Ashcroft, and Sebastian Bonhoeffer. 2021.
+<span>“On the Relationship Between Serial Interval, Infectiousness
+Profile and Generation Time.”</span> <em>Journal of the Royal Society
+Interface</em> 18 (174): 20200756.
+</div>
+<div id="ref-lemaitre2012mortality" class="csl-entry" role="listitem">
+Lemaitre, Magali, Fabrice Carrat, Gregoire Rey, Mark Miller, Lone
+Simonsen, and Cecile Viboud. 2012. <em>Mortality Burden of the 2009
+a/H1N1 Influenza Pandemic in France: Comparison to Seasonal Influenza
+and the a/H3N2 Pandemic</em>.
+</div>
+<div id="ref-lenze2020fluvoxamine" class="csl-entry" role="listitem">
+<span class="nocase">Lenze, Eric J, Caline Mattar, Charles F Zorumski,
+et al.</span> 2020. <span>“Fluvoxamine Vs Placebo and Clinical
+Deterioration in Outpatients with Symptomatic COVID-19: A Randomized
+Clinical Trial.”</span> <em>Jama</em> 324 (22): 2292–300.
+</div>
+<div id="ref-lessler2009incubation" class="csl-entry" role="listitem">
+Lessler, Justin, Nicholas G Reich, Ron Brookmeyer, Trish M Perl, Kenrad
+E Nelson, and Derek AT Cummings. 2009. <span>“Incubation Periods of
+Acute Respiratory Viral Infections: A Systematic Review.”</span> <em>The
+Lancet Infectious Diseases</em> 9 (5): 291–300.
+</div>
+<div id="ref-leung2021transmissibility" class="csl-entry" role="listitem">
+Leung, Nancy HL. 2021. <span>“Transmissibility and Transmission of
+Respiratory Viruses.”</span> <em>Nature Reviews Microbiology</em> 19
+(8): 528–45.
+</div>
+<div id="ref-li2020substantial" class="csl-entry" role="listitem">
+Li, Ruiyun, Sen Pei, Bin Chen, et al. 2020. <span>“Substantial
+Undocumented Infection Facilitates the Rapid Dissemination of Novel
+Coronavirus (SARS-CoV-2).”</span> <em>Science</em> 368 (6490): 489–93.
+</div>
+<div id="ref-lipsitch2003transmission" class="csl-entry" role="listitem">
+<span class="nocase">Lipsitch, Marc, Ted Cohen, Ben Cooper, et
+al.</span> 2003. <span>“Transmission Dynamics and Control of Severe
+Acute Respiratory Syndrome.”</span> <em>Science</em> 300 (5627):
+1966–70.
+</div>
+<div id="ref-liu2022estimating" class="csl-entry" role="listitem">
+Liu, Yanwen, Shi Zhao, Sukhyun Ryu, Jinjun Ran, Junhua Fan, and Daihai
+He. 2022. <span>“Estimating the Incubation Period of SARS-CoV-2 Omicron
+BA. 1 Variant in Comparison with That During the Delta Variant Dominance
+in South Korea.”</span> <em>One Health</em> 15: 100425.
+</div>
+<div id="ref-lloyd2005superspreading" class="csl-entry" role="listitem">
+Lloyd-Smith, James O, Sebastian J Schreiber, P Ekkehard Kopp, and Wayne
+M Getz. 2005. <span>“Superspreading and the Effect of Individual
+Variation on Disease Emergence.”</span> <em>Nature</em> 438 (7066):
+355–59.
+</div>
+<div id="ref-loomba2021measuring" class="csl-entry" role="listitem">
+Loomba, Sahil, Alexandre de Figueiredo, Simon J Piatek, Kristen de
+Graaf, and Heidi J Larson. 2021. <span>“Measuring the Impact of COVID-19
+Vaccine Misinformation on Vaccination Intent in the UK and USA.”</span>
+<em>Nature Human Behaviour</em> 5 (3): 337–48.
+</div>
+<div id="ref-lopez2006global" class="csl-entry" role="listitem">
+<span class="nocase">Lopez, Alan D et al.</span> 2006. <em>Global Burden
+of Disease and Risk Factors</em>.
+</div>
+<div id="ref-lueks2021toward" class="csl-entry" role="listitem">
+Lueks, Wouter, Justus Benzler, Dan Bogdanov, et al. 2021. <span>“Toward
+a Common Performance and Effectiveness Terminology for Digital Proximity
+Tracing Applications.”</span> <em>Frontiers in Digital Health</em> 3:
+677929.
+</div>
+<div id="ref-ma2018quantifying" class="csl-entry" role="listitem">
+Ma, Y, CR Horsburgh, Laura F White, and Helen E Jenkins. 2018.
+<span>“Quantifying TB Transmission: A Systematic Review of Reproduction
+Number and Serial Interval Estimates for Tuberculosis.”</span>
+<em>Epidemiology &amp; Infection</em> 146 (12): 1478–94.
+</div>
+<div id="ref-madewell2022household" class="csl-entry" role="listitem">
+Madewell, Zachary J, Yang Yang, Ira M Longini, M Elizabeth Halloran, and
+Natalie E Dean. 2022. <span>“Household Secondary Attack Rates of
+SARS-CoV-2 by Variant and Vaccination Status: An Updated Systematic
+Review and Meta-Analysis.”</span> <em>JAMA Network Open</em> 5 (4):
+e229317–17.
+</div>
+<div id="ref-mahalingaiah2022design" class="csl-entry" role="listitem">
+<span class="nocase">Mahalingaiah, Shruthi, Victoria Fruh, Erika
+Rodriguez, et al.</span> 2022. <span>“Design and Methods of the Apple
+Women’s Health Study: A Digital Longitudinal Cohort Study.”</span>
+<em>American Journal of Obstetrics and Gynecology</em> 226 (4): 545–e1.
+</div>
+<div id="ref-mahmooda2014framingham" class="csl-entry" role="listitem">
+Mahmooda, Syed S, Daniel Levy, Ramachandran S Vasan, and Thomas J Wang.
+2014. <span>“The Framingham Heart Study and the Epidemiology of
+Cardiovascular Diseases: A Historical Perspective.”</span>
+<em>Lancet</em> 383 (9921): 999–1008.
+</div>
+<div id="ref-mahmud2021megacities" class="csl-entry" role="listitem">
+<span class="nocase">Mahmud, Ayesha S, Md Iqbal Kabir, Kenth
+Engø-Monsen, et al.</span> 2021. <span>“Megacities as Drivers of
+National Outbreaks: The 2017 Chikungunya Outbreak in Dhaka,
+Bangladesh.”</span> <em>PLOS Neglected Tropical Diseases</em> 15 (2):
+e0009106.
+</div>
+<div id="ref-manica2022intrinsic" class="csl-entry" role="listitem">
+<span class="nocase">Manica, Mattia, Alfredo De Bellis, Giorgio
+Guzzetta, et al.</span> 2022. <span>“Intrinsic Generation Time of the
+SARS-CoV-2 Omicron Variant: An Observational Study of Household
+Transmission.”</span> <em>The Lancet Regional Health–Europe</em> 19.
+</div>
+<div id="ref-marquet2006internet" class="csl-entry" role="listitem">
+Marquet, Richard L, Aad IM Bartelds, Sander P Van Noort, et al. 2006.
+<span>“Internet-Based Monitoring of Influenza-Like Illness (ILI) in the
+General Population of the Netherlands During the 2003–2004 Influenza
+Season.”</span> <em>BMC Public Health</em> 6: 1–8.
+</div>
+<div id="ref-marra2020quantifying" class="csl-entry" role="listitem">
+Marra, Caroline, Jacqueline L Chen, Andrea Coravos, and Ariel D Stern.
+2020. <span>“Quantifying the Use of Connected Digital Products in
+Clinical Research.”</span> <em>NPJ Digital Medicine</em> 3 (1): 50.
+</div>
+<div id="ref-marvel2013small" class="csl-entry" role="listitem">
+Marvel, Seth A, Travis Martin, Charles R Doering, David Lusseau, and
+Mark EJ Newman. 2013. <span>“The Small-World Effect Is a Modern
+Phenomenon.”</span> <em>arXiv Preprint arXiv:1310.2636</em>.
+</div>
+<div id="ref-masresha2021impact" class="csl-entry" role="listitem">
+Masresha, Balcha, Richard Luce, Reggis Katsande, et al. 2021. <span>“The
+Impact of the COVID-19 Pandemic on Measles Surveillance in the World
+Health Organisation African Region, 2020.”</span> <em>Pan African
+Medical Journal</em> 39 (1).
+</div>
+<div id="ref-mavragani2018assessing" class="csl-entry" role="listitem">
+Mavragani, Amaryllis, Gabriela Ochoa, and Konstantinos P Tsagarakis.
+2018. <span>“Assessing the Methods, Tools, and Statistical Approaches in
+Google Trends Research: Systematic Review.”</span> <em>Journal of
+Medical Internet Research</em> 20 (11): e270.
+</div>
+<div id="ref-may2006network" class="csl-entry" role="listitem">
+May, Robert M. 2006. <span>“Network Structure and the Biology of
+Populations.”</span> <em>Trends in Ecology &amp; Evolution</em> 21 (7):
+394–99.
+</div>
+<div id="ref-mazidi2021diet" class="csl-entry" role="listitem">
+<span class="nocase">Mazidi, Mohsen, Emily R Leeming, Jordi Merino, et
+al.</span> 2021. <span>“Diet and Lifestyle Behaviour Disruption Related
+to the Pandemic Was Varied and Bidirectional Among US and UK Adults
+Participating in the ZOE COVID Study.”</span> <em>Nature Food</em> 2
+(12): 957–69.
+</div>
+<div id="ref-mcconnell2017feasibility" class="csl-entry" role="listitem">
+<span class="nocase">McConnell, Michael V, Anna Shcherbina, Aleksandra
+Pavlovic, et al.</span> 2017. <span>“Feasibility of Obtaining Measures
+of Lifestyle from a Smartphone App: The MyHeart Counts Cardiovascular
+Health Study.”</span> <em>JAMA Cardiology</em> 2 (1): 67–76.
+</div>
+<div id="ref-mciver2014wikipedia" class="csl-entry" role="listitem">
+McIver, David J, and John S Brownstein. 2014. <span>“Wikipedia Usage
+Estimates Prevalence of Influenza-Like Illness in the United States in
+Near Real-Time.”</span> <em>PLoS Computational Biology</em> 10 (4):
+e1003581.
+</div>
+<div id="ref-mcmanus2019design" class="csl-entry" role="listitem">
+<span class="nocase">McManus, David D, Ludovic Trinquart, Emelia J
+Benjamin, et al.</span> 2019. <span>“Design and Preliminary Findings
+from a New Electronic Cohort Embedded in the Framingham Heart
+Study.”</span> <em>Journal of Medical Internet Research</em> 21 (3):
+e12143.
+</div>
+<div id="ref-mcneil2022landscape" class="csl-entry" role="listitem">
+McNeil, Carrie, Sarah Verlander, Nomita Divi, and Mark Smolinski. 2022.
+<span>“The Landscape of Participatory Surveillance Systems Across the
+One Health Spectrum: Systematic Review.”</span> <em>JMIR Public Health
+and Surveillance</em> 8 (8): e38551.
+</div>
+<div id="ref-meister2022low" class="csl-entry" role="listitem">
+<span class="nocase">Meister, Toni Luise, Marielen Dreismeier, Elena
+Vidal Blanco, et al.</span> 2022. <span>“Low Risk of Severe Acute
+Respiratory Syndrome Coronavirus 2 Transmission by Fomites: A Clinical
+Observational Study in Highly Infectious Coronavirus Disease 2019
+Patients.”</span> <em>The Journal of Infectious Diseases</em> 226 (9):
+1608–15.
+</div>
+<div id="ref-menni2021vaccine" class="csl-entry" role="listitem">
+<span class="nocase">Menni, Cristina, Kerstin Klaser, Anna May, et
+al.</span> 2021. <span>“Vaccine Side-Effects and SARS-CoV-2 Infection
+After Vaccination in Users of the COVID Symptom Study App in the UK: A
+Prospective Observational Study.”</span> <em>The Lancet Infectious
+Diseases</em> 21 (7): 939–49.
+</div>
+<div id="ref-menni2020real" class="csl-entry" role="listitem">
+<span class="nocase">Menni, Cristina, Ana M Valdes, Maxim B Freidin, et
+al.</span> 2020. <span>“Real-Time Tracking of Self-Reported Symptoms to
+Predict Potential COVID-19.”</span> <em>Nature Medicine</em> 26 (7):
+1037–40.
+</div>
+<div id="ref-messerli2012chocolate" class="csl-entry" role="listitem">
+Messerli, Franz H. 2012. <span>“Chocolate Consumption, Cognitive
+Function, and Nobel Laureates.”</span> <em>N Engl J Med</em> 367 (16):
+1562–64.
+</div>
+<div id="ref-mishra2020pre" class="csl-entry" role="listitem">
+<span class="nocase">Mishra, Tejaswini, Meng Wang, Ahmed A Metwally, et
+al.</span> 2020. <span>“Pre-Symptomatic Detection of COVID-19 from
+Smartwatch Data.”</span> <em>Nature Biomedical Engineering</em> 4 (12):
+1208–20.
+</div>
+<div id="ref-mistry2021inferring" class="csl-entry" role="listitem">
+<span class="nocase">Mistry, Dina, Maria Litvinova, Ana Pastore y
+Piontti, et al.</span> 2021. <span>“Inferring High-Resolution Human
+Mixing Patterns for Disease Modeling.”</span> <em>Nature
+Communications</em> 12 (1): 323.
+</div>
+<div id="ref-mitratza2022performance" class="csl-entry" role="listitem">
+<span class="nocase">Mitratza, Marianna, Brianna Mae Goodale, Aizhan
+Shagadatova, et al.</span> 2022. <span>“The Performance of Wearable
+Sensors in the Detection of SARS-CoV-2 Infection: A Systematic
+Review.”</span> <em>The Lancet Digital Health</em> 4 (5): e370–83.
+</div>
+<div id="ref-mohanty2016using" class="csl-entry" role="listitem">
+Mohanty, Sharada P, David P Hughes, and Marcel Salathé. 2016.
+<span>“Using Deep Learning for Image-Based Plant Disease
+Detection.”</span> <em>Frontiers in Plant Science</em> 7: 1419.
+</div>
+<div id="ref-mohanty2022food" class="csl-entry" role="listitem">
+Mohanty, Sharada Prasanna, Gaurav Singhal, Eric Antoine Scuccimarra, et
+al. 2022. <span>“The Food Recognition Benchmark: Using Deep Learning to
+Recognize Food in Images.”</span> <em>Frontiers in Nutrition</em> 9.
+</div>
+<div id="ref-moore2010viruses" class="csl-entry" role="listitem">
+Moore, Patrick S, and Yuan Chang. 2010. <span>“Why Do Viruses Cause
+Cancer? Highlights of the First Century of Human Tumour
+Virology.”</span> <em>Nature Reviews Cancer</em> 10 (12): 878–89.
+</div>
+<div id="ref-mossong2008social" class="csl-entry" role="listitem">
+<span class="nocase">Mossong, Joël, Niel Hens, Mark Jit, et al.</span>
+2008. <span>“Social Contacts and Mixing Patterns Relevant to the Spread
+of Infectious Diseases.”</span> <em>PLoS Medicine</em> 5 (3): e74.
+</div>
+<div id="ref-muller2020addressing" class="csl-entry" role="listitem">
+Müller, Martin, and Marcel Salathé. 2020. <span>“Addressing Machine
+Learning Concept Drift Reveals Declining Vaccine Sentiment During the
+COVID-19 Pandemic.”</span> <em>arXiv Preprint arXiv:2012.02197</em>.
+</div>
+<div id="ref-muller2020covid" class="csl-entry" role="listitem">
+Müller, Martin, Marcel Salathé, and Per E Kummervold. 2020.
+<span>“Covid-Twitter-Bert: A Natural Language Processing Model to
+Analyse Covid-19 Content on Twitter.”</span> <em>arXiv Preprint
+arXiv:2005.07503</em>.
+</div>
+<div id="ref-murray1994global" class="csl-entry" role="listitem">
+Murray, CJ, and Alan D Lopez. 1994. <span>“Global and Regional
+Cause-of-Death Patterns in 1990.”</span> <em>Bulletin of the World
+Health Organization</em> 72 (3): 447.
+</div>
+<div id="ref-murray2017infectious" class="csl-entry" role="listitem">
+Murray, Jillian, and Adam L Cohen. 2017. <span>“Infectious Disease
+Surveillance.”</span> <em>International Encyclopedia of Public
+Health</em>, 222.
+</div>
+<div id="ref-neitzel2022toward" class="csl-entry" role="listitem">
+Neitzel, Richard L, Lauren Smith, Linyan Wang, et al. 2022.
+<span>“Toward a Better Understanding of Nonoccupational Sound Exposures
+and Associated Health Impacts: Methods of the Apple Hearing
+Study.”</span> <em>The Journal of the Acoustical Society of America</em>
+151 (3): 1476–89.
+</div>
+<div id="ref-nguyen2020risk" class="csl-entry" role="listitem">
+<span class="nocase">Nguyen, Long H, David A Drew, Mark S Graham, et
+al.</span> 2020. <span>“Risk of COVID-19 Among Front-Line Health-Care
+Workers and the General Community: A Prospective Cohort Study.”</span>
+<em>The Lancet Public Health</em> 5 (9): e475–83.
+</div>
+<div id="ref-niessen2018tackling" class="csl-entry" role="listitem">
+Niessen, Louis W, Diwakar Mohan, Jonathan K Akuoku, et al. 2018.
+<span>“Tackling Socioeconomic Inequalities and Non-Communicable Diseases
+in Low-Income and Middle-Income Countries Under the Sustainable
+Development Agenda.”</span> <em>The Lancet</em> 391 (10134): 2036–46.
+</div>
+<div id="ref-nohr2018investigate" class="csl-entry" role="listitem">
+Nohr, Ellen A, and Zeyan Liew. 2018. <span>“How to Investigate and
+Adjust for Selection Bias in Cohort Studies.”</span> <em>Acta
+Obstetricia Et Gynecologica Scandinavica</em> 97 (4): 407–16.
+</div>
+<div id="ref-van2015ten" class="csl-entry" role="listitem">
+Noort, Sander P van, Claudia T Codeco, Carl E Koppeschaar, Marc Van
+Ranst, Daniela Paolotti, and M Gabriela M Gomes. 2015. <span>“Ten-Year
+Performance of Influenzanet: ILI Time Series, Risks, Vaccine Effects,
+and Care-Seeking Behaviour.”</span> <em>Epidemics</em> 13: 28–36.
+</div>
+<div id="ref-van2007gripenet" class="csl-entry" role="listitem">
+Noort, Sander P van, M Muehlen, H Rebelo De Andrade, C Koppeschaar, JM
+Lima Lourenço, and M GM Gomes. 2007. <span>“Gripenet: An Internet-Based
+System to Monitor Influenza-Like Illness Uniformly Across
+Europe.”</span> <em>Eurosurveillance</em> 12 (7): 5–6.
+</div>
+<div id="ref-obadia2012r0" class="csl-entry" role="listitem">
+Obadia, Thomas, Romana Haneef, and Pierre-Yves Boëlle. 2012. <span>“The
+R0 Package: A Toolbox to Estimate Reproduction Numbers for Epidemic
+Outbreaks.”</span> <em>BMC Medical Informatics and Decision Making</em>
+12 (1): 1–9.
+</div>
+<div id="ref-oliver2020mobile" class="csl-entry" role="listitem">
+<span class="nocase">Oliver, Nuria, Bruno Lepri, Harald Sterly, et
+al.</span> 2020. <span>“Mobile Phone Data for Informing Public Health
+Actions Across the COVID-19 Pandemic Life Cycle.”</span> In <em>Science
+Advances</em>, No. 23, vol. 6. American Association for the Advancement
+of Science.
+</div>
+<div id="ref-olson2013reassessing" class="csl-entry" role="listitem">
+Olson, Donald R, Kevin J Konty, Marc Paladini, Cecile Viboud, and Lone
+Simonsen. 2013. <span>“Reassessing Google Flu Trends Data for Detection
+of Seasonal and Pandemic Influenza: A Comparative Epidemiological Study
+at Three Geographic Scales.”</span> <em>PLoS Computational Biology</em>
+9 (10): e1003256.
+</div>
+<div id="ref-olteanu2019social" class="csl-entry" role="listitem">
+Olteanu, Alexandra, Carlos Castillo, Fernando Diaz, and Emre Kıcıman.
+2019. <span>“Social Data: Biases, Methodological Pitfalls, and Ethical
+Boundaries.”</span> <em>Frontiers in Big Data</em> 2: 13.
+</div>
+<div id="ref-omberg2022remote" class="csl-entry" role="listitem">
+<span class="nocase">Omberg, Larsson, Elias Chaibub Neto, Thanneer M
+Perumal, et al.</span> 2022. <span>“Remote Smartphone Monitoring of
+Parkinson’s Disease and Individual Response to Therapy.”</span>
+<em>Nature Biotechnology</em> 40 (4): 480–87.
+</div>
+<div id="ref-onnela2021opportunities" class="csl-entry" role="listitem">
+Onnela, Jukka-Pekka. 2021. <span>“Opportunities and Challenges in the
+Collection and Analysis of Digital Phenotyping Data.”</span>
+<em>Neuropsychopharmacology</em> 46 (1): 45–54.
+</div>
+<div id="ref-openai2023classifier" class="csl-entry" role="listitem">
+OpenAI. 2023. <em>New AI Classifier for Indicating AI-Written Text</em>.
+<a href="https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/" class="uri">Https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/</a>.
+</div>
+<div id="ref-orri2014web" class="csl-entry" role="listitem">
+Orri, Miguel, Craig H Lipset, Bradly P Jacobs, Anthony J Costello, and
+Steven R Cummings. 2014. <span>“Web-Based Trial to Evaluate the Efficacy
+and Safety of Tolterodine ER 4 Mg in Participants with Overactive
+Bladder: REMOTE Trial.”</span> <em>Contemporary Clinical Trials</em> 38
+(2): 190–97.
+</div>
+<div id="ref-palmer2017citizen" class="csl-entry" role="listitem">
+Palmer, John RB, Aitana Oltra, Francisco Collantes, et al. 2017.
+<span>“Citizen Science Provides a Reliable and Scalable Tool to Track
+Disease-Carrying Mosquitoes.”</span> <em>Nature Communications</em> 8
+(1): 916.
+</div>
+<div id="ref-pandit2022smartphone" class="csl-entry" role="listitem">
+Pandit, Jay A, Jennifer M Radin, Giorgio Quer, and Eric J Topol. 2022.
+<span>“Smartphone Apps in the COVID-19 Pandemic.”</span> <em>Nature
+Biotechnology</em> 40 (7): 1013–22.
+</div>
+<div id="ref-paolotti2014web" class="csl-entry" role="listitem">
+<span class="nocase">Paolotti, Daniela, Annasara Carnahan, Vittoria
+Colizza, et al.</span> 2014. <span>“Web-Based Participatory Surveillance
+of Infectious Diseases: The Influenzanet Participatory Surveillance
+Experience.”</span> <em>Clinical Microbiology and Infection</em> 20 (1):
+17–21.
+</div>
+<div id="ref-pataki2021deep" class="csl-entry" role="listitem">
+Pataki, Balint Armin, Joan Garriga, Roger Eritja, John RB Palmer,
+Frederic Bartumeus, and Istvan Csabai. 2021. <span>“Deep Learning
+Identification for Citizen Science Surveillance of Tiger
+Mosquitoes.”</span> <em>Scientific Reports</em> 11 (1): 4718.
+</div>
+<div id="ref-paul2014discovering" class="csl-entry" role="listitem">
+Paul, Michael J, and Mark Dredze. 2014. <span>“Discovering Health Topics
+in Social Media Using Topic Models.”</span> <em>PloS One</em> 9 (8):
+e103408.
+</div>
+<div id="ref-paul2011you" class="csl-entry" role="listitem">
+Paul, Michael, and Mark Dredze. 2011. <span>“You Are What You Tweet:
+Analyzing Twitter for Public Health.”</span> <em>Proceedings of the
+International AAAI Conference on Web and Social Media</em> 5: 265–72.
+</div>
+<div id="ref-pei2020differential" class="csl-entry" role="listitem">
+Pei, Sen, Sasikiran Kandula, and Jeffrey Shaman. 2020.
+<span>“Differential Effects of Intervention Timing on COVID-19 Spread in
+the United States.”</span> <em>Science Advances</em> 6 (49): eabd6370.
+</div>
+<div id="ref-pepe2020covid" class="csl-entry" role="listitem">
+Pepe, Emanuele, Paolo Bajardi, Laetitia Gauvin, et al. 2020.
+<span>“COVID-19 Outbreak Response, a Dataset to Assess Mobility Changes
+in Italy Following National Lockdown.”</span> <em>Scientific Data</em> 7
+(1): 230.
+</div>
+<div id="ref-perez2019large" class="csl-entry" role="listitem">
+<span class="nocase">Perez, Marco V, Kenneth W Mahaffey, Haley Hedlin,
+et al.</span> 2019. <span>“Large-Scale Assessment of a Smartwatch to
+Identify Atrial Fibrillation.”</span> <em>New England Journal of
+Medicine</em> 381 (20): 1909–17.
+</div>
+<div id="ref-perkins2006inconsistency" class="csl-entry" role="listitem">
+Perkins, Neil J, and Enrique F Schisterman. 2006. <span>“The
+Inconsistency of <span>‘Optimal’</span> Cutpoints Obtained Using Two
+Criteria Based on the Receiver Operating Characteristic Curve.”</span>
+<em>American Journal of Epidemiology</em> 163 (7): 670–75.
+</div>
+<div id="ref-perrotta2017participatory" class="csl-entry" role="listitem">
+Perrotta, Daniela, Antonino Bella, Caterina Rizzo, and Daniela Paolotti.
+2017. <span>“Participatory Online Surveillance as a Supplementary Tool
+to Sentinel Doctors for Influenza-Like Illness Surveillance in
+Italy.”</span> <em>PloS One</em> 12 (1): e0169801.
+</div>
+<div id="ref-perrotta2017using" class="csl-entry" role="listitem">
+Perrotta, Daniela, Michele Tizzoni, and Daniela Paolotti. 2017.
+<span>“Using Participatory Web-Based Surveillance Data to Improve
+Seasonal Influenza Forecasting in Italy.”</span> <em>Proceedings of the
+26th International Conference on World Wide Web</em>, 303–10.
+</div>
+<div id="ref-pierson2021daily" class="csl-entry" role="listitem">
+Pierson, Emma, Tim Althoff, Daniel Thomas, Paula Hillard, and Jure
+Leskovec. 2021. <span>“Daily, Weekly, Seasonal and Menstrual Cycles in
+Women’s Mood, Behaviour and Vital Signs.”</span> <em>Nature Human
+Behaviour</em> 5 (6): 716–25.
+</div>
+<div id="ref-pittet2006evidence" class="csl-entry" role="listitem">
+<span class="nocase">Pittet, Didier, Benedetta Allegranzi, Hugo Sax, et
+al.</span> 2006. <span>“Evidence-Based Model for Hand Transmission
+During Patient Care and the Role of Improved Practices.”</span> <em>The
+Lancet Infectious Diseases</em> 6 (10): 641–52.
+</div>
+<div id="ref-polack2020safety" class="csl-entry" role="listitem">
+<span class="nocase">Polack, Fernando P, Stephen J Thomas, Nicholas
+Kitchin, et al.</span> 2020. <span>“Safety and Efficacy of the BNT162b2
+mRNA Covid-19 Vaccine.”</span> <em>New England Journal of Medicine</em>
+383 (27): 2603–15.
+</div>
+<div id="ref-polgreen2008using" class="csl-entry" role="listitem">
+Polgreen, Philip M, Yiling Chen, David M Pennock, Forrest D Nelson, and
+Robert A Weinstein. 2008. <span>“Using Internet Searches for Influenza
+Surveillance.”</span> <em>Clinical Infectious Diseases</em> 47 (11):
+1443–48.
+</div>
+<div id="ref-pratap2020indicators" class="csl-entry" role="listitem">
+<span class="nocase">Pratap, Abhishek, Elias Chaibub Neto, Phil Snyder,
+et al.</span> 2020. <span>“Indicators of Retention in Remote Digital
+Health Studies: A Cross-Study Evaluation of 100,000
+Participants.”</span> <em>NPJ Digital Medicine</em> 3 (1): 21.
+</div>
+<div id="ref-quer2021wearable" class="csl-entry" role="listitem">
+Quer, Giorgio, Jennifer M Radin, Matteo Gadaleta, et al. 2021.
+<span>“Wearable Sensor Data and Self-Reported Symptoms for COVID-19
+Detection.”</span> <em>Nature Medicine</em> 27 (1): 73–77.
+</div>
+<div id="ref-radford2018improving" class="csl-entry" role="listitem">
+<span class="nocase">Radford, Alec, Karthik Narasimhan, Tim Salimans,
+Ilya Sutskever, et al.</span> 2018. <em>Improving Language Understanding
+by Generative Pre-Training</em>.
+</div>
+<div id="ref-radin2022sensor" class="csl-entry" role="listitem">
+<span class="nocase">Radin, Jennifer M, Giorgio Quer, Jay A Pandit, et
+al.</span> 2022. <span>“Sensor-Based Surveillance for Digitising
+Real-Time COVID-19 Tracking in the USA (DETECT): A Multivariable,
+Population-Based, Modelling Study.”</span> <em>The Lancet Digital
+Health</em> 4 (11): e777–86.
+</div>
+<div id="ref-radin2020harnessing" class="csl-entry" role="listitem">
+Radin, Jennifer M, Nathan E Wineinger, Eric J Topol, and Steven R
+Steinhubl. 2020. <span>“Harnessing Wearable Device Data to Improve
+State-Level Real-Time Surveillance of Influenza-Like Illness in the USA:
+A Population-Based Study.”</span> <em>The Lancet Digital Health</em> 2
+(2): e85–93.
+</div>
+<div id="ref-robins2001data" class="csl-entry" role="listitem">
+Robins, James M. 2001. <span>“Data, Design, and Background Knowledge in
+Etiologic Inference.”</span> <em>Epidemiology</em>, 313–20.
+</div>
+<div id="ref-robinson2018einstein" class="csl-entry" role="listitem">
+Robinson, Andrew. 2018. <span>“Einstein Said That–Didn’t He?’”</span>
+<em>Nature</em> 557 (7703): 30–30.
+</div>
+<div id="ref-rocha2021fomites" class="csl-entry" role="listitem">
+Rocha, Ana Luı́za Silva, Josilene Ramos Pinheiro, Thamilin Costa
+Nakamura, et al. 2021. <span>“Fomites and the Environment Did Not Have
+an Important Role in COVID-19 Transmission in a Brazilian Mid-Sized
+City.”</span> <em>Scientific Reports</em> 11 (1): 15960.
+</div>
+<div id="ref-rodriguez2021population" class="csl-entry" role="listitem">
+<span class="nocase">Rodrı́guez, Pablo, Santiago Graña, Eva Elisa
+Alvarez-León, et al.</span> 2021. <span>“A Population-Based Controlled
+Experiment Assessing the Epidemiological Impact of Digital Contact
+Tracing.”</span> <em>Nature Communications</em> 12 (1): 587.
+</div>
+<div id="ref-romero2012heterogeneity" class="csl-entry" role="listitem">
+Romero-Severson, Ethan O, Shah Jamal Alam, Erik M Volz, and James S
+Koopman. 2012. <span>“Heterogeneity in Number and Type of Sexual
+Contacts in a Gay Urban Cohort.”</span> <em>Statistical Communications
+in Infectious Diseases</em> 4 (1).
+</div>
+<div id="ref-ross1916application" class="csl-entry" role="listitem">
+Ross, Ronald. 1916. <span>“An Application of the Theory of Probabilities
+to the Study of a Priori Pathometry.—Part i.”</span> <em>Proceedings of
+the Royal Society of London. Series A, Containing Papers of a
+Mathematical and Physical Character</em> 92 (638): 204–30.
+</div>
+<div id="ref-ross1917application" class="csl-entry" role="listitem">
+Ross, Ronald, and Hilda P Hudson. 1917. <span>“An Application of the
+Theory of Probabilities to the Study of a Priori Pathometry.—Part
+Iii.”</span> <em>Proceedings of the Royal Society of London. Series A,
+Containing Papers of a Mathematical and Physical Character</em> 93
+(650): 225–40.
+</div>
+<div id="ref-safer2001pemoline" class="csl-entry" role="listitem">
+Safer, Daniel J, Julie Magno Zito, and James F Gardner. 2001.
+<span>“Pemoline Hepatotoxicity and Postmarketing Surveillance.”</span>
+<em>Journal of the American Academy of Child &amp; Adolescent
+Psychiatry</em> 40 (6): 622–29.
+</div>
+<div id="ref-salathe2018digital" class="csl-entry" role="listitem">
+Salathé, Marcel. 2018. <span>“Digital Epidemiology: What Is It, and
+Where Is It Going?”</span> <em>Life Sciences, Society and Policy</em> 14
+(1): 1.
+</div>
+<div id="ref-salathe2023covid" class="csl-entry" role="listitem">
+Salathé, Marcel. 2023. <span>“COVID-19 Digital Contact Tracing
+Worked—Heed the Lessons for Future Pandemics.”</span> <em>Nature</em>
+619 (7968): 31–33.
+</div>
+<div id="ref-salathe2020early" class="csl-entry" role="listitem">
+<span class="nocase">Salathé, Marcel, Christian L. Althaus, Nanina
+Anderegg, et al.</span> 2020a. <span>“Early Evidence of Effectiveness of
+Digital Contact Tracing for SARS-CoV-2 in Switzerland.”</span> <em>Swiss
+Medical Weekly</em> 150 (5153): w20457. <a href="https://doi.org/10.4414/smw.2020.20457">https://doi.org/10.4414/smw.2020.20457</a>.
+</div>
+<div id="ref-salathe2020covid" class="csl-entry" role="listitem">
+<span class="nocase">Salathé, Marcel, Christian L Althaus, Richard
+Neher, et al.</span> 2020b. <span>“COVID-19 Epidemic in Switzerland: On
+the Importance of Testing, Contact Tracing and Isolation.”</span>
+<em>Swiss Medical Weekly</em> 150 (1112): w20225–25.
+</div>
+<div id="ref-salathe2011assessing" class="csl-entry" role="listitem">
+Salathé, Marcel, and Shashank Khandelwal. 2011. <span>“Assessing
+Vaccination Sentiments with Online Social Media: Implications for
+Infectious Disease Dynamics and Control.”</span> <em>PLoS Computational
+Biology</em> 7 (10): e1002199.
+</div>
+<div id="ref-salathe2013dynamics" class="csl-entry" role="listitem">
+Salathé, Marcel, Duy Q Vu, Shashank Khandelwal, and David R Hunter.
+2013. <span>“The Dynamics of Health Behavior Sentiments on a Large
+Online Social Network.”</span> <em>EPJ Data Science</em> 2: 1–12.
+</div>
+<div id="ref-salganik2019bit" class="csl-entry" role="listitem">
+Salganik, Matthew J. 2019. <em>Bit by Bit: Social Research in the
+Digital Age</em>. Princeton University Press.
+</div>
+<div id="ref-santillana2015combining" class="csl-entry" role="listitem">
+Santillana, Mauricio, André T Nguyen, Mark Dredze, Michael J Paul,
+Elaine O Nsoesie, and John S Brownstein. 2015. <span>“Combining Search,
+Social Media, and Traditional Data Sources to Improve Influenza
+Surveillance.”</span> <em>PLoS Computational Biology</em> 11 (10):
+e1004513.
+</div>
+<div id="ref-savitz2022can" class="csl-entry" role="listitem">
+Savitz, David A, and Gregory A Wellenius. 2022. <span>“Can
+Cross-Sectional Studies Contribute to Causal Inference? It
+Depends.”</span> <em>American Journal of Epidemiology</em>.
+</div>
+<div id="ref-schiavo2020vaccine" class="csl-entry" role="listitem">
+Schiavo, Renata. 2020. <span>“Vaccine Communication in the Age of
+COVID-19: Getting Ready for an Information War.”</span> In <em>Journal
+of Communication in Healthcare</em>, No. 2, vol. 13. Taylor &amp;
+Francis.
+</div>
+<div id="ref-shakeri2021digital" class="csl-entry" role="listitem">
+Shakeri Hossein Abad, Zahra, Adrienne Kline, Madeena Sultana, et al.
+2021. <span>“Digital Public Health Surveillance: A Systematic Scoping
+Review.”</span> <em>NPJ Digital Medicine</em> 4 (1): 41.
+</div>
+<div id="ref-shao2018spread" class="csl-entry" role="listitem">
+Shao, Chengcheng, Giovanni Luca Ciampaglia, Onur Varol, Kai-Cheng Yang,
+Alessandro Flammini, and Filippo Menczer. 2018. <span>“The Spread of
+Low-Credibility Content by Social Bots.”</span> <em>Nature
+Communications</em> 9 (1): 1–9.
+</div>
+<div id="ref-shiffman2008ecological" class="csl-entry" role="listitem">
+Shiffman, Saul, Arthur A Stone, and Michael R Hufford. 2008.
+<span>“Ecological Momentary Assessment.”</span> <em>Annu. Rev. Clin.
+Psychol.</em> 4: 1–32.
+</div>
+<div id="ref-signorini2011use" class="csl-entry" role="listitem">
+Signorini, Alessio, Alberto Maria Segre, and Philip M Polgreen. 2011.
+<span>“The Use of Twitter to Track Levels of Disease Activity and Public
+Concern in the US During the Influenza a H1N1 Pandemic.”</span> <em>PloS
+One</em> 6 (5): e19467.
+</div>
+<div id="ref-simonsen1998pandemic" class="csl-entry" role="listitem">
+Simonsen, Lone, Matthew J Clarke, Lawrence B Schonberger, Nancy H Arden,
+Nancy J Cox, and Keiji Fukuda. 1998. <span>“Pandemic Versus Epidemic
+Influenza Mortality: A Pattern of Changing Age Distribution.”</span>
+<em>Journal of Infectious Diseases</em> 178 (1): 53–60.
+</div>
+<div id="ref-skelton2020electronic" class="csl-entry" role="listitem">
+Skelton, Emily, Nicholas Drey, Mary Rutherford, Susan Ayers, and
+Christina Malamateniou. 2020. <span>“Electronic Consenting for
+Conducting Research Remotely: A Review of Current Practice and Key
+Recommendations for Using e-Consenting.”</span> <em>International
+Journal of Medical Informatics</em> 143: 104271.
+</div>
+<div id="ref-van2021approaches" class="csl-entry" role="listitem">
+Smeden, Maarten van, Bas BL Penning de Vries, Linda Nab, and Rolf HH
+Groenwold. 2021. <span>“Approaches to Addressing Missing Values,
+Measurement Error, and Confounding in Epidemiologic Studies.”</span>
+<em>Journal of Clinical Epidemiology</em> 131: 89–100.
+</div>
+<div id="ref-smieszek2019assessing" class="csl-entry" role="listitem">
+Smieszek, Timo, Gianrocco Lazzari, and Marcel Salathé. 2019.
+<span>“Assessing the Dynamics and Control of Droplet-and
+Aerosol-Transmitted Influenza Using an Indoor Positioning
+System.”</span> <em>Scientific Reports</em> 9 (1): 2185.
+</div>
+<div id="ref-smith2007revisiting" class="csl-entry" role="listitem">
+Smith, David L, F Ellis McKenzie, Robert W Snow, and Simon I Hay. 2007.
+<span>“Revisiting the Basic Reproductive Number for Malaria and Its
+Implications for Malaria Control.”</span> <em>PLoS Biology</em> 5 (3):
+e42.
+</div>
+<div id="ref-smith2003parachute" class="csl-entry" role="listitem">
+Smith, Gordon CS, and Jill P Pell. 2003. <span>“Parachute Use to Prevent
+Death and Major Trauma Related to Gravitational Challenge: Systematic
+Review of Randomised Controlled Trials.”</span> <em>Bmj</em> 327 (7429):
+1459–61.
+</div>
+<div id="ref-smolinski2015flu" class="csl-entry" role="listitem">
+Smolinski, Mark S, Adam W Crawley, Kristin Baltrusaitis, et al. 2015.
+<span>“Flu Near You: Crowdsourced Symptom Reporting Spanning 2 Influenza
+Seasons.”</span> <em>American Journal of Public Health</em> 105 (10):
+2124–30.
+</div>
+<div id="ref-sorensen2022variation" class="csl-entry" role="listitem">
+<span class="nocase">Sorensen, Reed JD, Ryan M Barber, David M Pigott,
+et al.</span> 2022. <span>“Variation in the COVID-19 Infection-Fatality
+Ratio by Age, Time, and Geography During the Pre-Vaccine Era: A
+Systematic Analysis.”</span> <em>Lancet</em> 399 (10334): 1469–88.
+</div>
+<div id="ref-souty2016improving" class="csl-entry" role="listitem">
+Souty, Cécile, and Pierre-Yves Boëlle. 2016. <span>“Improving Incidence
+Estimation in Practice-Based Sentinel Surveillance Networks Using
+Spatial Variation in General Practitioner Density.”</span> <em>BMC
+Medical Research Methodology</em> 16 (1): 1–8.
+</div>
+<div id="ref-starke2021isolated" class="csl-entry" role="listitem">
+Starke, Karla Romero, David Reissig, Gabriela Petereit-Haack, Stefanie
+Schmauder, Albert Nienhaus, and Andreas Seidler. 2021. <span>“The
+Isolated Effect of Age on the Risk of COVID-19 Severe Outcomes: A
+Systematic Review with Meta-Analysis.”</span> <em>BMJ Global Health</em>
+6 (12): e006434.
+</div>
+<div id="ref-stein2017routes" class="csl-entry" role="listitem">
+Stein, RA, and M Chirilã. 2017. <span>“Routes of Transmission in the
+Food Chain.”</span> In <em>Foodborne Diseases</em>. Elsevier.
+</div>
+<div id="ref-stolerman2023using" class="csl-entry" role="listitem">
+Stolerman, Lucas M, Leonardo Clemente, Canelle Poirier, et al. 2023.
+<span>“Using Digital Traces to Build Prospective and Real-Time
+County-Level Early Warning Systems to Anticipate COVID-19 Outbreaks in
+the United States.”</span> <em>Science Advances</em> 9 (3): eabq0199.
+</div>
+<div id="ref-stringhini2020seroprevalence" class="csl-entry" role="listitem">
+<span class="nocase">Stringhini, Silvia, Ania Wisniak, Giovanni
+Piumatti, et al.</span> 2020. <span>“Seroprevalence of Anti-SARS-CoV-2
+IgG Antibodies in Geneva, Switzerland (SEROCoV-POP): A Population-Based
+Study.”</span> <em>The Lancet</em> 396 (10247): 313–19.
+</div>
+<div id="ref-sudre2021attributes" class="csl-entry" role="listitem">
+<span class="nocase">Sudre, Carole H, Benjamin Murray, Thomas Varsavsky,
+et al.</span> 2021. <span>“Attributes and Predictors of Long
+COVID.”</span> <em>Nature Medicine</em> 27 (4): 626–31.
+</div>
+<div id="ref-sudre2020attributes" class="csl-entry" role="listitem">
+<span class="nocase">Sudre, CH, B Murray, T Varsavsky, et al.</span>
+2020. <span>“Attributes and Predictors of Long-COVID: Analysis of COVID
+Cases and Their Symptoms Collected by the Covid Symptoms Study App.
+medRxiv.”</span> <em>medRxiv</em>.
+</div>
+<div id="ref-sun2020early" class="csl-entry" role="listitem">
+Sun, Kaiyuan, Jenny Chen, and Cécile Viboud. 2020. <span>“Early
+Epidemiological Analysis of the Coronavirus Disease 2019 Outbreak Based
+on Crowdsourced Data: A Population-Level Observational Study.”</span>
+<em>The Lancet Digital Health</em> 2 (4): e201–8.
+</div>
+<div id="ref-symul2019assessment" class="csl-entry" role="listitem">
+Symul, Laura, Katarzyna Wac, Paula Hillard, and Marcel Salathé. 2019.
+<span>“Assessment of Menstrual Health Status and Evolution Through
+Mobile Apps for Fertility Awareness.”</span> <em>NPJ Digital
+Medicine</em> 2 (1): 64.
+</div>
+<div id="ref-tan2023infectiousness" class="csl-entry" role="listitem">
+Tan, Sophia T, Ada T Kwan, Isabel Rodrı́guez-Barraquer, et al. 2023.
+<span>“Infectiousness of SARS-CoV-2 Breakthrough Infections and
+Reinfections During the Omicron Wave.”</span> <em>Nature Medicine</em>,
+1–8.
+</div>
+<div id="ref-tarin2022clinical" class="csl-entry" role="listitem">
+<span class="nocase">Tarı́n-Vicente, Eloy José, Andrea Alemany, Manuel
+Agud-Dios, et al.</span> 2022. <span>“Clinical Presentation and
+Virological Assessment of Confirmed Human Monkeypox Virus Cases in
+Spain: A Prospective Observational Cohort Study.”</span> <em>The
+Lancet</em> 400 (10353): 661–69.
+</div>
+<div id="ref-ten2018contributions" class="csl-entry" role="listitem">
+<span class="nocase">Ten Bosch, Quirine A, Hannah E Clapham, Louis
+Lambrechts, et al.</span> 2018. <span>“Contributions from the Silent
+Majority Dominate Dengue Virus Transmission.”</span> <em>PLoS
+Pathogens</em> 14 (5): e1006965.
+</div>
+<div id="ref-tian2020investigation" class="csl-entry" role="listitem">
+<span class="nocase">Tian, Huaiyu, Yonghong Liu, Yidan Li, et al.</span>
+2020. <span>“An Investigation of Transmission Control Measures During
+the First 50 Days of the COVID-19 Epidemic in China.”</span>
+<em>Science</em> 368 (6491): 638–42.
+</div>
+<div id="ref-tognotti2013lessons" class="csl-entry" role="listitem">
+Tognotti, Eugenia. 2013. <span>“Lessons from the History of Quarantine,
+from Plague to Influenza a.”</span> <em>Emerging Infectious
+Diseases</em> 19 (2): 254.
+</div>
+<div id="ref-topol2004failing" class="csl-entry" role="listitem">
+Topol, Eric J. 2004. <span>“Failing the Public Health—Rofecoxib, Merck,
+and the FDA.”</span> <em>New England Journal of Medicine</em> 351 (17):
+1707–9.
+</div>
+<div id="ref-travers1977experimental" class="csl-entry" role="listitem">
+Travers, Jeffrey, and Stanley Milgram. 1977. <span>“An Experimental
+Study of the Small World Problem.”</span> In <em>Social Networks</em>.
+Elsevier.
+</div>
+<div id="ref-troncoso2022deploying" class="csl-entry" role="listitem">
+<span class="nocase">Troncoso, Carmela, Dan Bogdanov, Edouard Bugnion,
+et al.</span> 2022. <span>“Deploying Decentralized, Privacy-Preserving
+Proximity Tracing.”</span> <em>Communications of the ACM</em> 65 (9):
+48–57.
+</div>
+<div id="ref-troncoso2020decentralized" class="csl-entry" role="listitem">
+<span class="nocase">Troncoso, Carmela, Mathias Payer, Jean-Pierre
+Hubaux, et al.</span> 2020. <span>“Decentralized Privacy-Preserving
+Proximity Tracing.”</span> <em>arXiv Preprint arXiv:2005.12273</em>.
+</div>
+<div id="ref-tsang2020effect" class="csl-entry" role="listitem">
+Tsang, Tim K, Peng Wu, Yun Lin, Eric HY Lau, Gabriel M Leung, and
+Benjamin J Cowling. 2020. <span>“Effect of Changing Case Definitions for
+COVID-19 on the Epidemic Curve and Transmission Parameters in Mainland
+China: A Modelling Study.”</span> <em>The Lancet Public Health</em> 5
+(5): e289–96.
+</div>
+<div id="ref-turvey2010innate" class="csl-entry" role="listitem">
+Turvey, Stuart E, and David H Broide. 2010. <span>“Innate
+Immunity.”</span> <em>Journal of Allergy and Clinical Immunology</em>
+125 (2): S24–32.
+</div>
+<div id="ref-unger2019systematic" class="csl-entry" role="listitem">
+Unger, Joseph M, Riha Vaidya, Dawn L Hershman, Lori M Minasian, and Mark
+E Fleury. 2019. <span>“Systematic Review and Meta-Analysis of the
+Magnitude of Structural, Clinical, and Physician and Patient Barriers to
+Cancer Clinical Trial Participation.”</span> <em>JNCI: Journal of the
+National Cancer Institute</em> 111 (3): 245–55.
+</div>
+<div id="ref-vaswani2017attention" class="csl-entry" role="listitem">
+Vaswani, Ashish, Noam Shazeer, Niki Parmar, et al. 2017.
+<span>“Attention Is All You Need.”</span> <em>Advances in Neural
+Information Processing Systems</em> 30.
+</div>
+<div id="ref-viboud2006synchrony" class="csl-entry" role="listitem">
+Viboud, Cécile, Ottar N Bjørnstad, David L Smith, Lone Simonsen, Mark A
+Miller, and Bryan T Grenfell. 2006. <span>“Synchrony, Waves, and Spatial
+Hierarchies in the Spread of Influenza.”</span> <em>Science</em> 312
+(5772): 447–51.
+</div>
+<div id="ref-vos2020global" class="csl-entry" role="listitem">
+<span class="nocase">Vos, Theo, Stephen S Lim, Cristiana Abbafati, et
+al.</span> 2020. <span>“Global Burden of 369 Diseases and Injuries in
+204 Countries and Territories, 1990–2019: A Systematic Analysis for the
+Global Burden of Disease Study 2019.”</span> <em>The Lancet</em> 396
+(10258): 1204–22.
+</div>
+<div id="ref-vosoughi2018spread" class="csl-entry" role="listitem">
+Vosoughi, Soroush, Deb Roy, and Sinan Aral. 2018. <span>“The Spread of
+True and False News Online.”</span> <em>Science</em> 359 (6380):
+1146–51.
+</div>
+<div id="ref-voysey2021safety" class="csl-entry" role="listitem">
+<span class="nocase">Voysey, Merryn, Sue Ann Costa Clemens, Shabir A
+Madhi, et al.</span> 2021. <span>“Safety and Efficacy of the ChAdOx1
+nCoV-19 Vaccine (AZD1222) Against SARS-CoV-2: An Interim Analysis of
+Four Randomised Controlled Trials in Brazil, South Africa, and the
+UK.”</span> <em>The Lancet</em> 397 (10269): 99–111.
+</div>
+<div id="ref-wang2021airborne" class="csl-entry" role="listitem">
+Wang, Chia C, Kimberly A Prather, Josué Sznitman, et al. 2021.
+<span>“Airborne Transmission of Respiratory Viruses.”</span>
+<em>Science</em> 373 (6558): eabd9149.
+</div>
+<div id="ref-wang2016estimates" class="csl-entry" role="listitem">
+<span class="nocase">Wang, Haidong, Tim M Wolock, Austin Carter, et
+al.</span> 2016. <span>“Estimates of Global, Regional, and National
+Incidence, Prevalence, and Mortality of HIV, 1980–2015: The Global
+Burden of Disease Study 2015.”</span> <em>The Lancet HIV</em> 3 (8):
+e361–87.
+</div>
+<div id="ref-wang2020investigating" class="csl-entry" role="listitem">
+Wang, Xiaomei, Sudeep Hegde, Changwon Son, Bruce Keller, Alec Smith, and
+Farzan Sasangohar. 2020. <span>“Investigating Mental Health of US
+College Students During the COVID-19 Pandemic: Cross-Sectional Survey
+Study.”</span> <em>Journal of Medical Internet Research</em> 22 (9):
+e22817.
+</div>
+<div id="ref-wang2019systematic" class="csl-entry" role="listitem">
+Wang, Yuxi, Martin McKee, Aleksandra Torbica, and David Stuckler. 2019.
+<span>“Systematic Literature Review on the Spread of Health-Related
+Misinformation on Social Media.”</span> <em>Social Science &amp;
+Medicine</em> 240: 112552.
+</div>
+<div id="ref-watts1998collective" class="csl-entry" role="listitem">
+Watts, Duncan J, and Steven H Strogatz. 1998. <span>“Collective Dynamics
+of ‘Small-World’networks.”</span> <em>Nature</em> 393 (6684): 440–42.
+</div>
+<div id="ref-wesolowski2012quantifying" class="csl-entry" role="listitem">
+Wesolowski, Amy, Nathan Eagle, Andrew J Tatem, et al. 2012.
+<span>“Quantifying the Impact of Human Mobility on Malaria.”</span>
+<em>Science</em> 338 (6104): 267–70.
+</div>
+<div id="ref-wesolowski2015impact" class="csl-entry" role="listitem">
+Wesolowski, Amy, Taimur Qureshi, Maciej F Boni, et al. 2015.
+<span>“Impact of Human Mobility on the Emergence of Dengue Epidemics in
+Pakistan.”</span> <em>Proceedings of the National Academy of
+Sciences</em> 112 (38): 11887–92.
+</div>
+<div id="ref-wiedemann2022impact" class="csl-entry" role="listitem">
+<span class="nocase">Wiedemann, Anna, Jan Stochl, Sharon AS Neufeld, et
+al.</span> 2022. <span>“The Impact of the Initial COVID-19 Outbreak on
+Young Adults’ Mental Health: A Longitudinal Study of Risk and Resilience
+Factors.”</span> <em>Scientific Reports</em> 12 (1): 16659.
+</div>
+<div id="ref-wilder2005asymptomatic" class="csl-entry" role="listitem">
+Wilder-Smith, Annelies, Monica D Teleman, Bee H Heng, Arul Earnest, Ai E
+Ling, and Yee S Leo. 2005. <span>“Asymptomatic SARS Coronavirus
+Infection Among Healthcare Workers, Singapore.”</span> <em>Emerging
+Infectious Diseases</em> 11 (7): 1142.
+</div>
+<div id="ref-wojcik2014public" class="csl-entry" role="listitem">
+Wójcik, Oktawia P, John S Brownstein, Rumi Chunara, and Michael A
+Johansson. 2014. <span>“Public Health for the People: Participatory
+Infectious Disease Surveillance in the Digital Age.”</span> <em>Emerging
+Themes in Epidemiology</em> 11 (1): 1–7.
+</div>
+<div id="ref-wouters2020estimated" class="csl-entry" role="listitem">
+Wouters, Olivier J, Martin McKee, and Jeroen Luyten. 2020.
+<span>“Estimated Research and Development Investment Needed to Bring a
+New Medicine to Market, 2009-2018.”</span> <em>Jama</em> 323 (9):
+844–53.
+</div>
+<div id="ref-von2021drivers" class="csl-entry" role="listitem">
+<span class="nocase">Wyl, Viktor von, Marc Höglinger, Chloé Sieber, et
+al.</span> 2021. <span>“Drivers of Acceptance of COVID-19 Proximity
+Tracing Apps in Switzerland: Panel Survey Analysis.”</span> <em>JMIR
+Public Health and Surveillance</em> 7 (1): e25701.
+</div>
+<div id="ref-wymant2021epidemiological" class="csl-entry" role="listitem">
+<span class="nocase">Wymant, Chris, Luca Ferretti, Daphne Tsallis, et
+al.</span> 2021. <span>“The Epidemiological Impact of the NHS COVID-19
+App.”</span> <em>Nature</em> 594 (7863): 408–12.
+</div>
+<div id="ref-xia2004measles" class="csl-entry" role="listitem">
+Xia, Yingcun, Ottar N Bjørnstad, and Bryan T Grenfell. 2004.
+<span>“Measles Metapopulation Dynamics: A Gravity Model for
+Epidemiological Coupling and Dynamics.”</span> <em>The American
+Naturalist</em> 164 (2): 267–81.
+</div>
+<div id="ref-zhang2020americans" class="csl-entry" role="listitem">
+Zhang, Baobao, Sarah Kreps, Nina McMurry, and R Miles McCain. 2020.
+<span>“Americans’ Perceptions of Privacy and Surveillance in the
+COVID-19 Pandemic.”</span> <em>Plos One</em> 15 (12): e0242652.
+</div>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch11.html" class="pagination-link" aria-label="Ethics of Digital Epidemiology">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Ethics of Digital Epidemiology</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2024, Marcel Salathé. All Rights Reserved.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

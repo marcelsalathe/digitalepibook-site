@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; Infectious Disease Epidemiology – Digital Epidemiology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch5.html" rel="next">
+<link href="./ch3.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e6294f8a9fdd415bba75efa9e95c64b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script defer="" data-domain="digitalepibook.com" src="https://plausible.io/js/script.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="interactive/interactive.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Digital Epidemiology</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/salathe/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://mastodon.social/%40marcelsalathe"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch4.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Infectious Disease Epidemiology</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Testing &amp; Diagnostics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Epidemiological Studies</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Infectious Disease Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Modeling Infectious Diseases</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Spatial Models &amp; Network Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Digital Contact Tracing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Digital Public Health Surveillance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Digital Health Cohorts &amp; Trials</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Ethics of Digital Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#emergence" id="toc-emergence" class="nav-link active" data-scroll-target="#emergence"><span class="header-section-number">4.1</span> Emergence</a></li>
+  <li><a href="#transmission" id="toc-transmission" class="nav-link" data-scroll-target="#transmission"><span class="header-section-number">4.2</span> Transmission</a></li>
+  <li><a href="#contagion" id="toc-contagion" class="nav-link" data-scroll-target="#contagion"><span class="header-section-number">4.3</span> Contagion</a></li>
+  <li><a href="#course-of-infection" id="toc-course-of-infection" class="nav-link" data-scroll-target="#course-of-infection"><span class="header-section-number">4.4</span> Course of infection</a></li>
+  <li><a href="#heterogeneities" id="toc-heterogeneities" class="nav-link" data-scroll-target="#heterogeneities"><span class="header-section-number">4.5</span> Heterogeneities</a></li>
+  <li><a href="#vaccination" id="toc-vaccination" class="nav-link" data-scroll-target="#vaccination"><span class="header-section-number">4.6</span> Vaccination</a></li>
+  <li><a href="#control" id="toc-control" class="nav-link" data-scroll-target="#control"><span class="header-section-number">4.7</span> Control</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-infectious-disease-epidemiology" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Infectious Disease Epidemiology</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>We have so far focused on epidemiology in the broadest sense, not making any difference between infectious, or communicable, and non-infectious, or non-communicable diseases. We will now begin to start looking more in detail at infectious diseases.</p>
+<p>Infectious diseases in humans are mostly caused by biological microorganisms: viruses, bacteria, fungi, and protozoa. In addition, parasitic helminths (worms) can also cause infectious disease. Historically, infectious diseases have accompanied us ever since we came into existence. In fact, every species is confronted with infectious diseases. Even bacteria, which are the causative agents of many human infectious diseases such as the plague, cholera, or tuberculosis, are themselves getting infected by so-called <em>phages</em>, which are viruses that exclusively infect bacteria. Where there is life, there is infection.</p>
+<p>For most of human history, infectious diseases have been a major killer. Only 200 years ago, countries like Germany or the UK had child mortality rates of up to 50%. A hundred years ago, every third child died before reaching age five. In 19th century Germany, only every second child would survive to that age. In Sweden during the same time period, where each woman gave birth to more than four children, every family would on average lose one child before the age of five. I mention these countries not because they were particularly affected, but simply because they began much earlier than most others to collect detailed birth and death records in their territories. We can assume that the situation was similar everywhere else in the world. <a href="#fig-child-mortality" class="quarto-xref">Figure&nbsp;<span>4.1</span></a> shows the share of children dying before the age of five in a few countries from which we have good data.</p>
+<div id="fig-child-mortality" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-child-mortality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch4/child_mortality.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-child-mortality-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.1: Child mortality in select countries.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>
+</figcaption>
+</figure>
+</div>
+<p>At the turn of the 19th century, these horrific numbers finally began to decline. While improvements were initially limited to Europe and the US, by the mid-20th century, child mortality rates were falling dramatically across the globe, dropping from over 30% in 1920 to under 5% in 2015. In fact, child mortality continues to fall today. In 2013, 3.6 million fewer children died than in the year 2000. This enormous progress is paralleled by the overall progress in combating infectious diseases all around the world. Thanks to better hygiene, better healthcare and social security, better prevention (for example through vaccines), and better treatments (such as antibiotics), the burden on health caused by infectious diseases has continued to fall. In many high-income countries, the mortality from infectious diseases is now just a small fraction of the mortality from non-communicable diseases. For example, in the US in the beginning of the 20th century, the two types of mortalities were roughly equal, as can be seen in <a href="#fig-mortality-causes" class="quarto-xref">Figure&nbsp;<span>4.2</span></a>. But mortality due to infectious diseases, which was already on a downward trajectory then, continued to decline.</p>
+<div id="fig-mortality-causes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mortality-causes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch4/mortality_causes.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mortality-causes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.2: Mortality by associated causes in the United States over time. Source: <span class="citation" data-cites="hansen2016infectious">Hansen et al. (<a href="references.html#ref-hansen2016infectious" role="doc-biblioref">2016</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>One could be tempted to look at the data and conclude that it’s not worth it anymore to invest in infectious disease prevention. But this would be wrong for numerous reasons. First, infectious diseases continue to be a leading killer in low-income countries, and they are still a substantial cause of death in middle-income countries. We understand how this mortality can be reduced, and thus have no reason not to do it. Second, we need to be careful not to reverse cause and consequence. Infectious disease mortality is low <em>because</em> we invest in infectious disease prevention. This is an investment that continues to yield tremendous benefits. Third, as the peak in the infectious disease mortality line before 1920 shows (<a href="#fig-mortality-causes" class="quarto-xref">Figure&nbsp;<span>4.2</span></a>), the battle is never won. This peak was due to the 1918 influenza pandemic. While for many decades, the 1918 peak had to serve as the prime example of an infectious disease outbreak causing massive mortality on a global scale even in modern times, we are now - unfortunately - in a position to use a much more recent example, the COVID-19 pandemic.</p>
+<p>For most of modern human history, medicine mistakenly believed that infectious diseases like the plague or cholera, were transmitted by foul air, or <em>miasma</em>. The name of the disease malaria - which literally means bad air - is a remnant of that idea, originally popularized by the Greek physicians Hippocrates and Galen. Like many mistaken medical beliefs advanced by doctors in ancient Greece, the miasma theory was accepted for over two thousand years, only to be replaced through the scientific grounding with experimental evidence of the <em>germ theory</em>, particularly by Louis Pasteur and Robert Koch in the second half of the 19th century. Today, we understand in great detail how infectious diseases are caused by microorganisms (and some worms), colloquially called germs; how these organisms reproduce and establish themselves in the host, thereby causing disease; and how they manage to eventually transmit themselves to individuals in a process of <em>contagion</em>.</p>
+<p>In this chapter, we’ll examine the fundamentals of infectious disease epidemiology. By the end, you’ll have a strong understanding of how infectious diseases spread and how to control them. We’ll use several examples from the COVID-19 pandemic. While we can’t go back in time to prevent the pandemic, we can use this exceptional and painful event to illustrate key concepts of infectious disease epidemiology.</p>
+<section id="emergence" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="emergence"><span class="header-section-number">4.1</span> Emergence</h2>
+<p>Where do infectious diseases come from? As mentioned above, virtually all infectious diseases in humans are caused by viruses, bacteria, fungi, protozoa, and worms. They are among the most ancient life forms on earth (although there is still considerable debate about whether viruses should even be called alive). These organisms are <strong>parasites</strong>, which means that they live in or on their <strong>hosts</strong>, from which they extract resources. In the infectious disease context, parasitic microorganisms causing diseases are typically called <strong>pathogens</strong>. For simplicity, I will use the terms interchangeably.</p>
+<p>Infectious diseases are likely as old as life itself. Parasitism is an inevitable consequence of evolution by natural selection, and pathogenic organisms are among the oldest life forms. The negative consequences of parasitism are serious, not only for individuals but for entire populations. For example, the fungus <em>Batrachochytrium dendrobatidis</em>, one of the deadliest wildlife pathogens ever documented, has driven many amphibian populations to near extinction. The <em>Myxoma</em> virus, which infects rabbits, has certain strains with a case fatality rate of almost 100%. Even in cases where mortality is less extreme, the selective pressure on hosts to avoid or tolerate infection can be strong enough to drive significant evolutionary adaptations. Most famously, sexual reproduction itself is thought to be driven by selection pressure imposed by parasites, an idea known as the Red Queen hypothesis. Recent human history has demonstrated the devastating effects that infectious diseases can have on local populations. Native American populations suffered dramatically from diseases such as smallpox and measles imported by Europeans, against which they had no immunity. Today, we can even study the genetic effects of severe epidemics. The devastating plague pandemic (Black Death) in the 14th century wiped out an estimated 30-50% of the European population. Those who survived had certain gene variants that conferred protection against the pathogen causing the plague (the bacterium <em>Yersinia pestis</em>), but are also associated with higher susceptibility to autoimmune diseases <span class="citation" data-cites="klunk2022evolution">(<a href="references.html#ref-klunk2022evolution" role="doc-biblioref"><span class="nocase">Klunk et al.</span> 2022</a>)</span>.</p>
+<p>The pathogens themselves evolve even more rapidly than their hosts. In doing so, pathogens may all of a sudden be capable of infecting species that they haven’t been capable of infecting before. For human infectious diseases, the original species from where the pathogen jumped - the <em>reservoir species</em> - is typically an animal species, and the disease is subsequently called <strong>zoonosis</strong>, or <em>zoonotic disease</em>. The reservoir species could in principle be any species, but a rather high number of zoonoses come from mammals, in particular bats and rodents <span class="citation" data-cites="han2016global">(<a href="references.html#ref-han2016global" role="doc-biblioref">Han et al. 2016</a>)</span>. Zoonoses account for about 6 out of 10 emerging infectious diseases <span class="citation" data-cites="jones2008global">(<a href="references.html#ref-jones2008global" role="doc-biblioref">Jones et al. 2008</a>)</span>. Other sources are typically environmental, such as the soil or water. It should be noted that not all infectious diseases are novel, or <em>emerging</em>. Some, like chickenpox <span class="citation" data-cites="breuer2020origin">(<a href="references.html#ref-breuer2020origin" role="doc-biblioref">Breuer 2020</a>)</span> or Hepatitis C <span class="citation" data-cites="ghafari2021mechanistic">(<a href="references.html#ref-ghafari2021mechanistic" role="doc-biblioref">Ghafari et al. 2021</a>)</span>, have coevolved with humans for thousands or tens of thousands of years, and possibly even longer.</p>
+<p>Many pathogens can infect multiple species. The jump to the human species may therefore not be particularly surprising. But for such a jump to happen, humans need to be in contact with the reservoir species. Due to the continued enlargement of human habitats through population growth and agriculture, the potential for contact between humans and reservoir species has increased substantially. This is particularly true in areas where species richness is high <span class="citation" data-cites="allen2017global">(<a href="references.html#ref-allen2017global" role="doc-biblioref">Allen et al. 2017</a>)</span>. <a href="#fig-emerging-risk" class="quarto-xref">Figure&nbsp;<span>4.3</span></a> shows a global map of predicted relative risk distribution of zoonotic events for the emergence of infectious disease, taking into account numerous human, animal, and environmental factors. Forested tropical regions show particularly high risks due to the combination of species richness and change in land use.</p>
+<div id="fig-emerging-risk" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-emerging-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch4/emerging_risk.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-emerging-risk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.3: Heat map of predicted relative risk distribution of zoonotic events of emerging infectious diseases, adjusted for reporting bias. Source: <span class="citation" data-cites="allen2017global">Allen et al. (<a href="references.html#ref-allen2017global" role="doc-biblioref">2017</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>The event of a non-human pathogen jumping to a human host is called a <strong>spill-over</strong> event. The initial jump, however, is but the first step. The pathogen needs to be capable of establishing an infection in the new host. Because parasites have evolved mechanisms to escape their host’s immune system, the environment of a new host can pose a considerable challenge to the pathogen. Even when an infection can be established, the pathogen now needs to succeed at the final step, which is to transmit to another individual of the new host species. If this happens, the chances of a successful establishment in the new host species are very high. However, this newly initiated infection chain may still stutter and come to an end before it can take off and trigger an outbreak <span class="citation" data-cites="antia2003role">(<a href="references.html#ref-antia2003role" role="doc-biblioref">Antia et al. 2003</a>)</span>. Once a chain can establish itself, however, it can very quickly grow into an epidemic, or even a pandemic. Climate change is predicted to increase the number of spillover events further, as species can expand their geographic range, for example to higher altitudes, and new combinations of species will increase the chances of cross-species transmission <span class="citation" data-cites="carlson2022climate">(<a href="references.html#ref-carlson2022climate" role="doc-biblioref">Carlson et al. 2022</a>)</span>.</p>
+</section>
+<section id="transmission" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="transmission"><span class="header-section-number">4.2</span> Transmission</h2>
+<p>Once a pathogen has jumped from an individual of one host species to an individual in a new host species, and managed to establish an infection, it needs to be able to transmit itself to another individual of the new species. This process of <strong>contagion</strong> is the key aspect of infectious diseases. It’s what gives infectious diseases such explosive potential, as the COVID-19 pandemic impressively demonstrated.</p>
+<p>Transmission can occur in multiple ways. We need to differentiate between <strong>transmission modes</strong>, and <strong>transmission routes</strong>. Transmission modes describe the physical method by which pathogens are transported from one host individual to another. Transmission routes describe the physical exit and entrance location of the hosts. For example, the transmission mode of cholera is waterborne; the transmission route is generally the faecal-oral route. This means that most often, an infected person with diarrhea releases bacteria (<em>Vibrio cholerae</em>) into the water, and another person later drinks from the contaminated water, thereby ingesting bacteria and getting infected. We will briefly discuss the different transmission modes below.</p>
+<p>It’s important to note that the concept of <strong>contact</strong> in infectious disease strongly depends on the mode of transmission. When talking about infectious diseases, terms like “household contacts”, “contact tracing”, “contact networks”, and others are quite common. This is because for there to be a transmission, there must be a contact in the first place. The contact is, figuratively speaking, the bridge between two hosts. A pathogen that transmits itself from one host to the next uses this bridge. But as you will see below, the nature of the bridge depends on the transmission mode.</p>
+<section id="waterborne-transmission" class="level4">
+<h4 class="anchored" data-anchor-id="waterborne-transmission">Waterborne transmission</h4>
+<p>Waterborne transmission denotes the transmission mode by which pathogens are transmitted through water. It occurs particularly often with intestinal parasites that cause diarrhea or vomiting. Waterborne diseases include cholera, poliomyelitis (polio), and typhoid fever. The transmission route is very commonly faecal-oral. Waterborne diseases can be efficiently controlled with clean water, good sanitation infrastructure, and good hygiene. Those three aspects are often referenced by the term WASH, which is an essential part of any public health strategy. Diarrheal diseases are still one of the biggest contributors to childhood mortality<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>, and WASH can dramatically reduce the incidence of these diseases.</p>
+</section>
+<section id="airborne-transmission-aerosol-and-droplet-transmission" class="level4">
+<h4 class="anchored" data-anchor-id="airborne-transmission-aerosol-and-droplet-transmission">Airborne transmission: aerosol and droplet transmission</h4>
+<p>Airborne transmission denotes the transmission mode by which pathogens are transmitted through the air. Through breathing, speaking, sneezing, or coughing, an infected person produces respiratory aerosols, suspended liquid particles that contain pathogens. When those aerosols are inhaled, or otherwise deposited on the mucous membrane of another person, an infection may occur. Until recently, a difference has been made between aerosols and droplets, with the latter referring to particles larger than 5 μm that fall to the ground rapidly within 1-2 meters, while the former can remain suspended in the air. This led to the distinction between <strong>aerosol transmission</strong>, and <strong>droplet transmission</strong>. For various reasons, droplet transmission was assumed to be the dominant transmission mode for many respiratory pathogens, while aerosol transmission was generally assumed to be of minor importance. There is an interesting historical interpretation of this phenomenon, which relates to the fact that before the widespread acceptance of the germ theory of disease, miasma (foul air) was assumed to be the dominant disease transmitter, and thus any relation to airborne transmission encountered strong resistance in parts of the scientific community <span class="citation" data-cites="jimenez2022were">(<a href="references.html#ref-jimenez2022were" role="doc-biblioref"><span class="nocase">Jimenez et al.</span> 2022</a>)</span>.</p>
+<p>Today, thanks to investigations related to COVID-19, it is understood that aerosols up to 100 μm in size can remain suspended in the air for hours, and travel far beyond 1-2 meters <span class="citation" data-cites="wang2021airborne">(<a href="references.html#ref-wang2021airborne" role="doc-biblioref">Wang et al. 2021</a>)</span>. We further understand that the number of pathogens (or viral load when the pathogen is a virus) in aerosol is substantially higher than that of droplets. Aerosol transmission is now assumed to be an important, if not the dominant transmission mode of COVID-19, and many other respiratory diseases such as influenza. The main value of distinguishing between aerosol transmission and droplet transmission is that the latter cannot occur over long distances and extended periods of time. The previously assumed dominance of droplet transmission led to a corresponding focus on control strategies that are only partially efficient. For example, in the early stages of the COVID-19 pandemic, it was assumed that infection cannot occur beyond 1-2 meters, because droplets cannot travel beyond that distance. People were thus asked to keep their distance, and perform <em>social distancing</em>, or physical distancing. This was not a problem per se - even with today’s knowledge, close proximity interactions can indeed lead to many infections, not at least because aerosols are also present in close proximity. However, the erroneous focus on droplet transmission also led to the mistaken notion that transmission beyond 1-2 meters is rare or even impossible, which is clearly wrong.</p>
+<p>The role of aerosol transmission in respiratory diseases has only recently attracted more attention. For example, influenza was commonly thought to be transmitted by droplets. Only in recent years has evidence begun to emerge that indicates that a substantial fraction of transmission is through aerosols, with far-reaching consequences <span class="citation" data-cites="smieszek2019assessing">(<a href="references.html#ref-smieszek2019assessing" role="doc-biblioref">Smieszek et al. 2019</a>)</span>. The control of diseases transmitted through aerosols is different from the control of droplet-transmitted diseases. As aerosols are suspended in the air, ventilation and air filtration can be highly effective measures to reduce disease transmission. Facemasks are another measure to reduce airborne disease transmission, but as aerosols and droplets are differentiated by their size, different types of facemasks have different impacts on the reduction of aerosol or droplet transmission <span class="citation" data-cites="howard2021evidence">(<a href="references.html#ref-howard2021evidence" role="doc-biblioref"><span class="nocase">Howard et al.</span> 2021</a>)</span>.</p>
+<p>Aerosol transmission is a clear case of airborne transmission. Whether droplet transmission should also be considered part of airborne transmission, or rather a part of indirect contact transmission (fomite transmission, see below) is still a matter of debate and personal preference. Some even argue that the concept of droplet transmission should be abandoned entirely.</p>
+</section>
+<section id="contact-transmission-physical-contact-and-fomite-transmission" class="level4">
+<h4 class="anchored" data-anchor-id="contact-transmission-physical-contact-and-fomite-transmission">Contact transmission: physical contact and fomite transmission</h4>
+<p><strong>Contact transmission</strong> denotes the transmission mode by which pathogens are transmitted through physical contact. This can occur directly, when an infected person touches another person, or indirectly via surfaces. The latter mode is called <strong>fomite transmission</strong> and occurs when an object that has previously been touched by an infected person, is touched by another person, picking up pathogens that have been deposited on the object. While the presence of pathogenic organisms on surfaces has been established beyond doubt, direct evidence for fomite transmission has been difficult to establish, not at least because it is hard to demonstrate experimentally.</p>
+<div id="fig-transmission-modes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-transmission-modes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch4/transmission_modes.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-transmission-modes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.4: Modes of transmission for respiratory diseases. Source: <span class="citation" data-cites="leung2021transmissibility">Leung (<a href="references.html#ref-leung2021transmissibility" role="doc-biblioref">2021</a>)</span>
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="vector-borne-transmission" class="level4">
+<h4 class="anchored" data-anchor-id="vector-borne-transmission">Vector-borne transmission</h4>
+<p><strong>Vector-borne transmission</strong> denotes the transmission mode by which pathogens are transmitted through a vector. A vector can be any living organism. For human infectious diseases, the most common vectors are mosquitoes and ticks, but vector species also include freshwater snails, which act as a vector for <em>Schistosoma</em>, parasitic flatworms that cause the disease Schistosomiasis.</p>
+<p>Vector-borne diseases are a major killer, especially in poorer regions with a warm climate. Malaria, caused by different species of the genus <em>Plasmodium</em> (unicellular eukaryotes), is transmitted through mosquitoes, and caused an estimated 627,000 deaths out of 241 million cases in 2020<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>. Other major mosquito-borne diseases are dengue fever, chikungunya fever, Zika virus fever, yellow fever, West Nile fever, and Japanese encephalitis. Climate change is expected to change the geographic range of vector-borne diseases. For example, the mosquito species <em>Aedes aegypti</em>, which transmits over 50 different pathogens, including the dengue virus, was originally only found on the African continent, but has now spread also to temperate regions <span class="citation" data-cites="kraemer2019past">(<a href="references.html#ref-kraemer2019past" role="doc-biblioref"><span class="nocase">Kraemer et al.</span> 2019</a>)</span>.</p>
+<p>Vector-borne diseases are best controlled by limiting exposure to the vector (vector control). Substantial efforts go into mosquito control, given the animal’s importance for vector-borne diseases. These efforts range from simple methods like bed nets, to historically controversial approaches like spraying DDT. In recent years, the idea of reducing the impact disease-carrying species by releasing genetically modified mosquitoes whose offspring are less likely to survive has garnered the most attention. While there is perhaps remarkable support for a human-triggered extinction event, the idea is not without controversy<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>.</p>
+</section>
+<section id="body-fluid-transmission" class="level4">
+<h4 class="anchored" data-anchor-id="body-fluid-transmission">Body fluid transmission</h4>
+<p>Infectious diseases can be transmitted through blood, semen, saliva, breastmilk, semen and vaginal secretions. This includes <em>sexually transmitted diseases</em> such as HIV/AIDS and Hepatitis B. However, it’s important to note that certain sexually transmitted diseases, such as syphilis and mpox, can also be transmitted through direct contact that isn’t sexual in nature. Syphilis results in sores that contain the bacteria responsible for the disease, while mpox causes lesions that have high levels of virus.</p>
+<p><strong>Body fluid transmission</strong> can occur during sex, childbirth, blood transfusion, and sharing of injection equipment. Which of these events can transmit a disease depends on the disease itself. For example, HIV can be transmitted through blood, semen, breast milk, and vaginal secretions, but not through saliva. On the other hand, the Epstein-Barr virus, the causative agent of mononucleosis, can easily be transmitted through saliva, even when sharing eating utensils or toothbrushes, or having contact with toys that children have drooled on.</p>
+</section>
+<section id="vertical-and-horizontal-transmission" class="level4">
+<h4 class="anchored" data-anchor-id="vertical-and-horizontal-transmission">Vertical and horizontal transmission</h4>
+<p><strong>Vertical transmission</strong> means a disease is transmitted across generations, from parent to offspring. <strong>Horizontal transmission</strong> means that a disease can be transmitted among people that are not in a parent-offspring relationship.</p>
+</section>
+<section id="foodborne-transmission" class="level4">
+<h4 class="anchored" data-anchor-id="foodborne-transmission">Foodborne transmission</h4>
+<p>When a pathogen enters the human body through contaminated food, we speak of foodborne transmission. In contrast to many of the transmission modes mentioned above, <strong>foodborne transmission</strong> is generally part of more complex transmission chains, rather than a direct human-to-human transmission. For example, the origin of Salmonella and Norovirus - which are both among the most common foodborne pathogens - is typically an animal or water source <span class="citation" data-cites="stein2017routes">(<a href="references.html#ref-stein2017routes" role="doc-biblioref">Stein and Chirilã 2017</a>)</span>.</p>
+</section>
+</section>
+<section id="contagion" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="contagion"><span class="header-section-number">4.3</span> Contagion</h2>
+<p>Once a pathogen has managed to transmit within a new host species, the chances for an epidemic outbreak are very high. When one person infects another person who infects the next person, and so on, we speak of an <em>infection chain</em>. Early in an outbreak, infection chains can still stutter, and come to a halt. But they can also rapidly expand. Thus, in this critical phase, the dynamics of infection chains can make the difference between a very small outbreak that quickly dies out, and a pandemic.</p>
+<p>We need a way to quantify the dynamics of contagion. This brings us to a core concept of infectious disease epidemiology: the fabled <strong>reproductive number R</strong>. R is the answer to a simple question: How many secondary cases does each case infect, on average? It’s straightforward to see that if this number is greater than 1, then the outbreak will grow, and if the number is smaller than 1, the outbreak will shrink. What is often non-intuitive is that these are typically exponential processes, at least as long as R &gt; 1 remains roughly constant.</p>
+<p><strong>R<sub>0</sub></strong> is simply R at time point 0, i.e.&nbsp;at the very beginning of an outbreak. However, this time point is quite special, because it tells us something about the full potential of the pathogen, when the entire host population is still fully susceptible. This stands in contrast to <strong>R<sub>e</sub></strong>, which is the effective reproduction number (sometimes called R<sub>t</sub>). R<sub>e</sub> is R at any time point t &gt; 0 during an outbreak. R<sub>e</sub> is by definition smaller than R<sub>0</sub>, because R<sub>0</sub> assumes that everyone is susceptible except the initial case at time point 0. This is expressed mathematically as</p>
+<p><span class="math display">\[R_e = R_0 * s\]</span></p>
+<p>where s is the fraction of susceptibles in the population. As an outbreak progresses, and infected individuals eventually build immunity (or die), the pathogen has fewer susceptible hosts available than at the very beginning. We will look more closely at these dynamics in another chapter.</p>
+<p>R depends on a number of factors. On the one hand, it depends on the biological properties of the pathogen itself, how well it can establish itself in the host, replicate, and its potential for transmission. However, it is a common mistake to think that R is simply a property of the pathogen. The role of the host is just as important, if not even more. The immune system is a critical determinant of a pathogen’s success in establishing, reproducing, and transmitting itself. What’s more, the host’s behavior can dramatically change R, as became very evident during the COVID-19 pandemic. For transmission to occur at all, there must be a contact in the first place. If hosts change their behaviors in such a way as to reduce the number and duration of their contacts, R will inevitably be reduced as well, and vice versa.</p>
+<p>Estimating R during an outbreak is important, but notoriously difficult. In the ideal case, we would have a full picture of all cases, and we’d know exactly who infected whom. We would obtain this information by sequencing every infection in detail. Advances in surveillance and whole genome sequencing may one day make this possible. If we had all of this information, we would not even need to estimate R anymore - we would indeed be measuring it precisely. Until then, the most common approach is to estimate R from early outbreak data <span class="citation" data-cites="obadia2012r0">(<a href="references.html#ref-obadia2012r0" role="doc-biblioref">Obadia et al. 2012</a>)</span>.</p>
+<p>It’s important to note that R represents an average. If R is estimated to be 2, for example, this means that each case infects on average two new secondary cases. Understanding the distribution around this mean is important because of so-called <strong>superspreader</strong> events <span class="citation" data-cites="lloyd2005superspreading">(<a href="references.html#ref-lloyd2005superspreading" role="doc-biblioref">Lloyd-Smith et al. 2005</a>)</span>. A superspreader event is an event in which an index case infects many more people than R. Superspreader events are a common occurrence with SARS-CoV-2. During the COVID-19 pandemic, many superspreading events have been recorded, which have made control of the pandemic even more challenging.</p>
+<div id="fig-network_r" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-network_r-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch4/network_r.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-network_r-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.5: Transmission chains with R=2. Nodes in the network denote hosts, directed edges denote transmission events in the direction of the arrow. Note the superspreader event in the right graph.
+</figcaption>
+</figure>
+</div>
+<p>The highest R values in human infectious diseases have been estimated for childhood diseases such as measles and chickenpox. Measles, for example, has an estimated R<sub>0</sub> of about 15-20. In comparison, the R of seasonal influenza is typically around 2 or lower. The original SARS-COV-2 strain that launched the COVID pandemic was estimated to have an R<sub>0</sub> of about 2-3. Subsequent variants have gotten more and more contagious. However, given the rapidly changing immunity landscape due to infections, re-infections, and vaccinations, estimating R<sub>0</sub> of variants is challenging. At the time of writing, the dominant variant was the Omicron variant, which was the most contagious variant of SARS-CoV-2 so far.</p>
+</section>
+<section id="course-of-infection" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="course-of-infection"><span class="header-section-number">4.4</span> Course of infection</h2>
+<p>We will now look at the course of an infection in a host. In doing so, we will encounter some key concepts along the way which will be important later on.</p>
+<p>As we’ve seen above, the goal of any pathogen is to establish itself in a host, and transmit itself to the next host. If the host had no defenses, this entire process would be rather straightforward for the pathogen. But the host would simply be consumed in the process, which is why hosts have evolved an entire arsenal of defenses, the vast majority of which we can summarize under the term <strong>immunity</strong>. Hosts also defend themselves by physiological and anatomical barriers (e.g.&nbsp;the skin), and by behavioral evasion of pathogen exposure. Immune systems are among the most complex biological systems, for good reasons. They need to be able to withstand a never-ending onslaught of hundreds or thousands of different pathogens over the entire host lifetime. Any slip-up could be deadly.</p>
+<p>All multicellular organisms have an <strong>innate immune system</strong>, which provides a very rapid (within minutes) response to infectious insults in the form of inflammation. The innate immune system is based on a limited set of receptors encoded in the germline. It includes cells such as macrophages, dendritic cells, natural killer cells, and others <span class="citation" data-cites="turvey2010innate">(<a href="references.html#ref-turvey2010innate" role="doc-biblioref">Turvey and Broide 2010</a>)</span>. It also includes humoral (i.e.&nbsp;in extracellular fluids) components such as antimicrobial peptides and various proteins. The innate immune system can recognize evolutionarily conserved microbial components, but has no memory, and cannot adapt over the course of a host’s lifetime. Nevertheless, given that all multicellular organisms except vertebrates rely entirely on the protection provided by the innate immune system, it would be ill-advised to dismiss the importance of innate immunity.</p>
+<p>In addition to the innate immune system, vertebrates also have an <strong>adaptive immune system</strong>. The receptors of the adaptive immune system are adjusted based on the encounters with pathogens over a host’s lifetime, through a process of somatic recombination. The key components of the adaptive immune system are <strong>T cells</strong> and <strong>B cells</strong> <span class="citation" data-cites="bonilla2010adaptive">(<a href="references.html#ref-bonilla2010adaptive" role="doc-biblioref">Bonilla and Oettgen 2010</a>)</span>. T cells mature in the thymus. They have a number of important functions, such as recognizing pathogen-infected cells and killing the cell, as well as activating B cells. B cells mature in the bone marrow, and produce antibodies. They are the key actors in immune memory, which allows the immune system to remember threats it has seen before. Vaccines build on this capacity of the adaptive immune system, by training the system to learn to recognize a pathogen, without having to face the danger of a natural infection. Immune memories can be of different durations - some wane quickly, while others can last a lifetime.</p>
+<p>When a pathogen enters the body of a person, a key question is thus whether that person has already encountered this pathogen, or a pathogen similar enough, to quickly mount a response triggered by the memory of the adaptive immune system. The innate system also provides a first line of defense. However, many pathogens have evolved sophisticated strategies to evade detection. These within-host dynamics determine the fate of the pathogen, and whether it can establish itself in sufficient numbers to eventually get transmitted to the next host. They also define the symptoms that a host will eventually experience, if any at all. Symptoms can be caused both by the pathogen itself through the damage it inflicts, and by the immune system. Fever, for example, is a response triggered by the immune system <span class="citation" data-cites="evans2015fever">(<a href="references.html#ref-evans2015fever" role="doc-biblioref">Evans et al. 2015</a>)</span>.</p>
+<p>The time between initial infection and the possibility of transmission to the next host is called the <strong>latent period</strong>, or pre-infectious period. Once the latent period is over, the host enters the <strong>infectious period</strong>, which lasts until the immune system has sufficiently cleared the infection so that transmission is not possible anymore. The time between the initial infection and the appearance of symptoms is called the <strong>incubation period</strong>. <a href="#fig-course-of-infection" class="quarto-xref">Figure&nbsp;<span>4.6</span></a> shows how the incubation period and the latent period need not overlap. Indeed, these periods are of critical importance for much of disease dynamics. If the latent period is longer than the incubation period, then the host first develops symptoms before becoming infectious. This helps tremendously with control, as it is much easier to identify symptomatic patients, as opposed to asymptomatic patients. If, on the other hand, the latent period is shorter than the incubation period, a host can start to transmit the disease before being symptomatic. Indeed, such pre-symptomatic transmission is likely the key factor that made it impossible for the containment of SARS-CoV-2. This is in stark contrast to SARS-CoV-1, where people first become symptomatic before becoming infectious <span class="citation" data-cites="lipsitch2003transmission">(<a href="references.html#ref-lipsitch2003transmission" role="doc-biblioref"><span class="nocase">Lipsitch et al.</span> 2003</a>)</span>, which allowed symptom-based control mechanisms (such as isolating patients) to contain the outbreak before it developed into a full pandemic. The average time it takes from the symptom onset of an index case to the symptom onset of secondary cases is called the <strong>serial interval</strong>. Note that this is similar to the average time it takes from the infection of the index case, to the infection of the secondary cases, called the <strong>generation time</strong>. However, it is generally easier to determine symptom onset than to determine the time of infection, which is why the generation time is usually estimated from the serial interval <span class="citation" data-cites="lehtinen2021relationship">(<a href="references.html#ref-lehtinen2021relationship" role="doc-biblioref">Lehtinen et al. 2021</a>)</span>.</p>
+<div id="fig-course-of-infection" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-course-of-infection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch4/course_of_infection.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-course-of-infection-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.6: Schematic illustration of key terms during the course of infections.
+</figcaption>
+</figure>
+</div>
+<p>These quantities can vary widely. For SARS-Cov-2, the mean incubation period of the Omicron variant is about 3.5 days <span class="citation" data-cites="liu2022estimating">(<a href="references.html#ref-liu2022estimating" role="doc-biblioref">Liu et al. 2022</a>)</span>, and the mean serial interval is 6.8 days <span class="citation" data-cites="manica2022intrinsic">(<a href="references.html#ref-manica2022intrinsic" role="doc-biblioref"><span class="nocase">Manica et al.</span> 2022</a>)</span>. For influenza, the mean incubation period is about one day <span class="citation" data-cites="lessler2009incubation">(<a href="references.html#ref-lessler2009incubation" role="doc-biblioref">Lessler et al. 2009</a>)</span>, with a serial interval of 3-4 days <span class="citation" data-cites="cowling2009estimation">(<a href="references.html#ref-cowling2009estimation" role="doc-biblioref">Cowling et al. 2009</a>)</span>. For Tuberculosis, the median incubation period has been estimated to be a few months to two years <span class="citation" data-cites="behr2018revisiting">(<a href="references.html#ref-behr2018revisiting" role="doc-biblioref">Behr et al. 2018</a>)</span> - similarly for the median serial interval <span class="citation" data-cites="ma2018quantifying">(<a href="references.html#ref-ma2018quantifying" role="doc-biblioref">Ma et al. 2018</a>)</span>.</p>
+<p>While the potential to infect others is limited to the infectious period, it may vary during that time, depending on factors such as viral load, and the capacity of the immune system to control the infection <span class="citation" data-cites="jones2021estimating">(<a href="references.html#ref-jones2021estimating" role="doc-biblioref"><span class="nocase">Jones et al.</span> 2021</a>)</span>. The potential to infect others is referred to as <strong>infectivity</strong>, or <strong>infectiousness</strong>.</p>
+</section>
+<section id="heterogeneities" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="heterogeneities"><span class="header-section-number">4.5</span> Heterogeneities</h2>
+<p>Once a pathogen starts to spread within a population, we’re interested in the dynamics of the spread, what factors affect it, what to expect, and what we can possibly do to control it. This is the field of infectious disease dynamics, a highly active research area where mathematical and computational models are used to simulate the processes underneath epidemics. We will look at such models in closer detail in the next chapter, where we will put to use everything we’re learning in this chapter.</p>
+<p>What we described so far looks fairly simple: a pathogen jumps from an animal species to a human, and occasionally manages to transmit itself to other humans. We then have infection chains, which, if the conditions are met (R &gt; 1) will lead to an outbreak. While in principle correct, this is of course a highly simplified description of what can be quite a complex process. In this section, we will look at some of the heterogeneities that are common, and known to impact the dynamics of infectious diseases. The three heterogeneities we will focus on are age, contact, and spatial heterogeneity.</p>
+<section id="heterogeneity-in-age" class="level4">
+<h4 class="anchored" data-anchor-id="heterogeneity-in-age">Heterogeneity in age</h4>
+<p>Infectious diseases do not affect all individuals equally, and age is a significant factor influencing many aspects. Age is important for a number of reasons. First, age impacts disease severity. This became strikingly obvious during the COVID-19 pandemic, where age was one of the most important predictors for disease severity, even when controlling for comorbidities <span class="citation" data-cites="starke2021isolated">(<a href="references.html#ref-starke2021isolated" role="doc-biblioref">Starke et al. 2021</a>)</span>. The age pattern of mortality (<a href="#fig-age-pattern" class="quarto-xref">Figure&nbsp;<span>4.7</span></a>) was striking, and consistent across geographies.</p>
+<div id="fig-age-pattern" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-age-pattern-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch4/age_pattern.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-age-pattern-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.7: Age pattern in COVID-19 mortality by GBD (Global Burden of Disease) superregion. Source: <span class="citation" data-cites="sorensen2022variation"><span class="nocase">Sorensen et al.</span> (<a href="references.html#ref-sorensen2022variation" role="doc-biblioref">2022</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>The cause behind this age pattern is still a matter of intense investigation. While such a pattern may seem expected, it is anything but. For example, seasonal influenza shows a similar mortality pattern, with most deaths occurring among the elderly <span class="citation" data-cites="iuliano2018estimates">(<a href="references.html#ref-iuliano2018estimates" role="doc-biblioref"><span class="nocase">Iuliano et al.</span> 2018</a>)</span>. However, the 2009 influenza A H1N1 pandemic showed reduced mortality in the elderly, but a significant increase in excess deaths among people under 65 years <span class="citation" data-cites="lemaitre2012mortality">(<a href="references.html#ref-lemaitre2012mortality" role="doc-biblioref">Lemaitre et al. 2012</a>)</span>. Similarly, during the 1918/1919 influenza pandemic, mortality was greatest among the young <span class="citation" data-cites="simonsen1998pandemic">(<a href="references.html#ref-simonsen1998pandemic" role="doc-biblioref">Simonsen et al. 1998</a>)</span>. The dynamics of these age patterns strongly depend on the immunological history, and the subsequent immunological memory, of the population. Indeed, as we transition from a truly virgin COVID-19 epidemic that initially infected all age classes equally (though with markedly different outcomes as discussed above) to an endemic situation, it is reasonable to expect that continued reinfection will lead to increasingly mild disease in all ages, a pattern observed with other endemically circulating strains of human coronaviruses <span class="citation" data-cites="lavine2021immunological">(<a href="references.html#ref-lavine2021immunological" role="doc-biblioref">Lavine et al. 2021</a>)</span>.</p>
+<p>Another key factor in age is that contact patterns are highly age-stratified. While we know this intuitively and from personal experience, we also have data across different geographies (<a href="#fig-assortative-mixing" class="quarto-xref">Figure&nbsp;<span>4.8</span></a>), highlighting that most close-proximity contacts are in similar age groups, and across generations (parents-offspring, and teachers-students). Such <strong>assortative mixing</strong> based on age can lead to markedly different age-related prevalence patterns than those that would be expected if mixing was random <span class="citation" data-cites="mistry2021inferring">(<a href="references.html#ref-mistry2021inferring" role="doc-biblioref"><span class="nocase">Mistry et al.</span> 2021</a>)</span>.</p>
+<div id="fig-assortative-mixing" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-assortative-mixing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch4/assortative_mixing.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-assortative-mixing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.8: Smoothed contact matrices of self-reported contact patterns by age, in Germany (left) and Italy (right). Modified from <span class="citation" data-cites="mossong2008social"><span class="nocase">Mossong et al.</span> (<a href="references.html#ref-mossong2008social" role="doc-biblioref">2008</a>)</span>.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="heterogeneity-in-contacts" class="level4">
+<h4 class="anchored" data-anchor-id="heterogeneity-in-contacts">Heterogeneity in contacts</h4>
+<p>We just saw how contact patterns can strongly depend on age. Contact patterns are generally highly assortative across a number of factors. With respect to infectious disease dynamics, one of the most interesting aspects of contact heterogeneities is the number of contacts.</p>
+<p>Contacts, as we learned earlier, depend on the transmission mode of a disease. For most contacts, if we were to make a list of all contacts of everyone in the population, we would arrive at a distribution with a certain average, and some spread around that average. Clearly, there will be people who have more contacts than others. Sexually transmitted diseases have a particularly pronounced distribution when it comes to the relevant contacts. Most people have few sexual contacts, i.e.&nbsp;their contacts are repeatedly with the same person. However, there are some people that have an extraordinary amount of sexual contacts, such as sex workers. It is relatively intuitive to understand that such high-contact individuals can have an outsized impact on the spread of a given infectious disease.</p>
+<div id="fig-contact-distribution" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-contact-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch4/contact_distribution.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-contact-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.9: Total number of sexual contacts in a gay urban cohort. Data are separated in two panels for visual clarity. Modified from <span class="citation" data-cites="romero2012heterogeneity">Romero-Severson et al. (<a href="references.html#ref-romero2012heterogeneity" role="doc-biblioref">2012</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<p><a href="#fig-contact-distribution" class="quarto-xref">Figure&nbsp;<span>4.9</span></a> shows the number of self-reported sexual contacts from a longitudinal cohort of urban gay men observed for two years <span class="citation" data-cites="romero2012heterogeneity">(<a href="references.html#ref-romero2012heterogeneity" role="doc-biblioref">Romero-Severson et al. 2012</a>)</span>. As the data show, the contact distribution is highly skewed, with most men having no, or few sexual contacts, and a few men having over a hundred different sexual contacts in the same time period. The figure also shows how a simple Poisson distribution around the mean (37 contacts) in green is a very poor fit to the data, while a negative binomial distribution in red is a rather good fit, being able to capture the overdispersion in contacts.</p>
+<p>Overdispersion in contacts has a direct effect on R<sub>0</sub>. Under the assumption of homogenous mixing, where every individual has approximately the same number of contacts, we can estimate R<sub>0</sub> as <span class="math inline">\(r*k\)</span>, where r is the probability of disease transmission per contact, and k is the mean number of contacts. However, if there is strong overdispersion of contacts, this approximation doesn’t hold anymore. Instead, it needs to be corrected by the coefficient of variation (CV) in the contact distribution <span class="citation" data-cites="may2006network">(<a href="references.html#ref-may2006network" role="doc-biblioref">May 2006</a>)</span> as follows:</p>
+<p><span class="math display">\[R_0 = r*k * (1 + CV^2)\]</span></p>
+<p>Thus, if the overdispersion is sufficiently strong, the resulting increase in R<sub>0</sub> can be substantial. We will look into contact network considerations in more detail in another chapter.</p>
+</section>
+<section id="spatial-heterogeneity" class="level4">
+<h4 class="anchored" data-anchor-id="spatial-heterogeneity">Spatial heterogeneity</h4>
+<p>Hosts, such as humans, are not randomly distributed in space. Instead, they often locally cluster in subpopulations, which are connected through inter-population movement. In ecology, such a “population of populations” is called a <strong>metapopulation</strong>. Metapopulation dynamics are used in a wide range of ecological models, including those of infectious disease dynamics.</p>
+<p>In the case of humans, the populations can be communities, villages, cities, or even countries. If within these communities, there is a high density of people, with many contacts between them, then a disease can potentially spread rapidly within these communities. Indeed, before today’s hygiene standards and widespread vaccination (at least in some parts of the world), infectious disease spread was rampant in large, high-density cities. These outbreaks would then occasionally spread to smaller communities through means of human transportation. If the density is too low, or the disease runs out of susceptible hosts, local extinction of the disease can occur. Later on, when the pool of susceptible hosts has increased sufficiently through births and immigration, a local outbreak can again occur.</p>
+<p>A well-described example of these dynamics is found in measles. Measles is an exclusively human, highly transmissible viral disease. With an R<sub>0</sub> estimate of up to 20, it is almost certainly the most contagious directly transmissible human pathogen (vector-borne diseases such as malaria may locally attain R<sub>0</sub> values of 3,000 <span class="citation" data-cites="smith2007revisiting">(<a href="references.html#ref-smith2007revisiting" role="doc-biblioref">Smith et al. 2007</a>)</span>). As a childhood disease, measles has in the past been responsible for millions of deaths. Because measles is so contagious, it can spread through a susceptible population very quickly. Importantly, measles is a strongly immunizing disease - meaning that infection provides lifelong sterilizing immunity - which is why it can rapidly run out of susceptibles. Unless transmission chains can be sustained through births or immigration of susceptible individuals, the disease will locally go extinct. This is where the concept of a <strong>critical community size</strong> comes in. The critical community size is the size of a community under which a disease will locally go extinct because the density of susceptible hosts is too low. For measles, the critical community size is estimated to be around 250,000 to 500,000 individuals. Above this threshold (and absent vaccines), measles can persist indefinitely, as there are always sufficient numbers of susceptible newborns to infect, and sustain transmission chains. Below this threshold, new outbreaks need to be seeded by import from other communities. Recent molecular evidence suggests that the measles virus diverged from the (now extinct) cattle pathogen Rinderpest morbillivirus about 2,600 years ago <span class="citation" data-cites="dux2020measles">(<a href="references.html#ref-dux2020measles" role="doc-biblioref"><span class="nocase">Düx et al.</span> 2020</a>)</span>, a date which is in line with the rise of human urbanization and large-scale settlements.</p>
+<div id="fig-measles-london" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-measles-london-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch4/measles_london.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-measles-london-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.10: Measles epidemics in London. Panel A shows bi-weekly reported incidence in red, and a deterministic model prediction in blue. Panel B shows annual birth rates. Note how the post-war birth rate increase led to more frequent waves. Modified from <span class="citation" data-cites="grenfell2002dynamics">Grenfell et al. (<a href="references.html#ref-grenfell2002dynamics" role="doc-biblioref">2002</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<p>Such spatiotemporal dynamics are generally described as <strong>forest fire dynamics</strong>. Using a dataset of measles cases in the pre-vaccine era in England and Wales, measles dynamics were shown <span class="citation" data-cites="grenfell2001travelling">(<a href="references.html#ref-grenfell2001travelling" role="doc-biblioref">Grenfell et al. 2001</a>)</span> to follow a pattern of regular outbreaks in large cities, which “sparked” outbreaks in smaller towns nearby where local extinction prevented measles to persist.</p>
+<p>Spatial dynamics thus depend critically on the transportation flows between different locations, both over shorter and longer distances. Especially the long-distance transportation flows have in recent decades expanded massively in the wake of globalization. Given the enormous international traffic flows enabled through air travel, communities on opposite sides of the planet are now just a few days away from each other. The COVID-19 pandemic once again provides a striking example of these dynamics. An outbreak that began in Wuhan, China, quickly sparked local outbreaks across the globe, which developed into a large-scale, ongoing pandemic. After first being reported in Wuhan on the 31st of December, 2019, the disease had already spread to at least 26 additional countries within one month. Digital data sources such as mobile phones provide a unique opportunity to quantify human movement, something we will look into in detail in later chapters. For example, mobile phone data provided information on the population flow through Wuhan in the early weeks of the COVID-19 pandemic, accurately predicting the frequency and geographical distribution of cases <span class="citation" data-cites="jia2020population">(<a href="references.html#ref-jia2020population" role="doc-biblioref">Jia et al. 2020</a>)</span>.</p>
+</section>
+</section>
+<section id="vaccination" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="vaccination"><span class="header-section-number">4.6</span> Vaccination</h2>
+<p>Vaccines are arguably one of the greatest inventions of all time. In terms of numbers of lives saved, or numbers of deaths prevented, vaccines are a strong contender for the first place, along with nitrogen-fixation technology (Haber-Bosch), blood transfusion, and other inventions that profoundly changed the course of humanity.</p>
+<p>The concept of vaccines is deceptively simple with just a basic understanding of immunology. Vaccines essentially trick the body into developing immune memory against a pathogen, without exposing the body to the risk of a natural infection by that pathogen. A precursor to vaccination was <strong>variolation</strong>, which specifically refers to the practice of deliberate inoculation with smallpox from another patient in hope of a milder disease course (mortality ~ 2%), compared to natural infection (mortality ~30%). Variolation dates back to the 16th century or even earlier, but was later replaced by the first vaccine, the smallpox vaccine, invented by Edward Jenner. Notably, Jenner almost died of a smallpox infection caused by variolation in his childhood. Towards the end of the 18th century, Jenner built on the observation that people infected with cowpox by cattle generally did not get smallpox. Today, we understand the reasons why: cowpox infection triggers immune memory that can recognize and neutralize a smallpox infection. The early smallpox vaccine contained cowpox virus, but the active ingredient was eventually changed to vaccinia virus, which belongs to the same virus family (<em>Poxviridae</em>) as smallpox and cowpox. The smallpox vaccine alone saved hundreds of millions of lives, and eventually led to the only successful eradication of a human pathogen so far; but the impact on other diseases was equally profound.</p>
+<p>The effect of vaccination depends on the type of immunity that the vaccine induces. In the same way that immunity through natural infection can be lifelong, or waning, immunity through vaccination can have various consequences. For example, vaccination with two doses of the measles vaccine provides lifelong immunity in the vast majority of people, and milder disease in those who nevertheless catch measles. In contrast, the COVID-19 vaccines famously do not provide infection-blocking immunity, but they do provide strong protection against severe disease outcomes.</p>
+<p>There are different types of vaccines. The first type is <strong>whole pathogen vaccines</strong>, which contain whole pathogens that have either been weakened (attenuated) or killed. An example is the MMR vaccine, which contains live measles, mumps, and rubella viruses that have been attenuated. Flu vaccines also contain whole pathogens that have been weakened or killed. The second type is <strong>subunit, or acellular vaccines</strong>, which do not contain whole pathogens, but parts of it, typically parts of the surface of the pathogen, or toxoids, which are inactivated toxins that that pathogen would produce normally. The whooping cough (pertussis) vaccine is a good example, as it is composed of viral proteins and a modified version of the pertussis toxin. Notably, the pertussis vaccine is also available as a whole pathogen vaccine.</p>
+<p>Most current vaccines are either whole pathogen vaccines or subunit vaccines. In recent decades, however, two new types of vaccines have been developed. <strong>Nucleic acid vaccines</strong> are vaccines that contain genetic instructions of the pathogen, which the machinery in human cells then uses to create pathogenic subunits (e.g.&nbsp;proteins). Famously, three COVID-19 vaccines are based on this technology. The vaccines by Moderna and BioNTech-Pfizer are <em>mRNA vaccines</em> that do not contain any viral proteins, but rather mRNA of the SARS-CoV-2 spike protein, which is then used by the human cells to manufacture the protein, triggering an immune response against it. The vaccine made by AstraZeneca uses a modified chimpanzee adenovirus - which is itself harmless for humans - as a delivery vehicle for the genetic sequence of the SARS-CoV-2 spike protein.</p>
+<p>Vaccines, like any other pharmacological intervention, are not perfect. Their effectiveness must be continuously evaluated. Even highly effective vaccines can lead to non-intuitive phenomena. We have seen in the chapter on diagnostic tests that a highly accurate test can nevertheless have a low predictive value, if prevalence is low. A similar phenomenon occurs with highly effective vaccines under low prevalence circumstances. Consider the example of a 2014/2015 measles outbreak in California, where it was observed that over 80% of the cases were doubly vaccinated. How is this possible with a vaccine that has a 99% efficacy? We can once again turn to Bayes’ theorem, and calculate the probability of being vaccinated, given that one has been infected, <span class="math inline">\(P(V|I)\)</span>, like so:</p>
+<p><span class="math inline">\(P(V|I) = \frac{P(I|V) P(V)}{P(I)}\)</span></p>
+<p>Let’s first look at the numerator. The probability of being infected despite vaccination, <span class="math inline">\(P(I|V)\)</span>, is <span class="math inline">\(1 - vaccine\ efficacy\)</span>, or <span class="math inline">\(1 - V_e\)</span>. The probability of being vaccinated is simply the vaccine coverage, <span class="math inline">\(c\)</span>. The numerator is thus <span class="math inline">\(c(1 - V_e)\)</span>.</p>
+<p>The denominator, <span class="math inline">\(P(I)\)</span>, is the probability of infection, independent of vaccination status, which can come about in two ways. Either, one gets vaccinated, and then infected despite vaccination, which is <span class="math inline">\(P(V) P(I|V)\)</span>; or one doesn’t get vaccinated, and then infected without the vaccine, which is <span class="math inline">\(P(¬V) P(I|¬V)\)</span>. Thus, the full denominator is <span class="math inline">\(P(V) P(I|V) + P(¬V) P(I|¬V)\)</span>. We simplify this by replacing <span class="math inline">\(P(I|V)\)</span> with <span class="math inline">\(1 - V_e\)</span>; <span class="math inline">\(P(V)\)</span> by <span class="math inline">\(c\)</span>; <span class="math inline">\(P(¬V)\)</span> by <span class="math inline">\(1-c\)</span>; and <span class="math inline">\(P(I|¬V)\)</span> by 1, as we can safely assume that measles infection is guaranteed when not vaccinated. The denominator thus becomes <span class="math inline">\(c(1 - V_e) + 1 - c\)</span>, which further simplifies to <span class="math inline">\(1 - (c * V_e)\)</span>.</p>
+<p>We thus have the relatively simple formula <span class="math inline">\(P(V|I) = \frac{c(1 - V_e)}{1 - (c * V_e)}\)</span>.</p>
+<p>If we assume that vaccination coverage is 95%, and vaccine efficacy is 99%, we obtain a value of <span class="math inline">\(P(V|I) = 16\%\)</span>. We would thus have to expect that about 16% of those infected are vaccinated - despite the very high efficacy of the vaccine. The relationship for a number of measles outbreaks is shown in <a href="#fig-vaccination-coverage" class="quarto-xref">Figure&nbsp;<span>4.11</span></a>.</p>
+<div id="fig-vaccination-coverage" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vaccination-coverage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch4/vaccination_coverage.png" class="img-fluid figure-img" width="500">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vaccination-coverage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.11: Relationship between vaccination coverage and vaccinated cases in four different measles outbreaks. Source: <span class="citation" data-cites="althaus2015measles">Althaus and Salathé (<a href="references.html#ref-althaus2015measles" role="doc-biblioref">2015</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>Shortly after the rollout of the COVID-19 vaccines, similar calculations were performed when it was observed that a substantial number of vaccinated people became infected. However, as it soon became clear, the COVID-19 vaccines, unlike the measles vaccine, were not infection-blocking.</p>
+<section id="herd-immunity" class="level4">
+<h4 class="anchored" data-anchor-id="herd-immunity">Herd immunity</h4>
+<p>As we have seen, vaccines can have two main effects. The first effect is to reduce disease severity. However, vaccines can also be infection-blocking. This is even better, because no infection automatically means no disease. With infection-blocking vaccines, we can observe the phenomenon of <strong>herd immunity</strong>, which means the additional protective effect of vaccines on those who have no immunity, either because they cannot establish it biologically, or because they are not vaccinated. Infection-blocking immunity does not only protect the immune person from getting infected and developing disease, but it also protects other people indirectly from getting infected by that person.</p>
+<p>Disease outbreaks ultimately come to an end when the disease runs out of susceptible hosts. If an infected host cannot at least infect one other host on average (R<sub>e</sub> &lt; 1), the outbreak will recede (and no new outbreaks will occur). Infection-blocking vaccines reduce the number of susceptible hosts, thereby reducing R<sub>e</sub>. The question thus naturally arises, what is the necessary vaccination coverage for herd immunity to be sufficiently high so that R<sub>e</sub> &lt; 1? The answer is that under the assumption of homogenous mixing, and a random distribution of the vaccine, the necessary vaccination coverage needs to be</p>
+<p><span class="math display">\[c &gt; 1 - (\frac{1}{R_0})\]</span></p>
+<p>Consider again, for example, the case of measles, assuming an R<sub>0</sub> of 20, which means that each infection on average causes 20 more infections. It is easy to see that in order for R<sub>e</sub> to be less than 1, at least 19 - or 95% - of the 20 infections need to be prevented. It’s important to note, however, that herd immunity is not a binary outcome. The effect of herd immunity - indirect protection through fewer infected hosts - exists even when immunity is low. Colloquially, however, the term herd immunity is generally used to describe the situation when it is strong enough to stop or prevent outbreaks.</p>
+</section>
+</section>
+<section id="control" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="control"><span class="header-section-number">4.7</span> Control</h2>
+<p>Given the substantial health burden imposed by infectious diseases, there is great interest in ways to prevent, or control infectious disease spread. There is a general distinction between <strong>non-pharmaceutical interventions</strong>, or NPIs, and <strong>pharmaceutical interventions</strong> such as vaccines and antibiotics.</p>
+<p>For pharmaceutical interventions, we can draw a further distinction between <strong>pre-exposure</strong> interventions, i.e.&nbsp;interventions to prevent infection, and <strong>post-exposure</strong> interventions, i.e.&nbsp;interventions to treat the disease (or at least to reduce or to prevent its transmission). Some post-exposure interventions, if given very early after exposure (often within hours), can prevent the development of the disease in the first place, for example in Rabies (which otherwise has a 100% lethality). For pre-exposure prevention, vaccines are the dominant pharmaceutical intervention. However, as discussed above, not all vaccines are infection-blocking, but rather reduce severity, and / or reduce the chance of transmission <span class="citation" data-cites="tan2023infectiousness">(<a href="references.html#ref-tan2023infectiousness" role="doc-biblioref">Tan et al. 2023</a>)</span>. For HIV/AIDS, where currently no vaccine exists, so-called pre-exposure prophylaxis (PrEP) in the form of antiviral drugs has been shown to be able to reduce the risk of an HIV infection with an effectiveness of close to 100% <a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>.</p>
+<p>On the treatment side, the biggest impact has been made with <strong>antibiotics</strong> against bacterial infections, a revolution in medicine that has saved hundreds of millions of lives. In just about 100 years, bacterial infections have gone from being an enormous and ever-present health burden with substantial mortality, to a generally treatable condition. Before the industrial production of antibiotics, bacterial diseases such as the plague or tuberculosis would regularly kill millions of people, often in short periods of time. Simple throat or ear infections could quickly turn deadly. Antibiotics changed all of this. However, today, bacteria have evolved resistance against antibiotics. Antibiotic resistance is a serious and growing concern, with many public health agencies placing it among the top major public health concerns that need urgent addressing.</p>
+<p>For viruses, most treatments are in the form of antiviral drugs, such as antiretroviral therapy, or ART, against HIV. Antiviral drugs against respiratory viral diseases are still rare. Oseltamivir is an antiviral drug against the influenza virus, and has been stockpiled by many governments to prepare for an eventual influenza pandemic <span class="citation" data-cites="colizza2007modeling">(<a href="references.html#ref-colizza2007modeling" role="doc-biblioref">Colizza et al. 2007</a>)</span>, but concerns about limited efficacy remain <span class="citation" data-cites="jefferson2014oseltamivir">(<a href="references.html#ref-jefferson2014oseltamivir" role="doc-biblioref">Jefferson et al. 2014</a>)</span>. For COVID-19, multiple antiviral drugs such as remdesivir and nirmatrelvir have been shown to be effective in reducing disease severity under certain circumstances <span class="citation" data-cites="arbel2022nirmatrelvir">(<a href="references.html#ref-arbel2022nirmatrelvir" role="doc-biblioref"><span class="nocase">Arbel et al.</span> 2022</a>)</span>. Another line of treatment is provided by monoclonal antibodies (mABs), which have also been used during the COVID-19 pandemic, with mixed results <span class="citation" data-cites="hirsch2022sars">(<a href="references.html#ref-hirsch2022sars" role="doc-biblioref"><span class="nocase">Hirsch et al.</span> 2022</a>)</span>. As with bacteria, there is concern about the evolution of resistance against these antiviral drugs.</p>
+<p>At the beginning of an outbreak of an emerging disease, there are typically no pharmaceutical interventions at hand, as the development of vaccines and therapeutics takes time. At this stage, infection control is entirely managed through NPIs. The COVID-19 pandemic provides a recent example of the numerous attempts to control infectious disease spread. The so-called <strong>“Swiss cheese model”</strong> is a useful metaphor for the idea that while none of the attempts are sufficient to control the spread of infectious disease on their own, they may nevertheless do so in combination. The fundamental idea is as follows. A pathogen needs to find its way into a susceptible host in order to infect the host and transmit to the next host. In the Swiss cheese model, every attempt to prevent this from happening is thought of as a layer of Swiss cheese with holes (the model should thus be called the Emmental cheese model, as most Swiss cheese does not have holes). The layer of cheese is capable of stopping the threat, metaphorically, but it doesn’t work sufficiently well, and the threat passes through one of the holes in the cheese layer. By combining and stacking multiple layers of the cheese, the system manages to prevent the threat from passing through all layers (<a href="#fig-swiss-cheese" class="quarto-xref">Figure&nbsp;<span>4.12</span></a>). Some measures like border closure are entirely government-driven. Others, such as social distancing, are largely left to individuals. Some, such as contact tracing, require a collaboration of both.</p>
+<div id="fig-swiss-cheese" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-swiss-cheese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch4/swiss_cheese.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-swiss-cheese-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.12: The Swiss Cheese Model of threat reduction. The arrows represent the threads - for example the transmission of a pathogen. The cheese layers represent the measures taken for threat prevention. No individual layer is capable of eliminating the threat.
+</figcaption>
+</figure>
+</div>
+<p>In what follows, we are going to look at some of the most common NPIs taken during the COVID-19 pandemic.</p>
+<section id="border-closure-and-control" class="level4">
+<h4 class="anchored" data-anchor-id="border-closure-and-control">Border closure and control</h4>
+<p>One of the most significant measures taken during the COVID-19 pandemic was the closure of borders. Such closures were particularly pronounced in countries like Australia and New Zealand, where borders weren’t fully open for two years. Countries with substantial cross-border travel, especially non-tourism travel (i.e.&nbsp;cross-border workers), faced significant economic challenges with border closures. In addition, border closures were at times instituted in the short term, for example in the early phase of the emergence of new variants. The effect of border closures remains hard to quantify <span class="citation" data-cites="burns2021international">(<a href="references.html#ref-burns2021international" role="doc-biblioref"><span class="nocase">Burns et al.</span> 2021</a>)</span>. Border closures are socially and economically costly, and in most cases delay the importation of cases, rather than truly prevent them.</p>
+<p>Many countries instituted border controls over an extended period of time, rather than full border closures. This allowed countries to keep the borders open, while reducing the importation of cases. Border controls ranged from having to demonstrate a negative test and / or provide proof of vaccination, to 14-day quarantine upon arrival with multiple testings.</p>
+<p>At this point, it’s important to make a clear distinction between quarantine and isolation. Isolation refers to the isolation of a case, i.e.&nbsp;where we are certain that the person is infected. The idea is that an infectious person reduces all contacts and thus cannot pass on the disease. Quarantine is a precautionary isolation, i.e.&nbsp;where we do not currently know for certain if the person is infected, but there is a risk, e.g.&nbsp;due to a possible exposure. Quarantines were first instituted in the mediterranean region during the plague epidemics in the 14th century, when ships arriving at ports were not allowed to land for 40 days. This allowed the local authorities to ensure that there was no plague on board <span class="citation" data-cites="tognotti2013lessons">(<a href="references.html#ref-tognotti2013lessons" role="doc-biblioref">Tognotti 2013</a>)</span>. Why 40 days were chosen is unknown, but the number forty gave the quarantine its name (e.g.&nbsp;“quarante” in French, “quaranta” in Italian).</p>
+<p>Today, if quarantines are applied, their length is generally determined by the incubation period of the disease. Because the incubation period has some variance, quarantine periods are typically determined by the values in the distribution that are longer. For example, early estimates of the incubation period of SARS-CoV-2 were reported to be 14 days at the 99th percentile <span class="citation" data-cites="lauer2020incubation">(<a href="references.html#ref-lauer2020incubation" role="doc-biblioref">Lauer et al. 2020</a>)</span>, and thus the standard quarantine recommendations were generally set at 14 days. Over time, many countries reduced the duration of quarantines, or implemented a test-and-release strategy to ease the burden of quarantines. Based on available data on incubation periods, infectivity, and accuracy of tests, one can develop mathematical models to quantify the impact of quarantine duration on COVID-19 transmission <span class="citation" data-cites="ashcroft2021quantifying">(<a href="references.html#ref-ashcroft2021quantifying" role="doc-biblioref">Ashcroft et al. 2021</a>)</span>.</p>
+</section>
+<section id="social-and-physical-distancing" class="level4">
+<h4 class="anchored" data-anchor-id="social-and-physical-distancing">Social and physical distancing</h4>
+<p>Social and physical distancing refers to the strategy of keeping distance from others in order to limit disease transmission. The concept is largely based on the assumption of droplet transmission, which for SARS-CoV-2 is an outdated assumption, as we’ve seen previously. Nevertheless, even with aerosol transmission which can go over longer distances, close proximity transmission is still possible, and indeed common. In the early stages of the COVID-19 pandemic, most public health authorities recommended a distance of 1-2 meters. While the literature mostly uses the term <em>social distancing</em>, the high cost of social isolation on mental well-being during the pandemic has led to a shift of terminology, from social distancing to physical distancing. Social contacts were indeed encouraged, which can also be held digitally.</p>
+</section>
+<section id="closures-schools-restaurants-events-etc." class="level4">
+<h4 class="anchored" data-anchor-id="closures-schools-restaurants-events-etc.">Closures (Schools, restaurants, events, etc.)</h4>
+<p>Most disease transmission happens where people gather and, in doing so, create many contacts for disease transmission. Closures are a strategy to prevent such gatherings by prohibiting them altogether. The most common closures during the COVID-19 pandemic were school closures, restaurant closures, and event prohibitions. While all NPIs have their costs, closures are particularly costly for everyone involved.</p>
+<p>The effect of school closures is perhaps best studied, but nevertheless still poorly understood. Data on influenza has shown that school holidays have a pronounced effect on preventing seasonal influenza cases <span class="citation" data-cites="cauchemez2008estimating">(<a href="references.html#ref-cauchemez2008estimating" role="doc-biblioref">Cauchemez et al. 2008</a>)</span>. The likely reason is that during holidays, there is less mixing among children, which transmit influenza to each other and then bring it home to their households. However, the epidemiological effect of prolonged school closures remains unclear. Much depends on the contact patterns that will be established in place of the ones that are prevented by school closures. Furthermore, school closures are severely disruptive to the lives of parents, which can be very challenging particularly also for healthcare workers, whose presence is essential during health crises. Furthermore, there is now increasing evidence that school closures are detrimental to the academic advancement of children, an effect that is most pronounced in children from disadvantaged households <span class="citation" data-cites="engzell2021learning">(<a href="references.html#ref-engzell2021learning" role="doc-biblioref">Engzell et al. 2021</a>)</span>.</p>
+</section>
+<section id="test-contact-tracing-isolation-and-quarantine" class="level4">
+<h4 class="anchored" data-anchor-id="test-contact-tracing-isolation-and-quarantine">Test, contact tracing, isolation, and quarantine</h4>
+<p>The strategy of testing, tracing, quarantine, and isolation - <strong>TTIQ</strong> - is a bedrock of infectious disease control. The basic concept is to (i) use testing as a means to identify infected people, (ii) isolate them, (iii) trace their contacts, and (iv) quarantine them. If done perfectly, it is clear that all infection chains would be stopped, and an outbreak could be brought under control. In reality, however, there are a number of difficulties that make TTIQ less than perfect. First, it is difficult to capture all cases with testing, as mass testing is resource-intensive, and tests are typically not 100% accurate, as we’ve seen in a previous chapter. Second, tracing is even more resource-intensive, and very difficult to do thoroughly (we will discuss contact tracing in great detail in a later chapter on digital contact tracing). Lastly, depending on the type of contacts, and the incidence of the disease in the population, the number of people having to go into quarantine could be massive.</p>
+<p>As should be obvious, the effects of contact tracing will be most pronounced in the early stages of an outbreak, when case numbers are still low (this is generally true for controlling infectious disease outbreaks: controlling small outbreaks is much easier and less costly than controlling large outbreaks). Once an outbreak starts growing rapidly, control through TTIQ becomes very difficult for the reasons just mentioned. This is why during the COVID-19 pandemic, some countries resorted to <em>lockdowns</em>, which are a sort of mass quarantine, where everybody is sent into precautionary isolation. Thus, TTIQ should be thought of as a potentially high-precision “lockdown”, where only a small fraction of a population must isolate in order to prevent an outbreak from growing.</p>
+<p>The key epidemiological parameters that most strongly affect the success of TTIQ are R<sub>0</sub>, and the extent to which pre-symptomatic or fully asymptomatic transmission occurs <span class="citation" data-cites="fraser2004factors">(<a href="references.html#ref-fraser2004factors" role="doc-biblioref">Fraser et al. 2004</a>)</span>. If R<sub>0</sub> is high, the number of contacts that have to be successfully traced and quarantined is correspondingly high as well. If there is substantial pre-symptomatic or fully asymptomatic transmission, contact tracing has to be very fast and thorough in order to be able to isolate people even without symptoms. The importance of the latter factor mustn’t be underestimated - it is likely the key factor that made SARS-CoV-1 controllable, but not SARS-CoV-2. Pre-symptomatic or fully asymptomatic transmission is virtually unknown in SARS-CoV-1, while it is very common in SARS-CoV-2. Asymptomatic infection with SARS-CoV-1 was estimated to be in the single digital percentages, and transmission from those infections rare or absent<span class="citation" data-cites="wilder2005asymptomatic">(<a href="references.html#ref-wilder2005asymptomatic" role="doc-biblioref">Wilder-Smith et al. 2005</a>)</span>. In contrast, while fully asymptomatic infection with SARS-CoV-2 remained rare <span class="citation" data-cites="buitrago2022occurrence">(<a href="references.html#ref-buitrago2022occurrence" role="doc-biblioref"><span class="nocase">Buitrago-Garcia et al.</span> 2022</a>)</span>, pre-symptomatic transmission is estimated to account for about half of all transmission events <span class="citation" data-cites="ashcroft2020covid">(<a href="references.html#ref-ashcroft2020covid" role="doc-biblioref">Ashcroft et al. 2020</a>)</span>.</p>
+</section>
+<section id="masks" class="level4">
+<h4 class="anchored" data-anchor-id="masks">Masks</h4>
+<p>Masks represent a physical barrier for droplets and aerosols. There are many different types of masks, but during the pandemic, two types of masks were most often used: surgical masks, and respiratory masks. Surgical masks are loosely fitting, lightweight masks that are meant to act as a physical barrier for large droplets and sprays. Respiratory masks, on the other hand, are specifically designed to filter out airborne particles. There are different standards for respiratory masks, depending on their filtering capacity. The most commonly used standards during the COVID-19 pandemic were FFP2, a European standard, and N95, a US standard. Many governments were initially hesitant to recommend mask-wearing, likely out of a mix of concern about limited mask availability for healthcare workers, and an absence of strong evidence. In addition, while mask-wearing is relatively common in Asia, the topic of masks quickly became politicized in Europe and the US.</p>
+<p>Today, the evidence for masks to reduce disease transmission is relatively strong <span class="citation" data-cites="howard2021evidence">(<a href="references.html#ref-howard2021evidence" role="doc-biblioref"><span class="nocase">Howard et al.</span> 2021</a>)</span>. For example, research based on a physical exposure model and filter penetration experiments founds that the probability of disease transmission during a contact lasting a few minutes between an infectious individual to a susceptible individual was close to 100% when both individuals do not wear a mask; less than 30% when both wear a surgical mask; and less than 0.4% when both wear a well-fitted FFP2 mask <span class="citation" data-cites="bagheri2021upper">(<a href="references.html#ref-bagheri2021upper" role="doc-biblioref">Bagheri et al. 2021</a>)</span>. The risk of infection from both wearing surgical masks to both wearing well-fitted FFP2 masks is thus reduced by about factor 75. Infection risks under different assumptions of mask-wearing of the infectious and susceptible individuals are shown in <a href="#fig-masks" class="quarto-xref">Figure&nbsp;<span>4.13</span></a>.</p>
+<div id="fig-masks" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-masks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch4/masks.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-masks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4.13: The effect of different combinations of masks on the risk of disease transmission from an infectious (i) to a susceptible (s) individual. Source: <span class="citation" data-cites="bagheri2021upper">Bagheri et al. (<a href="references.html#ref-bagheri2021upper" role="doc-biblioref">2021</a>)</span>.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="clean-indoor-air" class="level4">
+<h4 class="anchored" data-anchor-id="clean-indoor-air">Clean indoor air</h4>
+<p>Providing clean indoor air is a key control strategy to prevent the transmission of SARS-CoV-2. Given the strong evidence for aerosol transmission, reducing the exposure to virus-laden aerosols will reduce disease transmission accordingly. Once such aerosols are in the room, they can be cleared in a number of ways, including ventilation, filtration, and disinfection. Ventilation refers to the method of replacing the air with clean fresh air, typically by creating an airflow, either mechanically or by opening windows. Filtration refers to the process of physically filtering aerosol particles. Finally, disinfection refers to the method of destroying pathogens with ultraviolet light.</p>
+<p>The importance of clean indoor air has increased in recent years with the recognition that SARS-CoV-2 is predominantly transmitted by aerosols. Already before the COVID-19 pandemic, evidence of influenza transmission through aerosols has been growing <span class="citation" data-cites="cowling2013aerosol">(<a href="references.html#ref-cowling2013aerosol" role="doc-biblioref"><span class="nocase">Cowling et al.</span> 2013</a>)</span>. A computational model using CO<sub>2</sub> measurements in different rooms in a high school found that if even just half of influenza transmission is due to aerosols, good ventilation could substantially decrease disease transmission <span class="citation" data-cites="smieszek2019assessing">(<a href="references.html#ref-smieszek2019assessing" role="doc-biblioref">Smieszek et al. 2019</a>)</span>. It’s likely that the transmission mode of other respiratory pathogens is also occurring through aerosols. Providing clean indoor air will thus likely increase in importance. Perhaps over time, clean indoor air will become the standard in the same way - and ultimately for the same reasons - that clean drinking water has become the standard for the majority of people.</p>
+</section>
+<section id="hand-and-surface-disinfection" class="level4">
+<h4 class="anchored" data-anchor-id="hand-and-surface-disinfection">Hand and surface disinfection</h4>
+<p>Hand and surface disinfection was a central piece of the COVID-19 control strategy early on in the pandemic, when fomite transmission was still assumed to play a major role. Today, we understand that fomite transmission is negligible for the transmission of SARS-CoV-2 <span class="citation" data-cites="rocha2021fomites meister2022low cheng2022predominant">(<a href="references.html#ref-rocha2021fomites" role="doc-biblioref">Rocha et al. 2021</a>; <a href="references.html#ref-meister2022low" role="doc-biblioref"><span class="nocase">Meister et al.</span> 2022</a>; <a href="references.html#ref-cheng2022predominant" role="doc-biblioref"><span class="nocase">Cheng et al.</span> 2022</a>)</span>. Nevertheless, bacterial infections, especially hospital-acquired infections (HAI), have often been shown to be reduced by improved hand hygiene <span class="citation" data-cites="pittet2006evidence">(<a href="references.html#ref-pittet2006evidence" role="doc-biblioref"><span class="nocase">Pittet et al.</span> 2006</a>)</span>.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-allen2017global" class="csl-entry" role="listitem">
+Allen, Toph, Kris A Murray, Carlos Zambrana-Torrelio, et al. 2017. <span>“Global Hotspots and Correlates of Emerging Zoonotic Diseases.”</span> <em>Nature Communications</em> 8 (1): 1124.
+</div>
+<div id="ref-althaus2015measles" class="csl-entry" role="listitem">
+Althaus, Christian L, and Marcel Salathé. 2015. <span>“Measles Vaccination Coverage and Cases Among Vaccinated Persons.”</span> <em>Emerging Infectious Diseases</em> 21 (8): 1480.
+</div>
+<div id="ref-antia2003role" class="csl-entry" role="listitem">
+Antia, Rustom, Roland R Regoes, Jacob C Koella, and Carl T Bergstrom. 2003. <span>“The Role of Evolution in the Emergence of Infectious Diseases.”</span> <em>Nature</em> 426 (6967): 658–61.
+</div>
+<div id="ref-arbel2022nirmatrelvir" class="csl-entry" role="listitem">
+<span class="nocase">Arbel, Ronen, Yael Wolff Sagy, Moshe Hoshen, et al.</span> 2022. <span>“Nirmatrelvir Use and Severe Covid-19 Outcomes During the Omicron Surge.”</span> <em>New England Journal of Medicine</em> 387 (9): 790–98.
+</div>
+<div id="ref-ashcroft2020covid" class="csl-entry" role="listitem">
+Ashcroft, Peter, Jana S Huisman, Sonja Lehtinen, et al. 2020. <span>“COVID-19 Infectivity Profile Correction.”</span> <em>Swiss Medical Weekly</em> 150 (3132): w20336–36.
+</div>
+<div id="ref-ashcroft2021quantifying" class="csl-entry" role="listitem">
+Ashcroft, Peter, Sonja Lehtinen, Daniel C Angst, Nicola Low, and Sebastian Bonhoeffer. 2021. <span>“Quantifying the Impact of Quarantine Duration on COVID-19 Transmission.”</span> <em>Elife</em> 10: e63704.
+</div>
+<div id="ref-bagheri2021upper" class="csl-entry" role="listitem">
+Bagheri, Gholamhossein, Birte Thiede, Bardia Hejazi, Oliver Schlenczek, and Eberhard Bodenschatz. 2021. <span>“An Upper Bound on One-to-One Exposure to Infectious Human Respiratory Particles.”</span> <em>Proceedings of the National Academy of Sciences</em> 118 (49): e2110117118.
+</div>
+<div id="ref-behr2018revisiting" class="csl-entry" role="listitem">
+Behr, Marcel A, Paul H Edelstein, and Lalita Ramakrishnan. 2018. <span>“Revisiting the Timetable of Tuberculosis.”</span> <em>Bmj</em> 362.
+</div>
+<div id="ref-bonilla2010adaptive" class="csl-entry" role="listitem">
+Bonilla, Francisco A, and Hans C Oettgen. 2010. <span>“Adaptive Immunity.”</span> <em>Journal of Allergy and Clinical Immunology</em> 125 (2): S33–40.
+</div>
+<div id="ref-breuer2020origin" class="csl-entry" role="listitem">
+Breuer, Judith. 2020. <span>“The Origin and Migration of Varicella Zoster Virus Strains.”</span> In <em>The Journal of Infectious Diseases</em>, No. 8, vol. 221. Oxford University Press US.
+</div>
+<div id="ref-buitrago2022occurrence" class="csl-entry" role="listitem">
+<span class="nocase">Buitrago-Garcia, Diana, Aziz Mert Ipekci, Leonie Heron, et al.</span> 2022. <span>“Occurrence and Transmission Potential of Asymptomatic and Presymptomatic SARS-CoV-2 Infections: Update of a Living Systematic Review and Meta-Analysis.”</span> <em>PLoS Medicine</em> 19 (5): e1003987.
+</div>
+<div id="ref-burns2021international" class="csl-entry" role="listitem">
+<span class="nocase">Burns, Jacob, Ani Movsisyan, Jan M Stratil, et al.</span> 2021. <span>“International Travel-Related Control Measures to Contain the COVID-19 Pandemic: A Rapid Review.”</span> <em>Cochrane Database of Systematic Reviews</em>, no. 3.
+</div>
+<div id="ref-carlson2022climate" class="csl-entry" role="listitem">
+Carlson, Colin J, Gregory F Albery, Cory Merow, et al. 2022. <span>“Climate Change Increases Cross-Species Viral Transmission Risk.”</span> <em>Nature</em> 607 (7919): 555–62.
+</div>
+<div id="ref-cauchemez2008estimating" class="csl-entry" role="listitem">
+Cauchemez, Simon, Alain-Jacques Valleron, Pierre-Yves Boelle, Antoine Flahault, and Neil M Ferguson. 2008. <span>“Estimating the Impact of School Closure on Influenza Transmission from Sentinel Data.”</span> <em>Nature</em> 452 (7188): 750–54.
+</div>
+<div id="ref-cheng2022predominant" class="csl-entry" role="listitem">
+<span class="nocase">Cheng, Pan, Kaiwei Luo, Shenglan Xiao, et al.</span> 2022. <span>“Predominant Airborne Transmission and Insignificant Fomite Transmission of SARS-CoV-2 in a Two-Bus COVID-19 Outbreak Originating from the Same Pre-Symptomatic Index Case.”</span> <em>Journal of Hazardous Materials</em> 425: 128051.
+</div>
+<div id="ref-colizza2007modeling" class="csl-entry" role="listitem">
+Colizza, Vittoria, Alain Barrat, Marc Barthelemy, Alain-Jacques Valleron, and Alessandro Vespignani. 2007. <span>“Modeling the Worldwide Spread of Pandemic Influenza: Baseline Case and Containment Interventions.”</span> <em>PLoS Medicine</em> 4 (1): e13.
+</div>
+<div id="ref-cowling2009estimation" class="csl-entry" role="listitem">
+Cowling, Benjamin J, Vicky J Fang, Steven Riley, JS Malik Peiris, and Gabriel M Leung. 2009. <span>“Estimation of the Serial Interval of Influenza.”</span> <em>Epidemiology (Cambridge, Mass.)</em> 20 (3): 344.
+</div>
+<div id="ref-cowling2013aerosol" class="csl-entry" role="listitem">
+<span class="nocase">Cowling, Benjamin J, Dennis KM Ip, Vicky J Fang, et al.</span> 2013. <span>“Aerosol Transmission Is an Important Mode of Influenza a Virus Spread.”</span> <em>Nature Communications</em> 4 (1): 1–6.
+</div>
+<div id="ref-dux2020measles" class="csl-entry" role="listitem">
+<span class="nocase">Düx, Ariane, Sebastian Lequime, Livia Victoria Patrono, et al.</span> 2020. <span>“Measles Virus and Rinderpest Virus Divergence Dated to the Sixth Century BCE.”</span> <em>Science</em> 368 (6497): 1367–70.
+</div>
+<div id="ref-engzell2021learning" class="csl-entry" role="listitem">
+Engzell, Per, Arun Frey, and Mark D Verhagen. 2021. <span>“Learning Loss Due to School Closures During the COVID-19 Pandemic.”</span> <em>Proceedings of the National Academy of Sciences</em> 118 (17): e2022376118.
+</div>
+<div id="ref-evans2015fever" class="csl-entry" role="listitem">
+Evans, Sharon S, Elizabeth A Repasky, and Daniel T Fisher. 2015. <span>“Fever and the Thermal Regulation of Immunity: The Immune System Feels the Heat.”</span> <em>Nature Reviews Immunology</em> 15 (6): 335–49.
+</div>
+<div id="ref-fraser2004factors" class="csl-entry" role="listitem">
+Fraser, Christophe, Steven Riley, Roy M Anderson, and Neil M Ferguson. 2004. <span>“Factors That Make an Infectious Disease Outbreak Controllable.”</span> <em>Proceedings of the National Academy of Sciences</em> 101 (16): 6146–51.
+</div>
+<div id="ref-ghafari2021mechanistic" class="csl-entry" role="listitem">
+Ghafari, Mahan, Peter Simmonds, Oliver G Pybus, and Aris Katzourakis. 2021. <span>“A Mechanistic Evolutionary Model Explains the Time-Dependent Pattern of Substitution Rates in Viruses.”</span> <em>Current Biology</em> 31 (21): 4689–96.
+</div>
+<div id="ref-grenfell2002dynamics" class="csl-entry" role="listitem">
+Grenfell, Bryan T, Ottar N Bjørnstad, and Bärbel F Finkenstädt. 2002. <span>“Dynamics of Measles Epidemics: Scaling Noise, Determinism, and Predictability with the TSIR Model.”</span> <em>Ecological Monographs</em> 72 (2): 185–202.
+</div>
+<div id="ref-grenfell2001travelling" class="csl-entry" role="listitem">
+Grenfell, Bryan T, Ottar N Bjørnstad, and Jens Kappey. 2001. <span>“Travelling Waves and Spatial Hierarchies in Measles Epidemics.”</span> <em>Nature</em> 414 (6865): 716–23.
+</div>
+<div id="ref-han2016global" class="csl-entry" role="listitem">
+Han, Barbara A, Andrew M Kramer, and John M Drake. 2016. <span>“Global Patterns of Zoonotic Disease in Mammals.”</span> <em>Trends in Parasitology</em> 32 (7): 565–77.
+</div>
+<div id="ref-hansen2016infectious" class="csl-entry" role="listitem">
+Hansen, Victoria, Eyal Oren, Leslie K Dennis, and Heidi E Brown. 2016. <span>“Infectious Disease Mortality Trends in the United States, 1980-2014.”</span> <em>Jama</em> 316 (20): 2149–51.
+</div>
+<div id="ref-hirsch2022sars" class="csl-entry" role="listitem">
+<span class="nocase">Hirsch, Caroline, Yun Soo Park, Vanessa Piechotta, et al.</span> 2022. <span>“SARS-CoV-2-Neutralising Monoclonal Antibodies to Prevent COVID-19.”</span> <em>Cochrane Database of Systematic Reviews</em>, no. 6.
+</div>
+<div id="ref-howard2021evidence" class="csl-entry" role="listitem">
+<span class="nocase">Howard, Jeremy, Austin Huang, Zhiyuan Li, et al.</span> 2021. <span>“An Evidence Review of Face Masks Against COVID-19.”</span> <em>Proceedings of the National Academy of Sciences</em> 118 (4): e2014564118.
+</div>
+<div id="ref-iuliano2018estimates" class="csl-entry" role="listitem">
+<span class="nocase">Iuliano, A Danielle, Katherine M Roguski, Howard H Chang, et al.</span> 2018. <span>“Estimates of Global Seasonal Influenza-Associated Respiratory Mortality: A Modelling Study.”</span> <em>The Lancet</em> 391 (10127): 1285–300.
+</div>
+<div id="ref-jefferson2014oseltamivir" class="csl-entry" role="listitem">
+Jefferson, Tom, Mark Jones, Peter Doshi, Elizabeth A Spencer, Igho Onakpoya, and Carl J Heneghan. 2014. <span>“Oseltamivir for Influenza in Adults and Children: Systematic Review of Clinical Study Reports and Summary of Regulatory Comments.”</span> <em>Bmj</em> 348.
+</div>
+<div id="ref-jia2020population" class="csl-entry" role="listitem">
+Jia, Jayson S, Xin Lu, Yun Yuan, Ge Xu, Jianmin Jia, and Nicholas A Christakis. 2020. <span>“Population Flow Drives Spatio-Temporal Distribution of COVID-19 in China.”</span> <em>Nature</em> 582 (7812): 389–94.
+</div>
+<div id="ref-jimenez2022were" class="csl-entry" role="listitem">
+<span class="nocase">Jimenez, Jose L, Linsey C Marr, Katherine Randall, et al.</span> 2022. <span>“What Were the Historical Reasons for the Resistance to Recognizing Airborne Transmission During the COVID-19 Pandemic?”</span> <em>Indoor Air</em> 32 (8): e13070.
+</div>
+<div id="ref-jones2008global" class="csl-entry" role="listitem">
+Jones, Kate E, Nikkita G Patel, Marc A Levy, et al. 2008. <span>“Global Trends in Emerging Infectious Diseases.”</span> <em>Nature</em> 451 (7181): 990–93.
+</div>
+<div id="ref-jones2021estimating" class="csl-entry" role="listitem">
+<span class="nocase">Jones, Terry C, Guido Biele, Barbara Mühlemann, et al.</span> 2021. <span>“Estimating Infectiousness Throughout SARS-CoV-2 Infection Course.”</span> <em>Science</em> 373 (6551): eabi5273.
+</div>
+<div id="ref-klunk2022evolution" class="csl-entry" role="listitem">
+<span class="nocase">Klunk, Jennifer, Tauras P Vilgalys, Christian E Demeure, et al.</span> 2022. <span>“Evolution of Immune Genes Is Associated with the Black Death.”</span> <em>Nature</em>, 1–8.
+</div>
+<div id="ref-kraemer2019past" class="csl-entry" role="listitem">
+<span class="nocase">Kraemer, Moritz UG, Robert C Reiner Jr, Oliver J Brady, et al.</span> 2019. <span>“Past and Future Spread of the Arbovirus Vectors Aedes Aegypti and Aedes Albopictus.”</span> <em>Nature Microbiology</em> 4 (5): 854–63.
+</div>
+<div id="ref-lauer2020incubation" class="csl-entry" role="listitem">
+Lauer, Stephen A, Kyra H Grantz, Qifang Bi, et al. 2020. <span>“The Incubation Period of Coronavirus Disease 2019 (COVID-19) from Publicly Reported Confirmed Cases: Estimation and Application.”</span> <em>Annals of Internal Medicine</em> 172 (9): 577–82.
+</div>
+<div id="ref-lavine2021immunological" class="csl-entry" role="listitem">
+Lavine, Jennie S, Ottar N Bjornstad, and Rustom Antia. 2021. <span>“Immunological Characteristics Govern the Transition of COVID-19 to Endemicity.”</span> <em>Science</em> 371 (6530): 741–45.
+</div>
+<div id="ref-lehtinen2021relationship" class="csl-entry" role="listitem">
+Lehtinen, Sonja, Peter Ashcroft, and Sebastian Bonhoeffer. 2021. <span>“On the Relationship Between Serial Interval, Infectiousness Profile and Generation Time.”</span> <em>Journal of the Royal Society Interface</em> 18 (174): 20200756.
+</div>
+<div id="ref-lemaitre2012mortality" class="csl-entry" role="listitem">
+Lemaitre, Magali, Fabrice Carrat, Gregoire Rey, Mark Miller, Lone Simonsen, and Cecile Viboud. 2012. <em>Mortality Burden of the 2009 a/H1N1 Influenza Pandemic in France: Comparison to Seasonal Influenza and the a/H3N2 Pandemic</em>.
+</div>
+<div id="ref-lessler2009incubation" class="csl-entry" role="listitem">
+Lessler, Justin, Nicholas G Reich, Ron Brookmeyer, Trish M Perl, Kenrad E Nelson, and Derek AT Cummings. 2009. <span>“Incubation Periods of Acute Respiratory Viral Infections: A Systematic Review.”</span> <em>The Lancet Infectious Diseases</em> 9 (5): 291–300.
+</div>
+<div id="ref-leung2021transmissibility" class="csl-entry" role="listitem">
+Leung, Nancy HL. 2021. <span>“Transmissibility and Transmission of Respiratory Viruses.”</span> <em>Nature Reviews Microbiology</em> 19 (8): 528–45.
+</div>
+<div id="ref-lipsitch2003transmission" class="csl-entry" role="listitem">
+<span class="nocase">Lipsitch, Marc, Ted Cohen, Ben Cooper, et al.</span> 2003. <span>“Transmission Dynamics and Control of Severe Acute Respiratory Syndrome.”</span> <em>Science</em> 300 (5627): 1966–70.
+</div>
+<div id="ref-liu2022estimating" class="csl-entry" role="listitem">
+Liu, Yanwen, Shi Zhao, Sukhyun Ryu, Jinjun Ran, Junhua Fan, and Daihai He. 2022. <span>“Estimating the Incubation Period of SARS-CoV-2 Omicron BA. 1 Variant in Comparison with That During the Delta Variant Dominance in South Korea.”</span> <em>One Health</em> 15: 100425.
+</div>
+<div id="ref-lloyd2005superspreading" class="csl-entry" role="listitem">
+Lloyd-Smith, James O, Sebastian J Schreiber, P Ekkehard Kopp, and Wayne M Getz. 2005. <span>“Superspreading and the Effect of Individual Variation on Disease Emergence.”</span> <em>Nature</em> 438 (7066): 355–59.
+</div>
+<div id="ref-ma2018quantifying" class="csl-entry" role="listitem">
+Ma, Y, CR Horsburgh, Laura F White, and Helen E Jenkins. 2018. <span>“Quantifying TB Transmission: A Systematic Review of Reproduction Number and Serial Interval Estimates for Tuberculosis.”</span> <em>Epidemiology &amp; Infection</em> 146 (12): 1478–94.
+</div>
+<div id="ref-manica2022intrinsic" class="csl-entry" role="listitem">
+<span class="nocase">Manica, Mattia, Alfredo De Bellis, Giorgio Guzzetta, et al.</span> 2022. <span>“Intrinsic Generation Time of the SARS-CoV-2 Omicron Variant: An Observational Study of Household Transmission.”</span> <em>The Lancet Regional Health–Europe</em> 19.
+</div>
+<div id="ref-may2006network" class="csl-entry" role="listitem">
+May, Robert M. 2006. <span>“Network Structure and the Biology of Populations.”</span> <em>Trends in Ecology &amp; Evolution</em> 21 (7): 394–99.
+</div>
+<div id="ref-meister2022low" class="csl-entry" role="listitem">
+<span class="nocase">Meister, Toni Luise, Marielen Dreismeier, Elena Vidal Blanco, et al.</span> 2022. <span>“Low Risk of Severe Acute Respiratory Syndrome Coronavirus 2 Transmission by Fomites: A Clinical Observational Study in Highly Infectious Coronavirus Disease 2019 Patients.”</span> <em>The Journal of Infectious Diseases</em> 226 (9): 1608–15.
+</div>
+<div id="ref-mistry2021inferring" class="csl-entry" role="listitem">
+<span class="nocase">Mistry, Dina, Maria Litvinova, Ana Pastore y Piontti, et al.</span> 2021. <span>“Inferring High-Resolution Human Mixing Patterns for Disease Modeling.”</span> <em>Nature Communications</em> 12 (1): 323.
+</div>
+<div id="ref-mossong2008social" class="csl-entry" role="listitem">
+<span class="nocase">Mossong, Joël, Niel Hens, Mark Jit, et al.</span> 2008. <span>“Social Contacts and Mixing Patterns Relevant to the Spread of Infectious Diseases.”</span> <em>PLoS Medicine</em> 5 (3): e74.
+</div>
+<div id="ref-obadia2012r0" class="csl-entry" role="listitem">
+Obadia, Thomas, Romana Haneef, and Pierre-Yves Boëlle. 2012. <span>“The R0 Package: A Toolbox to Estimate Reproduction Numbers for Epidemic Outbreaks.”</span> <em>BMC Medical Informatics and Decision Making</em> 12 (1): 1–9.
+</div>
+<div id="ref-pittet2006evidence" class="csl-entry" role="listitem">
+<span class="nocase">Pittet, Didier, Benedetta Allegranzi, Hugo Sax, et al.</span> 2006. <span>“Evidence-Based Model for Hand Transmission During Patient Care and the Role of Improved Practices.”</span> <em>The Lancet Infectious Diseases</em> 6 (10): 641–52.
+</div>
+<div id="ref-rocha2021fomites" class="csl-entry" role="listitem">
+Rocha, Ana Luı́za Silva, Josilene Ramos Pinheiro, Thamilin Costa Nakamura, et al. 2021. <span>“Fomites and the Environment Did Not Have an Important Role in COVID-19 Transmission in a Brazilian Mid-Sized City.”</span> <em>Scientific Reports</em> 11 (1): 15960.
+</div>
+<div id="ref-romero2012heterogeneity" class="csl-entry" role="listitem">
+Romero-Severson, Ethan O, Shah Jamal Alam, Erik M Volz, and James S Koopman. 2012. <span>“Heterogeneity in Number and Type of Sexual Contacts in a Gay Urban Cohort.”</span> <em>Statistical Communications in Infectious Diseases</em> 4 (1).
+</div>
+<div id="ref-simonsen1998pandemic" class="csl-entry" role="listitem">
+Simonsen, Lone, Matthew J Clarke, Lawrence B Schonberger, Nancy H Arden, Nancy J Cox, and Keiji Fukuda. 1998. <span>“Pandemic Versus Epidemic Influenza Mortality: A Pattern of Changing Age Distribution.”</span> <em>Journal of Infectious Diseases</em> 178 (1): 53–60.
+</div>
+<div id="ref-smieszek2019assessing" class="csl-entry" role="listitem">
+Smieszek, Timo, Gianrocco Lazzari, and Marcel Salathé. 2019. <span>“Assessing the Dynamics and Control of Droplet-and Aerosol-Transmitted Influenza Using an Indoor Positioning System.”</span> <em>Scientific Reports</em> 9 (1): 2185.
+</div>
+<div id="ref-smith2007revisiting" class="csl-entry" role="listitem">
+Smith, David L, F Ellis McKenzie, Robert W Snow, and Simon I Hay. 2007. <span>“Revisiting the Basic Reproductive Number for Malaria and Its Implications for Malaria Control.”</span> <em>PLoS Biology</em> 5 (3): e42.
+</div>
+<div id="ref-sorensen2022variation" class="csl-entry" role="listitem">
+<span class="nocase">Sorensen, Reed JD, Ryan M Barber, David M Pigott, et al.</span> 2022. <span>“Variation in the COVID-19 Infection-Fatality Ratio by Age, Time, and Geography During the Pre-Vaccine Era: A Systematic Analysis.”</span> <em>Lancet</em> 399 (10334): 1469–88.
+</div>
+<div id="ref-starke2021isolated" class="csl-entry" role="listitem">
+Starke, Karla Romero, David Reissig, Gabriela Petereit-Haack, Stefanie Schmauder, Albert Nienhaus, and Andreas Seidler. 2021. <span>“The Isolated Effect of Age on the Risk of COVID-19 Severe Outcomes: A Systematic Review with Meta-Analysis.”</span> <em>BMJ Global Health</em> 6 (12): e006434.
+</div>
+<div id="ref-stein2017routes" class="csl-entry" role="listitem">
+Stein, RA, and M Chirilã. 2017. <span>“Routes of Transmission in the Food Chain.”</span> In <em>Foodborne Diseases</em>. Elsevier.
+</div>
+<div id="ref-tan2023infectiousness" class="csl-entry" role="listitem">
+Tan, Sophia T, Ada T Kwan, Isabel Rodrı́guez-Barraquer, et al. 2023. <span>“Infectiousness of SARS-CoV-2 Breakthrough Infections and Reinfections During the Omicron Wave.”</span> <em>Nature Medicine</em>, 1–8.
+</div>
+<div id="ref-tognotti2013lessons" class="csl-entry" role="listitem">
+Tognotti, Eugenia. 2013. <span>“Lessons from the History of Quarantine, from Plague to Influenza a.”</span> <em>Emerging Infectious Diseases</em> 19 (2): 254.
+</div>
+<div id="ref-turvey2010innate" class="csl-entry" role="listitem">
+Turvey, Stuart E, and David H Broide. 2010. <span>“Innate Immunity.”</span> <em>Journal of Allergy and Clinical Immunology</em> 125 (2): S24–32.
+</div>
+<div id="ref-wang2021airborne" class="csl-entry" role="listitem">
+Wang, Chia C, Kimberly A Prather, Josué Sznitman, et al. 2021. <span>“Airborne Transmission of Respiratory Viruses.”</span> <em>Science</em> 373 (6558): eabd9149.
+</div>
+<div id="ref-wilder2005asymptomatic" class="csl-entry" role="listitem">
+Wilder-Smith, Annelies, Monica D Teleman, Bee H Heng, Arul Earnest, Ai E Ling, and Yee S Leo. 2005. <span>“Asymptomatic SARS Coronavirus Infection Among Healthcare Workers, Singapore.”</span> <em>Emerging Infectious Diseases</em> 11 (7): 1142.
+</div>
+</div>
+</section>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><a href="https://ourworldindata.org/grapher/child-mortality?country=SWE~USA~GBR~IND~BRA~FRA~DEU">https://ourworldindata.org/grapher/child-mortality?country=SWE~USA~GBR~IND~BRA~FRA~DEU</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="https://ourworldindata.org/childhood-diarrheal-diseases">https://ourworldindata.org/childhood-diarrheal-diseases</a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="https://www.who.int/data/gho/data/themes/malaria">https://www.who.int/data/gho/data/themes/malaria</a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><a href="https://www.science.org/content/article/study-dna-spread-genetically-modified-mosquitoes-prompts-backlash">https://www.science.org/content/article/study-dna-spread-genetically-modified-mosquitoes-prompts-backlash</a><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><a href="https://www.cdc.gov/hiv/risk/estimates/preventionstrategies.html">https://www.cdc.gov/hiv/risk/estimates/preventionstrategies.html</a><a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch3.html" class="pagination-link" aria-label="Epidemiological Studies">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Epidemiological Studies</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch5.html" class="pagination-link" aria-label="Modeling Infectious Diseases">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Modeling Infectious Diseases</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2024, Marcel Salathé. All Rights Reserved.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

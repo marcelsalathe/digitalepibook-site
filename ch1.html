@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Epidemiology – Digital Epidemiology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch2.html" rel="next">
+<link href="./index.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e6294f8a9fdd415bba75efa9e95c64b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script defer="" data-domain="digitalepibook.com" src="https://plausible.io/js/script.js"></script>
+
+
+<link rel="stylesheet" href="interactive/interactive.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Digital Epidemiology</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/salathe/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://mastodon.social/%40marcelsalathe"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch1.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Epidemiology</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Testing &amp; Diagnostics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Epidemiological Studies</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Infectious Disease Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Modeling Infectious Diseases</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Spatial Models &amp; Network Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Digital Contact Tracing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Digital Public Health Surveillance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Digital Health Cohorts &amp; Trials</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Ethics of Digital Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#what-is-epidemiology" id="toc-what-is-epidemiology" class="nav-link active" data-scroll-target="#what-is-epidemiology"><span class="header-section-number">1.1</span> What is epidemiology?</a></li>
+  <li><a href="#public-health-surveillance" id="toc-public-health-surveillance" class="nav-link" data-scroll-target="#public-health-surveillance"><span class="header-section-number">1.2</span> Public health surveillance</a></li>
+  <li><a href="#incidence-and-prevalence" id="toc-incidence-and-prevalence" class="nav-link" data-scroll-target="#incidence-and-prevalence"><span class="header-section-number">1.3</span> Incidence and prevalence</a></li>
+  <li><a href="#case-definition" id="toc-case-definition" class="nav-link" data-scroll-target="#case-definition"><span class="header-section-number">1.4</span> Case definition</a></li>
+  <li><a href="#morbidity" id="toc-morbidity" class="nav-link" data-scroll-target="#morbidity"><span class="header-section-number">1.5</span> Morbidity</a></li>
+  <li><a href="#mortality-lethality-fatality" id="toc-mortality-lethality-fatality" class="nav-link" data-scroll-target="#mortality-lethality-fatality"><span class="header-section-number">1.6</span> Mortality, lethality, fatality</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-epidemiology" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Epidemiology</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="what-is-epidemiology" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="what-is-epidemiology"><span class="header-section-number">1.1</span> What is epidemiology?</h2>
+<p>Epidemiology is a very broad field. Yet, before the COVID-19 pandemic, most people alive today have happily gone about their lives without ever hearing the word epidemiology. The word comes from the Greek “epi” (upon), “demos” (the population), and “logos” (subject matter), indicating that it’s concerned with what’s going on in the population. Very broadly speaking, we can define epidemiology as the study of the distribution and determinants of health and disease in the population. As a field, it is interested in who is sick (what) or healthy, when, where, and why - with the ultimate goal of reducing disease burden, either through prevention or treatments.</p>
+<p>Epidemiology is thus <strong>about population groups</strong>, not about individuals. One of the key tasks of any epidemiological undertaking is to define which group it is focusing on - the who. For example, the distribution of heart diseases will be very different depending on whether one is looking at healthy teenage boys, menopausal women, or smoking road construction workers. It is of course also possible to focus on the entire population. Thus, one of the first questions one should ask when looking at an epidemiological result is, “to which group does this apply?”.</p>
+<p>Once the target population group is defined, it’s important to check whether the sample of a study is <strong>representative</strong> of that group, or whether it is <strong>biased</strong>. Clearly, most target populations are so large that it is not feasible to collect data on all group members. For example, even if your target group description is fairly specific, e.g.&nbsp;“male obese smokers living in the US over the age of 65”, it’s unlikely that you will be able to obtain data from all of them, given that your target group size is over one million <span class="citation" data-cites="healton2006smoking">(<a href="references.html#ref-healton2006smoking" role="doc-biblioref">Healton et al. 2006</a>)</span>. Thus, a study must obtain a representative sample of the target group to be able to extrapolate to the entire target group. Because we almost always work with samples, we need to have a set of tools that allows us to say something about the target population group. That set of tools is inferential statistics. This is in contrast to descriptive statistics, which is a set of tool that allows us to describe the sample. Both are important, which is why you will be hard pressed to find an epidemiological study without any statistics in it. Whenever necessary, we will touch on statistical issues here, but this is a book about concepts, not about methods. If you are interested in a more formal treatment of statistics, an enormous number of books on statistics is yours to explore.</p>
+<p>Once we know whom we’re talking about, we must be clear about what we’re looking at. Very broadly speaking, there are two main classes of outcomes that epidemiology is looking at: <strong>morbidity</strong>, i.e.&nbsp;suffering from a non-lethal reduction in health either through disease or injury; and <strong>mortality</strong>, i.e.&nbsp;death. At first, this may seem like a slightly odd classification. The range of possible disease outcomes is enormous, from acute to chronic, from asymptomatic to severe. Why juxtapose this entire complexity to death? There are likely several reasons. First, for most of human history, death was a fairly common outcome of many diseases, especially childhood diseases. In European countries with historical data going back a few centuries, we know that up to one in two children would die before reaching the age of 5. Second, while the definitions of illnesses and their impacts (i.e.&nbsp;hospitalisations) may vary across countries, the definition of death is universal. Last but unfortunately no least, death is final, and thus worthy of special consideration.</p>
+<p>Both disease and death ultimately lead to the most pressing questions of all: why? The causes of disease and death, and their distributions, are at the core of epidemiology. Only when we understand where diseases are, why they befall people, and how they can lead to health reductions and death, do we have the best chance of trying to do something about it. It is worth mentioning that quite a substantial part of modern medicine consists of remedies that are either still poorly understood, or at least were poorly understood at the time of their discovery. For example, while there are a multitude of drugs that are known to be effective against certain diseases, the mode of action of many of these drugs remains unclear. Understanding the why behind death and disease naturally involves many more fields than just epidemiology. But epidemiology has over decades developed thorough methods to investigate the distribution of diseases, their association with other factors, and their causes and consequences: surveillance methods, case-control studies, cohort studies, randomized trials, causal inference, or mathematical and computational modeling, just to name a few. We’ll look at each of those in some detail later on.</p>
+<p>Last but not least, the when and where of any epidemiological study are critical components. For example, exposure to an environmental factor leading to an increased risk of cancer will lead to different policies depending on whether the onset of cancer is already frequently observed early in life, or only among the very old. But the when does not only refer to a time point in a person’s life, but also to dates: we’d like to know when people became ill so that we can understand the dynamics of an outbreak, for example. Many people getting ill around the same time suggests that there is substantial exposure to a disease-causing agent, such as an infectious disease pathogen, or a new environmental exposure.</p>
+<p>Likewise, understanding the spatial epidemiology - the where - of a disease is critical in understanding the possible sources of exposure, and in developing the appropriate prevention methods, among many other things. To give an example, let us briefly discuss the perhaps most cited epidemiological outbreak investigation in history: the cholera outbreak in the Soho district of London in 1854. Deadly cholera outbreaks were a common and serious health problem in London at the time. Just five years earlier, in 1849, a cholera outbreak killed 14,137 residents (in a city of roughly 2.5 million people at the time - proportionally the equivalent of 2 million deaths in the contemporary US). The English physician John Snow had already hypothesized during earlier outbreaks that cholera was caused by agents in polluted water. When an outbreak struck the Soho district in 1854, Snow drew a map (<a href="#fig-snow-cholera-map" class="quarto-xref">Figure&nbsp;<span>1.1</span></a>) showing the location of the cases and concluded from it that the water pump on Broad Street, drawing water from a contaminated well, was the source of the outbreak. Sadly, despite his correct conclusions, it would take a long time before they were universally accepted. But the outbreak investigation, and the map, are now commonly seen as symbolic of the birth of epidemiology.</p>
+<p>Notably, the germ theory was just slowly beginning to come of age, and the causing agent of cholera, the bacterium Vibrio cholerae, was only described in the 1880s. It would take more than another half-century to understand that the deadly diarrheas of a cholera infection are caused by a toxin produced by the bacteria. Thus, the Soho outbreak demonstrates that epidemiological investigations can lead to correct conclusions, and propose useful, preventative courses of action even with an initially limited understanding of the biological details involved.</p>
+<div id="fig-snow-cholera-map" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-snow-cholera-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch1/2303px-Snow-cholera-map-1.jpeg" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-snow-cholera-map-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.1: The map of John Snow drawn after the Soho cholera outbreak in London, 1854.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="public-health-surveillance" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="public-health-surveillance"><span class="header-section-number">1.2</span> Public health surveillance</h2>
+<p>The example of John Snow and the Soho cholera outbreak demonstrates something else: the importance of good data. Without the detailed knowledge of the location and timing of the cases, John Snow would not have been able to draw the conclusions he ultimately became famous for. He might not even have known that there was a cholera outbreak in Soho. But he was able to rely on data from both the Registrar General Office in London and from reports of the local residents, collected with the Reverend Henry Whitehead.</p>
+<p>Today, providing timely and accurate data on the extent of disease spread, morbidity, and mortality is a core task of public health and is generally referred to as <strong>surveillance</strong>. As a term, surveillance has acquired a rather negative connotation in the past decade, when reports of digital mass surveillance began to emerge. <em>Public health surveillance</em>, however, is a much older concept, giving policymakers critical information needed to protect the public from ongoing or emerging health threats. Nevertheless, with the potential of digital surveillance increasing steadily, the risk of misusing data collected as part of digital public health surveillance is very high. This is a topic we will come back to later in the book.</p>
+<p>Public health surveillance has no universally accepted, precise definition. The WHO - the <em>World Health Organization</em>, the UN agency for international public health - defines it as “the continuous, systematic collection, analysis and interpretation of health-related data”<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. As with all verbal definitions, we could quickly go down a recursive rabbit hole by arguing about the definitions of “continuous”, “systematic”, etc. We won’t engage in such a futile exercise here, but simply note that there is an ongoing discussion about what exactly qualifies as surveillance. For the purpose of this book, we will use surveillance as a relatively broad term, meaning any data collection process whose results can then serve as input for public health decision-making. This notably includes data generated in studies. The COVID-19 pandemic is a great example for this point of view: while various continuous surveillance systems were already in place, studies rapidly provided critical input for public health decision-making, even though those studies were neither continuous, nor systematic. Public health surveillance is best thought of as a Swiss army knife, i.e.&nbsp;a set of diverse tools designed for specific problems, such as those related to disease detection, assessing disease severity and disease burden, or aiding disease treatment and prevention.</p>
+<p>Public health surveillance can be done in multiple ways. Ultimately, the biggest challenge is that reporting on the entire population on all health issues all the time and in great detail is prohibitively expensive, both in terms of monetary and human resources (again, we will discuss privacy concerns later in the book in a dedicated section). Public health has thus devised a number of approaches <span class="citation" data-cites="murray2017infectious">(<a href="references.html#ref-murray2017infectious" role="doc-biblioref">Murray and Cohen 2017</a>)</span> to get the most bang for the buck, so to speak. First, most surveillance is <strong>passive surveillance</strong>, which simply means that data is reported on an ongoing basis by the medical system. For example, if you come down with cholera, in most countries, the healthcare provider diagnosing the disease will have to alert the local health authorities, as cholera is a reportable disease. In the US, the National Notifiable Disease Surveillance System<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> lists about 120 diseases, of which around 2.7 million cases are reported yearly through about 3,000 local public health departments. The local health departments then notify the US CDC - The <em>Centers for Disease Control and Prevention</em>, which is the national public health agency of the United States - of the cases that have been reported to them.</p>
+<p>In contrast, <strong>active surveillance</strong> occurs when public health officials proactively engage and search for cases - often hiring staff in the process - in order to respond to a public health threat. Recently, the emergence of the COVID-19 pandemic triggered numerous active surveillance programs, especially in the early phases of the pandemic. In Italy, the first COVID-19 death in the country occurred in the small community of Vo’ (near Venice), which then triggered an epidemiological investigation <span class="citation" data-cites="lavezzo2020suppression">(<a href="references.html#ref-lavezzo2020suppression" role="doc-biblioref"><span class="nocase">Lavezzo et al.</span> 2020</a>)</span> where data on demography, infection status, viral load and symptoms were collected from most residents on two consecutive time points two weeks apart. This data allowed the researchers to assess the efficacy of control measures, and also provided early important information on the frequency of asymptomatic SARS-CoV-2 infection. In Iceland during the early months of 2020, 6% of the population was screened for infection with SARS-CoV-2 in order to understand how the virus enters and spreads in the population <span class="citation" data-cites="gudbjartsson2020spread">(<a href="references.html#ref-gudbjartsson2020spread" role="doc-biblioref"><span class="nocase">Gudbjartsson et al.</span> 2020</a>)</span>. In India, a large active surveillance program with over 3 million people in the district of Madurai tested symptomatic cases as well as risk groups. Combining it with demographic and morbidity and mortality data allowed the researchers to assess predictors of infection, disease, and death <span class="citation" data-cites="laxminarayan2021sars">(<a href="references.html#ref-laxminarayan2021sars" role="doc-biblioref"><span class="nocase">Laxminarayan et al.</span> 2021</a>)</span>.</p>
+<p>Second, there is the question about how groups should be surveilled. As we’ve just learned, the groups under surveillance can be very small (as in the example of the small community in Italy), or very large (as in the example of the entire country of Iceland). We might decide that the best way is to surveil everyone in a given population - country, region, towns, or other specified groups, which would be called <strong>population-based surveillance</strong>. This type of surveillance, however, can be rather resource-intensive. To address this problem, public health has developed the concept of <strong>sentinel surveillance</strong>. In this context, a sentinel is typically a health facility, voluntarily participating in a sentinel network, but can include anything from individual physicians to large hospitals. In many countries, influenza surveillance is done using a sentinel system, where 1-5% of physicians report cases of influenza-like-illness (ILI) to the health authorities<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>. But as the COVID-19 pandemic has shown, good case numbers are hard to come by through the healthcare system alone. People may not go to see a doctor, and diagnostic tests may be in short supply. Thus, <em>random sampling</em> of the population may be used to get a representative view of the population <span class="citation" data-cites="dean2022tracking">(<a href="references.html#ref-dean2022tracking" role="doc-biblioref">Dean 2022</a>)</span>.</p>
+<p>Third, when speaking about surveillance, we also need to define what is being reported. <strong>Case-based surveillance</strong> means that the system reports on individual cases, so that we have information at the patient level, the time, and the location. This information can be very important in an outbreak, but at times, it is either unnecessary or not feasible to get case-based information. In those circumstances, a system can instead switch to <strong>aggregated surveillance</strong>, which means that we lack information on individual cases, but instead get numbers of cases for a specific location and time period. This typically happens when there are two many cases to handle in non-aggregated form, or when the healthcare system is under severe stress from other diseases. For example, during the COVID-19 pandemic, some countries reverted from case-based surveillance to aggregated surveillance for diseases like measles because of the reallocation of resources <span class="citation" data-cites="masresha2021impact">(<a href="references.html#ref-masresha2021impact" role="doc-biblioref">Masresha et al. 2021</a>)</span>. Additionally, countries or local regions may have data in case-based form, but they share it as aggregated data.</p>
+<p>What triggers the reporting in the first place can vary substantially. Fundamentally, we can make a distinction between <strong>syndromic surveillance</strong> and <strong>laboratory-confirmed surveillance</strong>. In the former, a case is defined by the symptoms the individual expresses. This is easier to collect, but not as precise as having a case confirmed by a lab test, which is required for laboratory-confirmed surveillance. The issue of what triggers the reporting was clearly on display during the COVID-19 pandemic, where numerous tests were available, from RT-PCR to antigen tests, from lab tests to at-home self tests. The distinction is also important in the context of digital surveillance that we will cover in more detail later in the book. Most digital surveillance does not yet have access to laboratory data and is therefore a type of syndromic surveillance, but this is in the process of changing, as we will see later in the book.</p>
+<p>Finally, when healthcare providers report on known diseases, typically with clearly defined case definitions, it is called <strong>indicator-based surveillance</strong>. This is in contrast to <strong>event-based surveillance</strong>, which includes official and unofficial reports on any event potentially relevant to a disease outbreak, including from sources such as news media, social media, and other sources online and offline. Many of the systems we will discuss later on digital public health surveillance are event-based surveillance systems.</p>
+</section>
+<section id="incidence-and-prevalence" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="incidence-and-prevalence"><span class="header-section-number">1.3</span> Incidence and prevalence</h2>
+<p>We’ve learned above that epidemiologists want to know how many cases there are, and we’ve learned that the “when” matters. Putting these two things together, we arrive at two key statistics of epidemiology that are easily - and therefore often - confused: <strong>incidence</strong> and <strong>prevalence</strong>.</p>
+<p>Generally, incidence refers to the number of <em>new cases</em> of a disease during a specified period of time, while prevalence refers to the <em>total number of cases present</em>, also during a specified period of time. Thus, if we assume that the specified period of time is the same, the key difference is that incidence is a measure of influx (how many new cases do we have?), while prevalence is a measure of presence (how many cases do we have in total?). Coincidentally, this provides us with a nice mnemonic: <em>IN</em>cidence for <em>IN</em>flux, <em>PRE</em>valence for <em>PRE</em>sence. Incidence and prevalence can also be expressed as fractions or percentages, where the denominator is the population at risk. In the case of incidence, this fraction would be called <strong>attack rate</strong>. That is, the attack rate is the number of new cases during a specified period of time, divided by the population at risk. For prevalence, there is no specific term - prevalence can simply be expressed either as an absolute number, or as a percentage of the population.</p>
+<p>The two statistics describe very different things. As incidence measures new cases in a given time period, it quantifies the transition from non-infected, or non-diseased, to infected, or diseased. It is therefore a measure of risk. Prevalence, however, does not quantify this transition - it doesn’t care whether the cases are new or whether they already existed in previous time periods; all it cares about is how many there are at present, in the given time period, and thus is a measure of disease pressure in the system. This can lead to the seemingly paradoxical situation where a public health improvement can lead to an increase in prevalence. How is this possible?</p>
+<p>Let’s develop a hypothetical example. A new disease X emerges. Before that moment, the prevalence of disease X is of course zero. Every month, 10,000 new cases of disease X appear. The incidence is thus 10,000 per month. Let’s further assume that this is unfortunately a fatal disease - everyone who gets it dies after a few years. Thus, after 1 year, assuming the same constant incidence of 10,000 new cases per month and no deaths, the prevalence is 120,000. Over the coming years, the prevalence will grow, but eventually people start dying from the disease. If the incidence remains constant, eventually, the prevalence will stay constant as well, because the number of people that are dying each month from the disease (those who got it a few years ago) equals the number of people who get the disease each month.</p>
+<p>Now let’s assume that a medical breakthrough leads to a therapy that does not cure the disease, but prevents people from dying. The disease becomes a chronic disease, which isn’t perfect, but at least it is not a death sentence anymore. What happens to prevalence in this case? It will grow, because people are still getting the disease, but they are (thankfully) not removed from the pool of infected people by death. Thus, just looking at the prevalence and its increase, one could assume that something bad has happened, when indeed the opposite is the case.</p>
+<p>This hypothetical example is a rough analogy for the HIV epidemic. The human immunodeficiency virus HIV, the causative agent of the disease AIDS, emerged in Africa in the early 20th century, and began spreading to the Western hemisphere in the second half of the century. By the time it was identified, its prevalence had already soared to over 2% in some communities <span class="citation" data-cites="jaffe1985acquired">(<a href="references.html#ref-jaffe1985acquired" role="doc-biblioref"><span class="nocase">Jaffe et al.</span> 1985</a>)</span>. In 2021, the global prevalence of HIV infections was estimated to be 38.4 million, and the incidence was 1.5 million in the same year<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>. Untreated, an HIV infection will lead to AIDS, defined as the state where either the immune system is critically weakened, or diseases associated with an HIV infection appear. The weakened immune system then leads to the emergence of opportunistic infections and cancers that a healthy immune system would normally be able to clear. Without any intervention, most infected patients die within about 10 years. Thankfully, antiretroviral therapy (ART) now prevents the progression to AIDS, meaning that people with an HIV infection can lead long and healthy lives, provided they have consistent access to ART. Thus, even with a relatively stable or even decreasing yearly HIV incidence in the past two decades, the prevalence of HIV has actually increased. <a href="#fig-hiv-incidence-prevalence" class="quarto-xref">Figure&nbsp;<span>1.2</span></a> shows the global incidence and prevalence of HIV, highlighting this phenomena.</p>
+<div id="fig-hiv-incidence-prevalence" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hiv-incidence-prevalence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch1/hiv_incidence_prevalence.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hiv-incidence-prevalence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.2: Global incidence (A) and prevalence (B) of HIV infections. Modified from <span class="citation" data-cites="wang2016estimates"><span class="nocase">Wang et al.</span> (<a href="references.html#ref-wang2016estimates" role="doc-biblioref">2016</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>Both incidence and prevalence are either expressed in absolute terms, i.e.&nbsp;total number of new or already present cases, or as rates per group size. For example, assuming a global population of about 8 billion people, the global HIV prevalence in 2021 could also be expressed as a rate of ​​about 4,850 per million, or 4.85 per 1,000. The incidence in 2021 could be expressed as 189.4 per million, or 1.894 per 10,000. The choice of the group size is arbitrary. It can also be expressed as a percentage. For example, the 2021 prevalence of HIV in the world was 0.485%. There is huge geographic variation, with some countries in Sub-Saharan Africa having an HIV prevalence of over 10%. For example, South Africa has a prevalence of about 17%, while Eswatini (formerly known as Swaziland) has the highest prevalence in the world at about 26%. The US has an HIV prevalence of 0.36%, the UK has 0.2%, and Germany has 0.1%<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>. Finally, the literature sometimes makes a distinction between <strong>point prevalence</strong> - the prevalence at a very specific point in time, like today - and <strong>period prevalence</strong>, such as the prevalence in a given year, as we’ve seen above with the HIV statistics. However, most of the time, the simpler term prevalence is used, and we need to figure out from the context whether the prevalence is a point prevalence or a period prevalence, and in the latter case, what the time period is.</p>
+<p>Given these concepts, it’s clear why prevalence is an important and often used concept in chronic diseases such as cancer, or HIV/AIDS, while it is generally less important for rapidly clearing infectious diseases, such as respiratory diseases like influenza or COVID-19. However, even for such diseases, prevalence can be important, for example when we are trying to understand how many people have already been infected during a particular outbreak. In this case, <strong>seroprevalence</strong>, i.e.&nbsp;the number of infected people based on antibodies in the blood serum, becomes highly relevant. The COVID-19 pandemic once again provides a great example of this concept.</p>
+<p>In the first half of 2020, as the COVID-19 pandemic was beginning to sweep around the globe, it was rapidly becoming clear that the vast majority of cases went undetected, because there were not enough tests, and because the symptoms were mild for many. Furthermore, even when testing was available, access was often restricted to certain levels of disease severity. After the first wave in the spring, there was an enormous interest in understanding how many people had truly been infected, given that the case counts were likely a severe underestimate. Seroprevalence was able to provide an answer to this question. When people get infected with SARS-CoV-2, they may experience a mild disease course and might therefore not get tested, but the immune response will leave a signature in the blood in the form of antibodies. By surveying the population for the presence of such antibodies, an estimate of the fraction of the population that had been infected previously can be made. This can then be compared to the fraction of the population tested positive in the same period. Thus, this comparison will provide the answer to the question of how many people have been missed per positive test.</p>
+<p>One of the first insights into this question came from Geneva, Switzerland <span class="citation" data-cites="stringhini2020seroprevalence">(<a href="references.html#ref-stringhini2020seroprevalence" role="doc-biblioref"><span class="nocase">Stringhini et al.</span> 2020</a>)</span>. A team around researchers from the Geneva University Hospitals performed weekly serosurveys on people from a random, representative sample of the population, and their household contacts older than 5 years of age. At week 5 of the study in early May 2020, the seroprevalence was at 10.8% - much lower than many people had hoped. In other words, only about 10% of the population had an antibody signature in their blood, showing that they had been infected by SARS-CoV-2. This meant that conversely, the vast majority, about 90% of the population, were still fully susceptible to the virus, and thus at risk of infection with all its potential negative health consequences. Comparing this to the number of reported cases until that time in Geneva, the researchers were able to conclude that there were 11.6 infections for each reported case, which meant that there was severe underreporting. Both types of information - the estimate on the fraction of the population who had been infected, and the estimate on the extent of underreporting - were highly relevant to the authorities and provided critically important insights into the dynamics of the spread of COVID-19 in Geneva, and likely elsewhere.</p>
+</section>
+<section id="case-definition" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="case-definition"><span class="header-section-number">1.4</span> Case definition</h2>
+<p>So far, we have used the term case without defining it. But since epidemiology is all about cases, it’s worth looking more closely at what we mean by a case. While it seems intuitively clear what is meant when we read “52 cases of influenza”, or “122 cases of COVID-19”, what exactly is it that is being quantified here? Is it influenza when someone thinks they have the flu? What about when a doctor says that it’s the flu? What if there are two doctors and one says it’s the flu, while the other says it isn’t? Things could get messy quickly. This is where the concept of a <strong>case definition</strong> comes in. A case definition is a set of criteria that defines a case for a given health condition. Ideally, there would be a standardized and commonly agreed upon case definition, which would make it easy to compare cases in different geographic locations and at different time points. However, case definitions may be adjusted locally, and they may change over time. The COVID-19 pandemic once again provides us with a highly instructive example. Early on, case definitions of COVID-19 were quite unspecific, because little was known about the disease, and the virus causing it. Over time, as the scientific understanding evolved, case definitions became more and more precise. But no matter how much we understand about a health condition, we may never have the necessary data for everyone to come to a definitive conclusion about a case. To handle this uncertainty, case definitions commonly define three sets of criteria for <em>suspected</em>, <em>probable</em>, and <em>confirmed</em> cases.</p>
+<p>Let us take a look at the case definition of COVID-19 by the WHO as of early 2023. <a href="#fig-case-def-suspected" class="quarto-xref">Figure&nbsp;<span>1.3</span></a> shows the suspected case definition, which includes either clinical criteria, i.e.&nbsp;certain symptoms, or epidemiological criteria, i.e.&nbsp;contact with other probable or confirmed cases, or a positive antigen test for asymptomatic people.</p>
+<div id="fig-case-def-suspected" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-case-def-suspected-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch1/case_def_suspected.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-case-def-suspected-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.3: Suspected case definition of COVID-19 by the WHO<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a>
+</figcaption>
+</figure>
+</div>
+<p>In order to be considered a probable case (<a href="#fig-case-def-prob-conf" class="quarto-xref">Figure&nbsp;<span>1.4</span></a>), multiple of these criteria must be met. A confirmed case requires an even stronger combination of criteria, or evidence of the presence of genetic material of the virus (<a href="#fig-case-def-prob-conf" class="quarto-xref">Figure&nbsp;<span>1.4</span></a>). Note, for example, that an antigen test itself - which does not measure the presence of viral genetic material, but rather viral proteins - is not sufficient for a confirmed case, even if conducted professionally. The person must also show symptoms or be epidemiologically linked to other probable or confirmed cases. The US CDC has very similar criteria, where only a confirmed presence of viral genetic material is sufficient to qualify as a confirmed case<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a>. In contrast, the ECDC - the <em>European Centre for Disease Prevention and Control</em> - includes positive antigen tests in their confirmed case definition<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a>. Thus, even for a disease like COVID-19, case definitions can vary from place to place.</p>
+<div id="fig-case-def-prob-conf" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-case-def-prob-conf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch1/case_def_prob_conf.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-case-def-prob-conf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.4: Probable and confirmed case definition of COVID-19 by the WHO<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a>
+</figcaption>
+</figure>
+</div>
+<p>In addition, case definitions can change over time. The latest description of a COVID-19 case the US CDC is more than twice as long as the first description from April 2020<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a>. The situation can be particularly dynamic during the very early stages of an outbreak of a new disease. In the winter of 2020, the National Health Commission in China issued seven versions of the case definition for COVID-19 within seven weeks <span class="citation" data-cites="tsang2020effect">(<a href="references.html#ref-tsang2020effect" role="doc-biblioref">Tsang et al. 2020</a>)</span>. In each of the changes, the case definition broadened. A broader case definition would increase the number of cases, which could have strong impacts on the estimation of various epidemiological parameters, as we’ll see later. China reported 55,508 cases by February 20, 2020, but had - hypothetically of course - the latest case definition been applied since the very beginning (also assuming enough testing capacity), the number of cases by February 20 would have been more than 4 times higher (<a href="#fig-covid-china" class="quarto-xref">Figure&nbsp;<span>1.5</span></a>). This example strikingly shows the importance of case definitions, and that numbers early on in an outbreak have to be treated with extreme caution.</p>
+<div id="fig-covid-china" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-covid-china-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch1/covid_china.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-covid-china-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.5: Number of COVID-19 cases during the first wave in China. Version numbers indicate the versions of case definitions issued by the National Health Commission in China. Note the large difference between observed cases, and estimated cases had version 5 of the case definition been used through the wave. Modified from <span class="citation" data-cites="tsang2020effect">Tsang et al. (<a href="references.html#ref-tsang2020effect" role="doc-biblioref">2020</a>)</span>.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="morbidity" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="morbidity"><span class="header-section-number">1.5</span> Morbidity</h2>
+<p>When talking about incidence and prevalence, the key questions were “how many people got the disease recently?”, and “how many people have the disease in a given time period?”. But why do we care about this in the first place? Ultimately, having a disease means experiencing a reduction in health due to a biological factor. This factor can be a transmissible microorganism - a pathogen - in which case we talk about an <strong>infectious disease</strong>, or it can be a biological factor related to our own body, in which case we talk about a <strong>non-communicable disease</strong>. Examples of infectious diseases are COVID-19, influenza, AIDS, tuberculosis, or the plague. Example of non-communicable diseases are heart diseases, cancers, strokes, or diabetes (although note 10-15% of human cancers are known to be caused by viruses <span class="citation" data-cites="moore2010viruses">(<a href="references.html#ref-moore2010viruses" role="doc-biblioref">Moore and Chang 2010</a>)</span>).</p>
+<p>A reduction in health can take many forms. Many infectious diseases have a relatively high range of disease severity, from completely asymptomatic to lethal. COVID-19 is a striking example of the variance in disease severity. In unvaccinated individuals without any background immunity (i.e.&nbsp;with no previous SARS-CoV-2 infection), about 20% remain completely asymptomatic <span class="citation" data-cites="buitrago2022occurrence">(<a href="references.html#ref-buitrago2022occurrence" role="doc-biblioref"><span class="nocase">Buitrago-Garcia et al.</span> 2022</a>)</span>, meaning that they will never experience any symptoms. On the other side of the spectrum, some people have such a severe illness that they require hospitalization or intensive care treatment, and some even die as a consequence of COVID-19. COVID-19 symptomatic illness is typically separated into the categories mild, moderate, severe, and critical, with severe illness typically requiring hospitalization, and critical illness requiring treatment in an intensive care unit (ICU). It is important to have good estimates on disease severity rates, as they will translate directly to the pressure that society in general, and the healthcare system in particular, will experience. Even a small fraction of severe and critical illness can translate into very high absolute numbers of patients requiring medical assistance. This was an enormous problem in the pre-vaccination phase of COVID, when healthcare systems around the world struggled to ensure capacity to treat patients. In later waves, mounting population immunity through infections and vaccination lowered this concern, but the high transmissibility of new virus variants such as Omicron meant that even mild illness was so frequent at times that societies would sometimes struggle with providing basic infrastructure services (such as public transportation).</p>
+<p>Despite the importance of knowing disease severity rates, their measurement is a challenge. A key difficulty is knowing how many people are infected in the first place. Asymptomatic and mild diseases often go unnoticed, or uncounted. Consider dengue, a viral disease transmitted by mosquitoes which is spreading rapidly. Similar to COVID-19, a dengue virus infection will generally go unnoticed in an asymptomatic infection, but can otherwise manifest in a range of illnesses, including severe dengue that can result in death. Despite its ubiquity, a systematic assessment of the global distribution and burden of dengue was only published in 2013 <span class="citation" data-cites="bhatt2013global">(<a href="references.html#ref-bhatt2013global" role="doc-biblioref"><span class="nocase">Bhatt et al.</span> 2013</a>)</span>. It estimated about 400 million dengue infections per year, with only a quarter of those manifesting with symptoms strong enough to be captured by public health surveillance. This represented an estimate over three times higher than the official WHO estimates at the time. While three quarters of infections may thus go unnoticed or unreported, they are likely the silent majority that dominates dengue virus transmission <span class="citation" data-cites="ten2018contributions">(<a href="references.html#ref-ten2018contributions" role="doc-biblioref"><span class="nocase">Ten Bosch et al.</span> 2018</a>)</span>. As we’ve seen above, seroprevalence studies can give us critical insights to estimate the number of infections, even when they cause no or mild illness only.</p>
+<p>While some diseases may only cause a short, <em>acute</em> bout of illness, many cause longer-term problems, or may even be <em>chronic</em>. In the case of COVID-19, acute infections are known to give rise to longer-term health problems, commonly known as “Long COVID”. Long COVID is not the first post-viral illness to be described, but certainly one of the most well-known, despite still being poorly understood. To understand disease burden in a population, we thus need to know not only the severity of illness, but also the duration. Together, they can be combined into a quantity known as the years of healthy life lost due to disability / disease, or <strong>YLD (years lived with disability)</strong>. This allows for a comparison of the different diseases with respect to their health burden beyond death. This quantity can also be combined with the <strong>years of life lost</strong> due to premature death, or <strong>YLL</strong>, into an overall unit called <strong>DALY</strong>, or <strong>disability-adjusted life year</strong> lost. These quantities have been popularized by a study that began in the early 1990ies, the Global Burden of Disease (GBD) Study <span class="citation" data-cites="murray1994global">(<a href="references.html#ref-murray1994global" role="doc-biblioref">Murray and Lopez 1994</a>)</span>. Diseases have often only been compared by the number of years of lives lost when the disease causes premature death. However, diseases can often have long-lasting health consequences that need to be taken into account as well. A DALY is a lost year of healthy life. In the case of death, the calculation is simple - any year of life lost due to premature death (YLL) is counted in full. For the years of reduced health, diseases will be weighted according to their severity in order to calculate YLD <span class="citation" data-cites="lopez2006global">(<a href="references.html#ref-lopez2006global" role="doc-biblioref"><span class="nocase">Lopez et al.</span> 2006</a>)</span>. From there, DALY = YLL + YLD. <a href="#fig-global" class="quarto-xref">Figure&nbsp;<span>1.6</span></a> shows a global map of the proportion of YLD for each DALY. The higher this number, the higher the impact of diseases and injury, rather than premature death, on years of healthy life lost. It is strikingly visible how the populations in the poorest countries of the world still lose most of their healthy years due to premature deaths.</p>
+<div id="fig-global" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-global-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch1/global.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-global-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.6: YLD proportion of DALYs <span class="citation" data-cites="vos2020global">(<a href="references.html#ref-vos2020global" role="doc-biblioref"><span class="nocase">Vos et al.</span> 2020</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<p>Finally, morbidities often don’t come alone. <strong>Comorbidities</strong>, the presence of more than one health condition in an individual, are common. A recent analysis by the US CDC indicated that 27.2% of US adults had multiple chronic conditions <span class="citation" data-cites="boersma2020peer">(<a href="references.html#ref-boersma2020peer" role="doc-biblioref">Boersma et al. 2020</a>)</span>.</p>
+</section>
+<section id="mortality-lethality-fatality" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="mortality-lethality-fatality"><span class="header-section-number">1.6</span> Mortality, lethality, fatality</h2>
+<p>Let us now tackle the issue of mortality, where the key question is, “how <em>deadly</em> is the disease”? As you can imagine, this is a key question in epidemiology, and we need good statistics to address it. First, we need to make a crucial distinction between two terms, those of <strong>mortality</strong> and <strong>lethality</strong>. Typically, mortality measures how deadly a disease is in a population, while lethality measures how deadly a disease is for the individual who has the disease. In other words, mortality is asking, how much death is a disease causing in the population, while lethality is asking, how deadly is the disease for those who have it?</p>
+<p>In the context of mortality, the quantity most often used is the <strong>mortality rate</strong> (also simply called death rate), which is the number of people dying of a given disease, divided by the size of the population of interest, in a specified period of time. Let’s take a look at a concrete example: cancer. It is commonly known that cancer is a fairly common disease, especially later in life, and that it is unfortunately still too often fatal. We can thus ask ourselves the question, what is the mortality rate of cancer in any given year? In the US, the CDC tells us<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> that in the year 2020, a staggering 602,350 people died of cancer. In a population of 329.5 million, that corresponds to a mortality rate of roughly 0.18%. The general mortality rate (all causes combined) is just slightly higher than 1%, meaning that cancers are responsible for almost a fifth of all deaths. Indeed, cancer as a leading cause of death is only surpassed by heart diseases, which had a mortality rate of about 0.21% in 2020. As a side remark, let us note that the numbers for 2020 and 2021 may be a bit different from previous years due to the COVID-19 pandemic, but the focus here is not on the precise values of the quantity, but on the concept of the quantity itself.</p>
+<p>Lethality asks how deadly a disease is once you have it. For chronic diseases, we typically use survival rates in a given time period, such as the 5-year survival rate. The lower the survival rate, the more lethal the disease. <a href="#fig-survival-rates" class="quarto-xref">Figure&nbsp;<span>1.7</span></a> shows 5-year survival rates of common cancer types in the US. We can see that the 5-year survival rates vary considerably, from less than 10% for pancreatic cancer, to over 90% for prostate, thyroid, and skin cancer (melanoma). We can also see how 5-year survival rates have improved for most cancer types, due to better prevention and treatment.</p>
+<div id="fig-survival-rates" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-survival-rates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch1/survival_rates.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-survival-rates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.7: 5-year survival rates for common cancer types.<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a>
+</figcaption>
+</figure>
+</div>
+<p>For acute diseases, the most common statistic used to measure lethality is the <strong>case fatality rate (CFR)</strong>. It denotes the numbers of deaths due to a disease, divided by the confirmed number of cases who have the disease. The key challenge with CFR is the denominator, i.e.&nbsp;the confirmed number of cases. As we’ve just seen above with the example of COVID-19 in Geneva, our knowledge about the true number of cases - not only those who got tested, or have sufficiently severe symptoms - can be extremely limited. Very often, the confirmed number of cases represents only a fraction of the true number of cases, especially in diseases where the symptoms can also be mild, or in those where an infection can even be asymptomatic. This problem is addressed by the quantity <strong>IFR</strong>, which stands for <strong>infection fatality rate</strong>. The IFR measures the number of deaths due to a disease, divided by the number of all infected cases, not just the confirmed cases as in the CFR. But how can we know the true number of infected cases? The answer is that in general, we cannot know the true number - so we have to try and estimate it.</p>
+<p>Once again, the COVID-19 pandemic provides a highly relevant example of the importance of these quantities. At the end of January 2020, i.e.&nbsp;only one month after the first report of COVID-19, the CFR was reported to be 2% (i.e.&nbsp;2 out of 100 confirmed cases had died)<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a>. But what about the IFR? A number of factors lead to the CFR being different from the IFR. Let’s first consider the numerator, which is the number of deaths. In the beginning of an outbreak, this number is likely too low, for the simple reason that a sizable fraction of those infected that will eventually die, simply haven’t died yet. Compared to the IFR, the CFR is thus likely an underestimate. A numerical example will demonstrate this easily. Let’s say we’ve discovered and confirmed 1,000 cases (for simplicity, let’s also assume that this is the true number of cases, i.e.&nbsp;we are not missing any). Let’s further assume that the true IFR is 3%. As we are early in the outbreak, so far only 10 people have died. If we could prevent any and all new cases - i.e.&nbsp;if we could bring the incidence to zero - 20 more people among those infected would still eventually succumb to the disease. But at the time when we calculated the CFR, it was 1% (10 deaths out of 1,000 cases). Compared to the IFR of 3%, this was indeed a rather severe underestimation. In principle, the CFR could also be an overestimate if deaths are counted that are not actually due to the disease. But especially in the early days of an acute outbreak of a potentially severe disease such as COVID-19, this is very unlikely.</p>
+<p>Let’s turn our attention to the denominator, the number of cases. As we’ve discussed before, the true number of cases is almost certainly higher than the confirmed number of cases, as we’re missing many cases who are either very mild, or are not tested for a number of different reasons. Thus, the CFR will be an overestimate. Going back to a numerical example, if 10 people have died out of 1,000 confirmed cases, but the true number of cases is actually 10,000, then the CFR of 1% is a severe overestimate of the IFR of 0.1%.</p>
+<p>This was a critical debate in the spring of 2020 that made global headlines. As the world was stopping in its tracks and asking, how dangerous is COVID-19, the IFR became the center of attention. Given the apparent similarity of COVID-19 to influenza - another respiratory disease that countries normally let spread through their populations without any countermeasures - the central question was whether the IFR of COVID-19 was much higher than that of influenza. This was not an easy question to answer. First, given that COVID-19 was a very new disease, estimating the IFR was challenging for the reasons just described above. Second, the IFR of influenza varies considerably from season to season. Most estimates put the IFR of influenza between 0.03% and 0.1%. These values depend not only on the season, but also on the country (as the quality of healthcare, the demographics, and other factors vary). In contrast, most estimates of the IFR of COVID-19 in the spring put it between 0.5% and 1% (although some went as low as 0.01%). If one accepts these estimates, one would instantly see that COVID-19 was about one order of magnitude more lethal than seasonal influenza. Even after 2 years of extensive research, with dozens or even hundreds of different serological studies available helping us to more accurately estimate the true number of infections, most studies estimating the IFR of COVID-19 come to the conclusion that the early estimates were quite accurate, while acknowledging the high geographic variance <span class="citation" data-cites="brazeau2022estimating">(<a href="references.html#ref-brazeau2022estimating" role="doc-biblioref"><span class="nocase">Brazeau et al.</span> 2022</a>)</span>.</p>
+<p>Because CFR is much easier to measure, it is a quantity known for most diseases. CFR varies widely, from virtually 100% in rabies after onset of symptoms, to &lt; 0.001% for certain childhood diseases. High CFRs are typically found in diseases that are rare, or only for cases that are either not vaccinated or treated (such as the case of rabies - vaccination or rapid treatment brings the CFR close to 0%). Relatively small CFRs can still be an issue, if the disease is very widespread. For example, Malaria has an estimated CFR of 0.3%<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a>, but because it infects so many people, the death rate can be relatively high. The biggest problem are diseases that have both high CFRs and are widespread. This is the concern particularly with emerging diseases, where neither treatments nor vaccines are available, and that have the potential to spread rapidly due to the lack of immunity in the population. This is (among many reasons) why the COVID-19 pandemic was a major concern. The HIV pandemic was similarly an enormous concern before the advent of antiretroviral therapy - untreated HIV/AIDS has a CFR of over 99%.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-bhatt2013global" class="csl-entry" role="listitem">
+<span class="nocase">Bhatt, Samir, Peter W Gething, Oliver J Brady, et al.</span> 2013. <span>“The Global Distribution and Burden of Dengue.”</span> <em>Nature</em> 496 (7446): 504–7.
+</div>
+<div id="ref-boersma2020peer" class="csl-entry" role="listitem">
+Boersma, Peter, Lindsey I Black, and Brian W Ward. 2020. <span>“Peer Reviewed: Prevalence of Multiple Chronic Conditions Among US Adults, 2018.”</span> <em>Preventing Chronic Disease</em> 17.
+</div>
+<div id="ref-brazeau2022estimating" class="csl-entry" role="listitem">
+<span class="nocase">Brazeau, Nicholas F, Robert Verity, Sara Jenks, et al.</span> 2022. <span>“Estimating the COVID-19 Infection Fatality Ratio Accounting for Seroreversion Using Statistical Modelling.”</span> <em>Communications Medicine</em> 2 (1): 54.
+</div>
+<div id="ref-buitrago2022occurrence" class="csl-entry" role="listitem">
+<span class="nocase">Buitrago-Garcia, Diana, Aziz Mert Ipekci, Leonie Heron, et al.</span> 2022. <span>“Occurrence and Transmission Potential of Asymptomatic and Presymptomatic SARS-CoV-2 Infections: Update of a Living Systematic Review and Meta-Analysis.”</span> <em>PLoS Medicine</em> 19 (5): e1003987.
+</div>
+<div id="ref-dean2022tracking" class="csl-entry" role="listitem">
+Dean, Natalie. 2022. <span>“Tracking COVID-19 Infections: Time for Change.”</span> <em>Nature</em>, 185–85.
+</div>
+<div id="ref-gudbjartsson2020spread" class="csl-entry" role="listitem">
+<span class="nocase">Gudbjartsson, Daniel F, Agnar Helgason, Hakon Jonsson, et al.</span> 2020. <span>“Spread of SARS-CoV-2 in the Icelandic Population.”</span> <em>New England Journal of Medicine</em> 382 (24): 2302–15.
+</div>
+<div id="ref-healton2006smoking" class="csl-entry" role="listitem">
+Healton, Cheryl G, Donna Vallone, Kristen L McCausland, Haijun Xiao, and Molly P Green. 2006. <span>“Smoking, Obesity, and Their Co-Occurrence in the United States: Cross Sectional Analysis.”</span> <em>Bmj</em> 333 (7557): 25–26.
+</div>
+<div id="ref-jaffe1985acquired" class="csl-entry" role="listitem">
+<span class="nocase">Jaffe, Harold W, William W Darrow, Dean F Echenberg, et al.</span> 1985. <span>“The Acquired Immunodeficiency Syndrome in a Cohort of Homosexual Men: A Six-Year Follow-up Study.”</span> <em>Annals of Internal Medicine</em> 103 (2): 210–14.
+</div>
+<div id="ref-lavezzo2020suppression" class="csl-entry" role="listitem">
+<span class="nocase">Lavezzo, Enrico, Elisa Franchin, Constanze Ciavarella, et al.</span> 2020. <span>“Suppression of a SARS-CoV-2 Outbreak in the Italian Municipality of Vo’.”</span> <em>Nature</em> 584 (7821): 425–29.
+</div>
+<div id="ref-laxminarayan2021sars" class="csl-entry" role="listitem">
+<span class="nocase">Laxminarayan, Ramanan, TG Vinay, KV Arjun Kumar, Brian Wahl, Joseph A Lewnard, et al.</span> 2021. <span>“SARS-CoV-2 Infection and Mortality During the First Epidemic Wave in Madurai, South India: A Prospective, Active Surveillance Study.”</span> <em>The Lancet Infectious Diseases</em> 21 (12): 1665–76.
+</div>
+<div id="ref-lopez2006global" class="csl-entry" role="listitem">
+<span class="nocase">Lopez, Alan D et al.</span> 2006. <em>Global Burden of Disease and Risk Factors</em>.
+</div>
+<div id="ref-masresha2021impact" class="csl-entry" role="listitem">
+Masresha, Balcha, Richard Luce, Reggis Katsande, et al. 2021. <span>“The Impact of the COVID-19 Pandemic on Measles Surveillance in the World Health Organisation African Region, 2020.”</span> <em>Pan African Medical Journal</em> 39 (1).
+</div>
+<div id="ref-moore2010viruses" class="csl-entry" role="listitem">
+Moore, Patrick S, and Yuan Chang. 2010. <span>“Why Do Viruses Cause Cancer? Highlights of the First Century of Human Tumour Virology.”</span> <em>Nature Reviews Cancer</em> 10 (12): 878–89.
+</div>
+<div id="ref-murray1994global" class="csl-entry" role="listitem">
+Murray, CJ, and Alan D Lopez. 1994. <span>“Global and Regional Cause-of-Death Patterns in 1990.”</span> <em>Bulletin of the World Health Organization</em> 72 (3): 447.
+</div>
+<div id="ref-murray2017infectious" class="csl-entry" role="listitem">
+Murray, Jillian, and Adam L Cohen. 2017. <span>“Infectious Disease Surveillance.”</span> <em>International Encyclopedia of Public Health</em>, 222.
+</div>
+<div id="ref-stringhini2020seroprevalence" class="csl-entry" role="listitem">
+<span class="nocase">Stringhini, Silvia, Ania Wisniak, Giovanni Piumatti, et al.</span> 2020. <span>“Seroprevalence of Anti-SARS-CoV-2 IgG Antibodies in Geneva, Switzerland (SEROCoV-POP): A Population-Based Study.”</span> <em>The Lancet</em> 396 (10247): 313–19.
+</div>
+<div id="ref-ten2018contributions" class="csl-entry" role="listitem">
+<span class="nocase">Ten Bosch, Quirine A, Hannah E Clapham, Louis Lambrechts, et al.</span> 2018. <span>“Contributions from the Silent Majority Dominate Dengue Virus Transmission.”</span> <em>PLoS Pathogens</em> 14 (5): e1006965.
+</div>
+<div id="ref-tsang2020effect" class="csl-entry" role="listitem">
+Tsang, Tim K, Peng Wu, Yun Lin, Eric HY Lau, Gabriel M Leung, and Benjamin J Cowling. 2020. <span>“Effect of Changing Case Definitions for COVID-19 on the Epidemic Curve and Transmission Parameters in Mainland China: A Modelling Study.”</span> <em>The Lancet Public Health</em> 5 (5): e289–96.
+</div>
+<div id="ref-vos2020global" class="csl-entry" role="listitem">
+<span class="nocase">Vos, Theo, Stephen S Lim, Cristiana Abbafati, et al.</span> 2020. <span>“Global Burden of 369 Diseases and Injuries in 204 Countries and Territories, 1990–2019: A Systematic Analysis for the Global Burden of Disease Study 2019.”</span> <em>The Lancet</em> 396 (10258): 1204–22.
+</div>
+<div id="ref-wang2016estimates" class="csl-entry" role="listitem">
+<span class="nocase">Wang, Haidong, Tim M Wolock, Austin Carter, et al.</span> 2016. <span>“Estimates of Global, Regional, and National Incidence, Prevalence, and Mortality of HIV, 1980–2015: The Global Burden of Disease Study 2015.”</span> <em>The Lancet HIV</em> 3 (8): e361–87.
+</div>
+</div>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><a href="https://www.who.int/emergencies/surveillance">https://www.who.int/emergencies/surveillance</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="https://www.cdc.gov/nndss/about/index.html">https://www.cdc.gov/nndss/about/index.html</a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="https://www.ecdc.europa.eu/en/seasonal-influenza/surveillance-and-disease-data/facts-sentinel-surveillance">https://www.ecdc.europa.eu/en/seasonal-influenza/surveillance-and-disease-data/facts-sentinel-surveillance</a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><a href="https://www.who.int/teams/global-hiv-hepatitis-and-stis-programmes/hiv/strategic-information/hiv-data-and-statistics">https://www.who.int/teams/global-hiv-hepatitis-and-stis-programmes/hiv/strategic-information/hiv-data-and-statistics</a><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><a href="https://www.who.int/teams/global-hiv-hepatitis-and-stis-programmes/hiv/strategic-information/hiv-data-and-statistics">https://www.who.int/teams/global-hiv-hepatitis-and-stis-programmes/hiv/strategic-information/hiv-data-and-statistics</a><a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><a href="https://www.who.int/publications/i/item/WHO-2019-nCoV-Surveillance_Case_Definition-2022.1">https://www.who.int/publications/i/item/WHO-2019-nCoV-Surveillance_Case_Definition-2022.1</a><a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><a href="https://ndc.services.cdc.gov/case-definitions/coronavirus-disease-2019-2021/">https://ndc.services.cdc.gov/case-definitions/coronavirus-disease-2019-2021/</a><a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><a href="https://www.ecdc.europa.eu/en/covid-19/surveillance/case-definition">https://www.ecdc.europa.eu/en/covid-19/surveillance/case-definition</a><a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p><a href="https://www.who.int/publications/i/item/WHO-2019-nCoV-Surveillance_Case_Definition-2022.1">https://www.who.int/publications/i/item/WHO-2019-nCoV-Surveillance_Case_Definition-2022.1</a><a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p><a href="https://ndc.services.cdc.gov/case-definitions/coronavirus-disease-2019-2020/">https://ndc.services.cdc.gov/case-definitions/coronavirus-disease-2019-2020/</a><a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p><a href="https://www.cdc.gov/nchs/fastats/deaths.htm">https://www.cdc.gov/nchs/fastats/deaths.htm</a><a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p><a href="https://ourworldindata.org/cancer-death-rates-are-falling-five-year-survival-rates-are-rising">https://ourworldindata.org/cancer-death-rates-are-falling-five-year-survival-rates-are-rising</a><a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p><a href="https://www.who.int/docs/default-source/coronaviruse/transcripts/who-audio-script-ncov-rresser-unog-29jan2020.pdf?sfvrsn=a7158807_4">https://www.who.int/docs/default-source/coronaviruse/transcripts/who-audio-script-ncov-rresser-unog-29jan2020.pdf?sfvrsn=a7158807_4</a><a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p><a href="https://www.who.int/publications/i/item/9789240040496">https://www.who.int/publications/i/item/9789240040496</a><a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./index.html" class="pagination-link" aria-label="Preface">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Preface</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch2.html" class="pagination-link" aria-label="Testing &amp; Diagnostics">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Testing &amp; Diagnostics</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2024, Marcel Salathé. All Rights Reserved.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

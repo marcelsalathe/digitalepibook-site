@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Digital Public Health Surveillance – Digital Epidemiology</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./ch9.html" rel="next">
+<link href="./ch7.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-e6294f8a9fdd415bba75efa9e95c64b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-01a495efc5497ac6e3f5457e7ed18e65.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script defer="" data-domain="digitalepibook.com" src="https://plausible.io/js/script.js"></script>
+
+
+<link rel="stylesheet" href="interactive/interactive.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Digital Epidemiology</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/salathe/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://mastodon.social/%40marcelsalathe"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./ch8.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Digital Public Health Surveillance</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Testing &amp; Diagnostics</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Epidemiological Studies</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Infectious Disease Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Modeling Infectious Diseases</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Spatial Models &amp; Network Models</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Digital Contact Tracing</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch8.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Digital Public Health Surveillance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Digital Health Cohorts &amp; Trials</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Ethics of Digital Epidemiology</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#search-queries-access-logs" id="toc-search-queries-access-logs" class="nav-link active" data-scroll-target="#search-queries-access-logs"><span class="header-section-number">8.1</span> Search queries &amp; access logs</a></li>
+  <li><a href="#participatory-surveillance" id="toc-participatory-surveillance" class="nav-link" data-scroll-target="#participatory-surveillance"><span class="header-section-number">8.2</span> Participatory surveillance</a></li>
+  <li><a href="#social-media" id="toc-social-media" class="nav-link" data-scroll-target="#social-media"><span class="header-section-number">8.3</span> Social media</a></li>
+  <li><a href="#mobile-phones" id="toc-mobile-phones" class="nav-link" data-scroll-target="#mobile-phones"><span class="header-section-number">8.4</span> Mobile phones</a></li>
+  <li><a href="#wearable-sensors" id="toc-wearable-sensors" class="nav-link" data-scroll-target="#wearable-sensors"><span class="header-section-number">8.5</span> Wearable sensors</a></li>
+  <li><a href="#challenges-of-digital-public-health-surveillance" id="toc-challenges-of-digital-public-health-surveillance" class="nav-link" data-scroll-target="#challenges-of-digital-public-health-surveillance"><span class="header-section-number">8.6</span> Challenges of digital public health surveillance</a></li>
+  <li><a href="#the-future-of-digital-public-health-surveillance" id="toc-the-future-of-digital-public-health-surveillance" class="nav-link" data-scroll-target="#the-future-of-digital-public-health-surveillance"><span class="header-section-number">8.7</span> The future of digital public health surveillance</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-digital-public-health-surveillance" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Digital Public Health Surveillance</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>In the first chapter, we briefly touched on the crucial role of public health surveillance. We looked at some of the different types of surveillance (active vs.&nbsp;passive, population-based vs.&nbsp;sentinels, case-based vs.&nbsp;aggregated, and syndromic vs.&nbsp;laboratory-confirmed). In this chapter, we will explore how mobile devices and digital data sources can substantially expand the means of public health surveillance. Indeed, public health surveillance was among the first prominent use cases of digital epidemiology. A recent systematic scoping review of the field included 755 articles, grouping them into domains such as communicable diseases, behavioral risk factors, chronic diseases, drug utilization, mental health, and many more. Communicable disease was the most common topic (25%). Among communicable diseases, ILI (influenza-like illnesses) was the most common, likely reflecting the field’s historical roots, as we’ll see below. Nevertheless, the diversity of areas investigating digital public health surveillance approaches is staggering, as is the variety of data sources (<a href="#fig-digital-surveillance" class="quarto-xref">Figure&nbsp;<span>8.1</span></a>). Note that the review focused on “Internet-based sources” only, and did not take into account approaches that use device data, such as location data from mobile phones, or digital biomarkers from wearable sensors. We’ll cover these further below.</p>
+<div id="fig-digital-surveillance" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-digital-surveillance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch8/digital_surveillance.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-digital-surveillance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.1: Topical and data source diversity from 755 studies on digital public health surveillance. Source: <span class="citation" data-cites="shakeri2021digital">Shakeri Hossein Abad et al. (<a href="references.html#ref-shakeri2021digital" role="doc-biblioref">2021</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>It’s challenging to pin down the earliest efforts for digital public health surveillance, but two of the first services to utilize the Internet that still remain in use today are ProMED<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, and GPHIN, both founded in 1994 and 1997, respectively. ProMED (Program for Monitoring Emerging Diseases) gathers information on emerging and re-emerging disease outbreaks from across the world, and makes them accessible to anyone, most commonly through the use of email via its ProMED-mail subscription list. ProMED is widely considered the most extensive publicly available disease outbreak system in the world, and is known for its speed, as demonstrated once again during the COVID-19 pandemic. Its message from December 30, 2019, titled “UNDIAGNOSED PNEUMONIA - CHINA (HUBEI): REQUEST FOR INFORMATION”, is generally regarded as the first public alert of the outbreak at the root of the COVID-19 pandemic<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>. Importantly, however, the message notes that “there have been numerous tweets about this as yet undiagnosed outbreak”, indicating that social media was likely the earliest source of information. GPHIN (Global Public Health Intelligence Network) collects information from various online sources, which is then processed for epidemiological decision-making. The system has evolved substantially over time <span class="citation" data-cites="carter2018revitalizing">(<a href="references.html#ref-carter2018revitalizing" role="doc-biblioref">Carter et al. 2018</a>)</span>, and has been credited for early detections such as the 2009 H1N1 influenza A outbreak that rapidly developed into a pandemic <span class="citation" data-cites="brownstein2009digital">(<a href="references.html#ref-brownstein2009digital" role="doc-biblioref">Brownstein et al. 2009</a>)</span>. Over time, as more such systems appeared, the need for automation became more urgent. One of the most well-known systems is HealthMap <span class="citation" data-cites="freifeld2008healthmap">(<a href="references.html#ref-freifeld2008healthmap" role="doc-biblioref">Freifeld et al. 2008</a>)</span>, which launched in 2006, developing a pipeline to collect and integrate outbreak data from a variety of sources.</p>
+<p>In 2009, digital public health surveillance got its first poster child with the public launch of Google Flu Trends. The idea behind it was strikingly simple. When people come down with ILI, they will often search online for information related to their infection. As the dominant search platform by far, Google can access this information in real-time. If it could use this search query data as input for a model that outputs estimated ILI incidence, it would have a substantial time advantage on the reported incidence estimates by public health authorities. The latter are usually generated with sentinel data (see <a href="ch1.html" class="quarto-xref"><span>Chapter 1</span></a>), requiring patients to visit healthcare professionals, collecting the data, and other time-consuming steps. In the accompanying paper “Detecting influenza epidemics using search engine query data” <span class="citation" data-cites="ginsberg2009detecting">(<a href="references.html#ref-ginsberg2009detecting" role="doc-biblioref">Ginsberg et al. 2009</a>)</span>, the underlying method of fitting a model to ILI-related search queries was developed to improve early disease detection by leveraging the millions of ILI-related searches that Google receives around the world each day. A few years later, Google closed public access to the system, after it had massively overestimated ILI incidence in the 2012-2013 flu season in the US.</p>
+<p>The paper marked a turning point for the field, as it was the first time that digital data, generated for a purpose (online search) other than epidemiology or public health, had been used at scale for digital public health surveillance. In the following years, multiple new approaches were proposed, with data sources going beyond search queries, including social media, online forums, news outlets, website access logs, and data from mobile devices, to mention just a few. Until 2019, the dominant sources for digital public health surveillance studies were Twitter, Google Trends, and Facebook <span class="citation" data-cites="shakeri2021digital">(<a href="references.html#ref-shakeri2021digital" role="doc-biblioref">Shakeri Hossein Abad et al. 2021</a>)</span>. However, in the same sense that the definition of digital epidemiology can be broader than epidemiology with digital data that was not generated with the primary purpose of doing epidemiology (see <a href="ch7.html" class="quarto-xref"><span>Chapter 7</span></a>), any definition of digital public health surveillance can be broadened to include approaches that are enabled by the tools and data sources of the digital age. This includes crowdsourcing efforts to collect epidemiologically relevant data directly from citizens.</p>
+<p>In the following sections, we will look at some of the key data approaches in public digital health surveillance. The goal is to understand the potential of the approaches, their limitations, and possible ways to overcome them in the future.</p>
+<section id="search-queries-access-logs" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="search-queries-access-logs"><span class="header-section-number">8.1</span> Search queries &amp; access logs</h2>
+<p>As mentioned above, Google Flu Trends (GTF), a digital public health surveillance system based on search queries, represents a key development in the young history of the field. It’s important to note that the researchers at Google were not the first to think about the usefulness of search query data for ILI surveillance. A 2006 paper <span class="citation" data-cites="eysenbach2006infodemiology">(<a href="references.html#ref-eysenbach2006infodemiology" role="doc-biblioref">Eysenbach 2006</a>)</span> developed the same idea, but because independent researchers didn’t have access to Google’s search volume data at the time, he had to resort to a simple yet powerful idea: estimating the volume of search queries by geographic region for ILI-relevant terms by leveraging the Google advertising system normally used for commercial advertisers. His results, limited to Canada, demonstrated that clicks on an ad that was shown when people were searching for “flu” or “flu symptoms’’ correlated highly with next-week flu incidence (measured by the number of lab tests and cases in the following week). Interestingly, the correlation between next week’s incidence and click counts on the Google ad was higher than that between next-week flu incidence and ILI reported by sentinel physicians. Similarly, a 2008 study <span class="citation" data-cites="polgreen2008using">(<a href="references.html#ref-polgreen2008using" role="doc-biblioref">Polgreen et al. 2008</a>)</span> showed that US search query data from Yahoo! (a once popular search engine) for certain flu-related terms correlated strongly with influenza disease activity.</p>
+<p>Google Flu Trends built on this work by extending it in three significant ways. First, it operated at a scale previously unheard of, processing hundreds of billions of searches. Second, rather than just running a one-off research study, GFT developed an automated system that it made publicly available for many years. Third, rather than choosing search terms based on domain expertise, GFT developed a method of selecting ILI-related search queries from a list of 50 million candidate queries. A linear model fitted to weekly ILI percentages between 2003 and 2007 for all US surveillance regions resulted in a mean correlation of 0.90 (<a href="#fig-gft" class="quarto-xref">Figure&nbsp;<span>8.2</span></a>). It further showed that its estimates were consistently 1-2 weeks ahead of published reports by the CDC sentinel network.</p>
+<div id="fig-gft" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gft-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch8/gft.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gft-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.2: Example of estimates (black) for the mid-Atlantic region and CDC reports of ILI percentages (red), with a correlation of 0.85. Dotted lines on the right show the 95% prediction interval. Source: <span class="citation" data-cites="ginsberg2009detecting">Ginsberg et al. (<a href="references.html#ref-ginsberg2009detecting" role="doc-biblioref">2009</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>GFT was a welcomed addition to the portfolio of public health surveillance indicators. However, it was not without its problems, as stated in the paper clearly (“Despite strong historical correlations, our system remains susceptible to false alerts caused by a sudden increase in ILI-related queries.”). Nobody could guess that just a few weeks after the publication of the paper, the system would undergo its first stress test with the emergence of pandemic influenza A H1N1 in the spring of 2009. Post-pandemic analyses have shown that the model did not produce good estimates (r = 0.29) in the summer of 2009, and some weeks in the spring have to be excluded from search query analyses due to the enormous media attention during those weeks <span class="citation" data-cites="cook2011assessing">(<a href="references.html#ref-cook2011assessing" role="doc-biblioref">Cook et al. 2011</a>)</span>. Any system can be forgiven to crack under such a severe stress test of a highly unusual event right after its launch, and indeed, an updated model produced again very good results (r = 0.95). However, in the 2012/2013 US flu season, GFT produced estimates that were at times double the size of the estimates by the health authorities <span class="citation" data-cites="olson2013reassessing">(<a href="references.html#ref-olson2013reassessing" role="doc-biblioref">Olson et al. 2013</a>)</span>, as shown in <a href="#fig-gft2x" class="quarto-xref">Figure&nbsp;<span>8.3</span></a> and <a href="#fig-parable" class="quarto-xref">Figure&nbsp;<span>8.4</span></a>.</p>
+<div id="fig-gft2x" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gft2x-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch8/gft2x.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gft2x-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.3: ILI estimates from the CDC (black) compared to original (red) and updated (blue) GFT model for New York City. The original model completely missed the 2009 influenza A (H1N1) pandemic outbreak, while the updated model substantially overestimated the 2012/2013 flu season incidence. Modified from <span class="citation" data-cites="olson2013reassessing">Olson et al. (<a href="references.html#ref-olson2013reassessing" role="doc-biblioref">2013</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>Several factors likely contributed to these outcomes. First, the search terms that made it into the original GFT model may have shown a strong seasonal pattern, coinciding with flu seasonality. This would explain why the pandemic influenza A(H1N1) wave went undetected by GFT, as it occurred during a time of the year (mid- to late spring) by which seasonal flu has usually all but disappeared. Furthermore, even for search terms closely related to influenza, the query volume would be greatly influenced by public interest, which may be driven by both media coverage and actual flu cases. This could explain the overshooting in 2012/2013, an unusually strong flu season during which media interest in the flu was high. Making conclusive statements about these hypotheses is difficult as the search terms included in GFT models remain unknown. It is also worth noting that the relative search volume may be affected by “blue team” and “read team” issues. The former refers to the fact that the relative search volumes themselves may be affected by the Google search algorithm and its results. The latter refers to malicious attempts to modify search volumes for someone else’s gain. As with the other issues, it is virtually impossible to determine the factors influencing the performance of GFT.</p>
+<div id="fig-parable" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-parable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch8/gft_parable.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-parable-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.4: Comparison of the predictions of percentage of doctor visits for ILI by GFT and the CDC. For details on GFT + CDC and lagged CDC, see supplementary material in source paper. The error in the lower panel is relative to the CDC estimates, with a notable overestimate in the 2012/13 flu season. Source: <span class="citation" data-cites="lazer2014parable">Lazer et al. (<a href="references.html#ref-lazer2014parable" role="doc-biblioref">2014</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>At first, these results look sobering, and one could be tempted to think that digital public health surveillance with search queries is simply not good enough. In 2015, Google closed public access to GFT, limiting access to researchers <a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>. But we should consider that the GFT predictions were not all that far off most of the time, and that the system was in its early days. Subsequent work has shown that on the one hand, GFT can be improved, and that on the other hand, the official reports are not without problems either. Indeed, ILI reports by the CDC are only partial data, and the complete ILI reports are only published 2-3 weeks later, after most decisions related to influenza incidence have been made. Thus, to make the comparison fair, predictions from any GFT-like model should be contrasted with the ILI estimates available at the time of the comparison, an important factor that retrospective analyses need to take into account. Further, ILI predictions from a corrected GFT model - a random forest regression model with ILI and GFT rates from the previous three weeks as predictors - were at least as accurate as the ILI estimate from the CDC, and very often more accurate, even in atypically large outbreaks such as the 2017/2018 and 2018/2019 outbreaks in the US <span class="citation" data-cites="kandula2019reappraising">(<a href="references.html#ref-kandula2019reappraising" role="doc-biblioref">Kandula and Shaman 2019</a>)</span>. Finally, another way to improve the models is to leverage additional, different data sources, for example from social media. We’ll return to this later in the chapter.</p>
+<p>During COVID-19, search queries were shown to be a useful data source for models generating incidence estimates <span class="citation" data-cites="lampos2021tracking">(<a href="references.html#ref-lampos2021tracking" role="doc-biblioref">Lampos et al. 2021</a>)</span>. Unlike ILI models, COVID-19 models could not be trained on existing data over many years. Nevertheless, they were sufficiently useful that some public health agencies (e.g.&nbsp;Public Health England) integrated them into the weekly COVID-19 surveillance reports.</p>
+<p>A key initial criticism of GFT was that the search query data was not publicly available. While this remains true, Google has in the meanwhile made estimates of search volume for any given query publicly available via Google Trends <a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>. As <a href="#fig-digital-surveillance" class="quarto-xref">Figure&nbsp;<span>8.1</span></a> shows, Google Trends has become an important data source for research on digital public health surveillance. For example, using data from 36 countries, Google Trends was shown to be useful in identifying recurrent seasonal varicella zoster virus (chickenpox) outbreaks, and in forecasting their magnitude and seasonal timing <span class="citation" data-cites="bakker2016digital">(<a href="references.html#ref-bakker2016digital" role="doc-biblioref">Bakker et al. 2016</a>)</span>. However, only few studies use the data to make forecasts, or even nowcasts (i.e.&nbsp;model predictions of the present state) <span class="citation" data-cites="mavragani2018assessing">(<a href="references.html#ref-mavragani2018assessing" role="doc-biblioref">Mavragani et al. 2018</a>)</span>. A creative alternative to Google search query data has been proposed in the use of publicly accessible Wikipedia access logs. The open encyclopedia Wikipedia now has over 6 million articles in English, and millions in other languages. Pageview statistics are available via an API since 2015 (the Wikimedia REST API<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>) at the granularity of days, but the data were already available earlier as downloads. A 2014 study <span class="citation" data-cites="mciver2014wikipedia">(<a href="references.html#ref-mciver2014wikipedia" role="doc-biblioref">McIver and Brownstein 2014</a>)</span> demonstrated that Wikipedia access logs can be used as an input for a model to estimate ILI activity. The paper used pre-defined terms to select the relevant Wikipedia articles, and was limited to influenza in the US as a use case. Later work in the same year <span class="citation" data-cites="generous2014global">(<a href="references.html#ref-generous2014global" role="doc-biblioref">Generous et al. 2014</a>)</span> extended this work by demonstrating the utility of Wikipedia access logs for multiple diseases in multiple languages, combining pre-defined term selection with a model-based filtering step that reduced the number of relevant articles to 10. Of 14 disease-location combinations, the model worked well in 8 cases, but failed in 6 cases (examples are shown in <a href="#fig-wikipedia" class="quarto-xref">Figure&nbsp;<span>8.5</span></a>).</p>
+<div id="fig-wikipedia" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-wikipedia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch8/wikipedia.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wikipedia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.5: Four disease-location combinations using Wikipedia pageview data as an input to estimate disease activity. Official data in blue, model output in brown, normalized pageview data of 5 articles with strongest correlation in gray. The first three panels show successful models, the bottom panel shows a model that failed, possibly because internet connectivity in Haiti was low during the time period of interest, and media interest in the Cholera outbreak after the earthquake substantially increased the noise-to-signal ratio. Modified from <span class="citation" data-cites="generous2014global">Generous et al. (<a href="references.html#ref-generous2014global" role="doc-biblioref">2014</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>All of the examples discussed so far point to one of the key challenges in digital health surveillance systems based on internet activity: disentangling the online activity caused by actual disease on the ground from the activity caused by media interest. Let’s recall what the original premise of these systems is, namely, that people having a disease will in one way or another consult online resources (e.g.&nbsp;search, Wikipedia, etc.) about that particular disease. However, for there to be a signal in search query and access log data, a number of assumptions must be met. First, the people getting the disease must be able to access these online resources. This may not always be the case, especially in countries where internet access is not yet widely distributed, as was the case, for example, in Haiti after the 2010 earthquake (see bottom panel in <a href="#fig-wikipedia" class="quarto-xref">Figure&nbsp;<span>8.5</span></a>). Partial internet connectivity would not be a problem per se if access to the internet were equally distributed across the population. However, poorer parts of the population are less likely to have internet access, while they are more likely to suffer from many diseases, both infectious <span class="citation" data-cites="bhutta2014global">(<a href="references.html#ref-bhutta2014global" role="doc-biblioref">Bhutta et al. 2014</a>)</span> and non-communicable <span class="citation" data-cites="niessen2018tackling">(<a href="references.html#ref-niessen2018tackling" role="doc-biblioref">Niessen et al. 2018</a>)</span>. As internet access becomes more widespread across the globe, this may turn out to be a temporary problem. Second, the search patterns may be driven by interest unrelated to disease incidence. This is particularly a problem when the threat of a disease is high, as is the case at the beginning of disease outbreaks. For example, public interest in influenza was at a historic high in early 2020 due to the COVID-19 pandemic (<a href="#fig-wiki-flu" class="quarto-xref">Figure&nbsp;<span>8.6</span></a>). Note that this does not necessarily need to translate into an overestimation of influenza, as the first version of GFT demonstrated when it completely missed the influenza A (H1N1) pandemic. Nevertheless, the challenge for any model will be to distinguish noise from signal under all circumstances - including those never seen before.</p>
+<div id="fig-wiki-flu" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-wiki-flu-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch8/wiki_flu.png" class="img-fluid figure-img" width="700">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wiki-flu-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.6: Daily pageview data for the Wikipedia Influenza article. Note the enormous peak in early 2020, and the occasional short-term peaks in 2016 to 2018.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="participatory-surveillance" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="participatory-surveillance"><span class="header-section-number">8.2</span> Participatory surveillance</h2>
+<p>Search queries and access logs can help estimate disease activity, but they are ultimately proxies of disease activity measurements through people’s search and browsing behavior. In contrast, <strong>participatory surveillance systems</strong> approach the issue from the other side, and actively invite the population to participate in the disease surveillance process, by reporting the presence or absence of disease symptoms. This approach offers direct measurements of disease (albeit subjective) instead of proxies, and the potential for meaningful data at a large scale due to increasingly widespread internet access.</p>
+<p>Once again, ILI provided the first use case for this type of digital public health surveillance. In 2003, a small team in the Netherlands and the Dutch-speaking part of Belgium launched a system called “De Grote Griepmeting”, which translates to ‘the great flu survey’. Volunteers could share data about themselves, and report ILI symptoms every week. Originally designed to be a source of information for the public about influenza, it quickly became clear that the system was collecting near-real-time data about ILI at the postal code level (as postal codes were part of the survey)<span class="citation" data-cites="marquet2006internet">(<a href="references.html#ref-marquet2006internet" role="doc-biblioref">Marquet et al. 2006</a>)</span>. Portugal implemented a similar system shortly thereafter, and launched “GripeNet” in 2005 <span class="citation" data-cites="van2007gripenet">(<a href="references.html#ref-van2007gripenet" role="doc-biblioref">Noort et al. 2007</a>)</span>, while Italy launched “Influweb” in 2007. Other countries followed suit. In 2007, “FluTracking” launched nationwide in Australia <span class="citation" data-cites="dalton2009flutracking">(<a href="references.html#ref-dalton2009flutracking" role="doc-biblioref"><span class="nocase">Dalton et al.</span> 2009</a>)</span>; Mexico launched its first platform, “Reporta” for participatory surveillance of respiratory disease in 2009; in the US, “Flu Near You” launched in 2011 <span class="citation" data-cites="smolinski2015flu">(<a href="references.html#ref-smolinski2015flu" role="doc-biblioref">Smolinski et al. 2015</a>)</span>; and in Brazil, “Dengue na Web” launched in 2011 as the first system to target non-respiratory diseases <span class="citation" data-cites="wojcik2014public">(<a href="references.html#ref-wojcik2014public" role="doc-biblioref">Wójcik et al. 2014</a>)</span>. Some of these systems have continued operation to the present day, while others have stopped and are not maintained anymore. Some have joined forces to build common platforms, such as the European “Influenzanet” platform <span class="citation" data-cites="paolotti2014web">(<a href="references.html#ref-paolotti2014web" role="doc-biblioref"><span class="nocase">Paolotti et al.</span> 2014</a>)</span>, which deployed a common platform in many European countries <span class="citation" data-cites="koppeschaar2017influenzanet">(<a href="references.html#ref-koppeschaar2017influenzanet" role="doc-biblioref"><span class="nocase">Koppeschaar et al.</span> 2017</a>)</span>. “Global Flu View” is a further consolidation step, bringing together InfluenzaNet, Flu Near You, and other systems around the globe <span class="citation" data-cites="crawley2019global">(<a href="references.html#ref-crawley2019global" role="doc-biblioref">Crawley et al. 2019</a>)</span>.</p>
+<p>Participatory surveillance systems have been shown to be able to complement conventional, sentinel-based surveillance. In Italy, forecasts of seasonal influenza data could be improved by integrating participatory surveillance data with sentinel data <span class="citation" data-cites="perrotta2017using">(<a href="references.html#ref-perrotta2017using" role="doc-biblioref">Perrotta, Tizzoni, et al. 2017</a>)</span>, producing national accurate weekly forecasts of ILI activity up to four weeks in advance. In France, data from the participatory surveillance system showed very good agreement with official trends <span class="citation" data-cites="guerrisi2018potential">(<a href="references.html#ref-guerrisi2018potential" role="doc-biblioref">Guerrisi et al. 2018</a>)</span>. Similar results were reported in other countries, and participatory surveillance systems generally show good agreement with official ILI estimates <span class="citation" data-cites="van2015ten">(<a href="references.html#ref-van2015ten" role="doc-biblioref">Noort et al. 2015</a>)</span> (<a href="#fig-ILI-participatory" class="quarto-xref">Figure&nbsp;<span>8.7</span></a>).</p>
+<div id="fig-ILI-participatory" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ILI-participatory-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch8/ILI_participatory.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ILI-participatory-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.7: Comparison of official ILI estimates (gray) and reports collected on InfluenzaNet (black). A) Netherlands, B) Belgium, C) Portugal, D) Italy. Modified from <span class="citation" data-cites="van2015ten">Noort et al. (<a href="references.html#ref-van2015ten" role="doc-biblioref">2015</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>Importantly, participatory surveillance systems don’t face the problems associated with search query systems, where sudden bursts in media interest strongly impact the data. On the contrary, increased media attention may drive more participants to the participatory surveillance platforms. Participatory surveillance systems further enable the systematic collection of data that goes beyond the case definition, such as demographic data, behavior, and other health aspects. Participatory surveillance systems have looked at the association of several factors with ILI risk factors, including household situation, gender, public transportation use, vaccination status, chronic diseases, health behaviors such as smoking, and others. They can generally reproduce well-known risk factors such as living with children, being female (even when corrected for family situation <span class="citation" data-cites="guerrisi2019factors">(<a href="references.html#ref-guerrisi2019factors" role="doc-biblioref"><span class="nocase">Guerrisi et al.</span> 2019</a>)</span>), having asthma / diabetes, being unvaccinated, young age, and smoking. At the same time, they also identify interesting but yet-to-be-fully-explored associations such as public transport and living with pets. Some participatory ILI surveillance systems found an association between public transport use and ILI <span class="citation" data-cites="guerrisi2019factors">(<a href="references.html#ref-guerrisi2019factors" role="doc-biblioref"><span class="nocase">Guerrisi et al.</span> 2019</a>)</span>, while others didn’t <span class="citation" data-cites="guerrisi2016participatory">(<a href="references.html#ref-guerrisi2016participatory" role="doc-biblioref"><span class="nocase">Guerrisi et al.</span> 2016</a>)</span>. Data indicating that living with pets was associated with a higher ILI risk warrants further investigation <span class="citation" data-cites="guerrisi2016participatory">(<a href="references.html#ref-guerrisi2016participatory" role="doc-biblioref"><span class="nocase">Guerrisi et al.</span> 2016</a>)</span>, and once again points to the power of participatory surveillance systems as generators of interesting hypotheses to explore. Data from a participatory ILI system in the UK also enabled an assessment of how quality of life was affected by ILI, which among other things is important to understand the cost-benefit ratio of control measures <span class="citation" data-cites="camacho2013estimation">(<a href="references.html#ref-camacho2013estimation" role="doc-biblioref">Camacho et al. 2013</a>)</span>. Samples collected in participatory systems are often non-representative and biased, for example towards younger people <span class="citation" data-cites="perrotta2017participatory">(<a href="references.html#ref-perrotta2017participatory" role="doc-biblioref">Perrotta, Bella, et al. 2017</a>)</span>. Correcting for these biases is important, but it should be noted that surveillance from sentinel data has its own biases as well <span class="citation" data-cites="souty2016improving">(<a href="references.html#ref-souty2016improving" role="doc-biblioref">Souty and Boëlle 2016</a>)</span>.</p>
+<p>Today, the landscape of participatory surveillance systems is topically and geographically diverse. A recent review identified 60 ongoing participatory surveillance systems <span class="citation" data-cites="mcneil2022landscape">(<a href="references.html#ref-mcneil2022landscape" role="doc-biblioref">McNeil et al. 2022</a>)</span>, not including systems focussing solely on COVID-19. The systems span five continents and the entire spectrum of “One Health”, i.e.&nbsp;human, animal, and plant health. This remarkable diversity reflects the fact that participatory surveillance systems build on the <strong>citizen science</strong> approach, where the public participates in the data collection effort, and which has been used in a wide range of scientific fields. It is instructive to look at participatory surveillance systems involving disease vectors, such as mosquitos (the most important among all animal vectors of human diseases). The “Mosquito Alert” system, which encourages the public to report sightings of tiger mosquitoes (Aedes albopictus), is a Spanish citizen science system that was shown to be a reliable and scalable tool for tracking tiger mosquitoes. In particular, when comparing around 5000 citizen science reports on tiger mosquito sightings with data from ovitraps monitored from 2014 to 2015, the system was able to provide early warning information and human–mosquito encounter probabilities of a quality that was similar to the conventional surveillance system by ovitraps <span class="citation" data-cites="palmer2017citizen">(<a href="references.html#ref-palmer2017citizen" role="doc-biblioref">Palmer et al. 2017</a>)</span>.</p>
+<div id="fig-ovitraps" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ovitraps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch8/ovitraps.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ovitraps-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.8: Areas in Spain where tiger mosquitos were detected in 2014–2015. Colors indicate different types of detection: citizen science (yellow), ovitraps (blue), and both methods (red). Red circles show areas where citizen science reports led to confirmed presence of tiger mosquitos far away from the main invasion areas. Source: <span class="citation" data-cites="palmer2017citizen">Palmer et al. (<a href="references.html#ref-palmer2017citizen" role="doc-biblioref">2017</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>Examples like these highlight the broad strengths of participatory surveillance approaches and the diverse health issues that can be addressed with them. They also emphasize a key challenge: evaluating performance against what is currently considered the ground truth. ILI often serves as the experimental benchmark for new digital epidemiology approaches, because ILI incidence is seasonal and widespread, and conventional approaches provide ground truth data for comparing the performance of new methods. However, this argument is sometimes used to criticize early work on ILI surveillance: if there is already reliable ground truth data on ILI, what is the point of these new approaches?</p>
+<p>The answer is that no system is perfect. Official disease estimates are typically gathered by experts (such as health experts participating in sentinel systems for ILI), which is why we place a great deal of confidence in them. However, the data can be quite limited. Participatory surveillance systems can expand the scope of ILI surveillance by collecting diverse data from participants. Moreover, participatory surveillance can broaden the scale of surveillance, as demonstrated by Mosquito Alert. Instead of having a mosquito surveillance system limited by geographical range and the number of available ovitraps, anyone with a mobile phone and a camera can voluntarily participate in data collection. On the other hand, the voluntary nature of these systems can make participant retention challenging <span class="citation" data-cites="guerrisi2016participatory">(<a href="references.html#ref-guerrisi2016participatory" role="doc-biblioref"><span class="nocase">Guerrisi et al.</span> 2016</a>)</span>.</p>
+<p>The digital landscape has changed significantly since the early days of participatory surveillance systems. While initial platforms were web- or even email-based, many systems have since transitioned to mobile phone applications. This shift became particularly visible during the COVID-19 pandemic. In early 2020, the COPE (Coronavirus Pandemic Epidemiology) Consortium repurposed the digital infrastructure of a mobile app (the ZOE app), originally used for personal nutrition studies, to enable self-reports on COVID-19 infections and pandemic-related behaviors <span class="citation" data-cites="drew2020rapid">(<a href="references.html#ref-drew2020rapid" role="doc-biblioref"><span class="nocase">Drew et al.</span> 2020</a>)</span>. The COVID Symptom Study app initially asked users for their location, age, and core health risk factors, and then requested daily updates on symptoms, COVID-19 test results, and healthcare visits, among other data. This data collection approach allowed for rapid assessment of the symptoms and symptom combinations that were most predictive of COVID-19. For example, early data quickly demonstrated that anosmia - loss of smell - was a better predictor for COVID-19 than fever alone <span class="citation" data-cites="menni2020real">(<a href="references.html#ref-menni2020real" role="doc-biblioref"><span class="nocase">Menni et al.</span> 2020</a>)</span>. A weighted prediction model based on symptom reports from over 2 million app users showed that this approach captured COVID-19 incidence a few days ahead of conventional surveillance systems.</p>
+<div id="fig-symptom-frequencies" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-symptom-frequencies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch8/symptom_frequencies.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-symptom-frequencies-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.9: Symptom frequencies reported by COVID Symptom Study app users in the UK with positive (top) and negative (bottom) COVID-19 tests. Cough, fatigue, or their co-occurrence were unable to discriminate between positive and negative COVID-19 test outcomes. Anosmia appears more frequently in participants who tested positive. Note that these data were already available on March 27, 2020 - a mere three days after the launch of the app. Source: <span class="citation" data-cites="drew2020rapid"><span class="nocase">Drew et al.</span> (<a href="references.html#ref-drew2020rapid" role="doc-biblioref">2020</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>Once again, because participatory surveillance systems can collect a wide range of data, and rapidly change data collection protocols (at least from a technical perspective), they can generate insights into ongoing outbreaks on many different questions with great agility. The COVID Symptom Study app was able to collect data that provided insights into a wide range of outcomes of interest. A study based on data from the app showed that a substantial fraction of COVID-19 cases reported symptoms for much longer than expected from the regular duration of acute illness, providing important insights into the emerging phenomenon of “long COVID”, or post-COVID condition <span class="citation" data-cites="sudre2021attributes">(<a href="references.html#ref-sudre2021attributes" role="doc-biblioref"><span class="nocase">Sudre et al.</span> 2021</a>)</span>. The data showed that experiencing more than 5 symptoms in the first week of illness was associated with long COVID (OR = 3.53 [95% CI 2.76–4.50]). The setup of data collection via participatory surveillance allowed the study to report these results from the general population earlier than conventional approaches (the initial pre-print was published in October 2020 <span class="citation" data-cites="sudre2020attributes">(<a href="references.html#ref-sudre2020attributes" role="doc-biblioref"><span class="nocase">Sudre et al.</span> 2020</a>)</span>). Most case reports on post-COVID syndrome initially emerged directly from patients on social media platforms, and the first studies published in peer-reviewed journals focused on hospitalized patients <span class="citation" data-cites="callard2021and">(<a href="references.html#ref-callard2021and" role="doc-biblioref">Callard and Perego 2021</a>)</span>. Another early study based on data from the app showed that healthcare workers were at least at a threefold increased risk of getting COVID compared to the general population <span class="citation" data-cites="nguyen2020risk">(<a href="references.html#ref-nguyen2020risk" role="doc-biblioref"><span class="nocase">Nguyen et al.</span> 2020</a>)</span>. Later in the pandemic, data from the app were used to compare the side effects of the Pfizer-BioNTech vaccine (BNT162b2) and the Oxford-AstraZeneca vaccine (ChAdOx1 nCoV-19), and to demonstrate that both vaccines reduced infection risk for a time period up to 60 days <span class="citation" data-cites="menni2021vaccine">(<a href="references.html#ref-menni2021vaccine" role="doc-biblioref"><span class="nocase">Menni et al.</span> 2021</a>)</span>. The app was even able to provide data on the effect of COVID-19 on diet patterns <span class="citation" data-cites="mazidi2021diet">(<a href="references.html#ref-mazidi2021diet" role="doc-biblioref"><span class="nocase">Mazidi et al.</span> 2021</a>)</span>.</p>
+</section>
+<section id="social-media" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="social-media"><span class="header-section-number">8.3</span> Social media</h2>
+<p>Social media provides an important data source for digital public health surveillance (<a href="#fig-digital-surveillance" class="quarto-xref">Figure&nbsp;<span>8.1</span></a>). Platforms like Facebook, Instagram, and Twitter have become major online information exchanges, some of which have billions of users. Over 60% of the global population had internet access in 2021, amounting to a staggering 4.9 billion people<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a>. With an estimated 4.2 billion social media users in the same year, nearly everyone with internet access is also a social media user. Unlike most other websites, social media platforms are often designed to encourage users to share personal information - including information about their health. Soon after these platforms emerged, the first studies began investigating how their data could be used for public health purposes, including digital public health surveillance.</p>
+<p>Notably, the popularity of a given social media platform does not seem to correspond with its usage as a data source. In particular, the predominance of Twitter as a data source for digital public health surveillance is in stark contrast to its relatively limited use compared to services such as Facebook, Instagram, or Whatsapp. The latter boast over 3.7 billion monthly active users on all platforms combined, with nearly 2 billion monthly active users on Facebook alone, in the third quarter of 2022<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a>. In contrast, just in the quarter before, Twitter reported 237.8 million monthly active users<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a>. Thus, while Facebook has a monthly active user base more than eight times larger than Twitter’s, its usage as a data source (67 studies) dwarfs that of Twitter (294) by more than a factor of 4.</p>
+<p>A key difference, and likely the dominant reason for this stark contrast, is that Twitter data has been relatively easy to acquire until recently. Twitter provides a high-performance API that allows third parties to access publicly available user data. In 2021, it took further steps toward researchers by offering privileged data access via an academic research product track<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a>. In contrast, obtaining data from the Facebook/Meta family of platforms is quite difficult, especially since the Cambridge Analytica scandal, when research access to Facebook data was misused for political campaigning<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a>. Facebook has made some data available to select researchers, but data access remains challenging <span class="citation" data-cites="hegelich2020facebook">(<a href="references.html#ref-hegelich2020facebook" role="doc-biblioref">Hegelich 2020</a>)</span>. The difference in data access policies is at least partially due to the different privacy expectations of users on these platforms: Twitter posts are publicly viewable by default, whereas posts on various Facebook/Meta platforms are non-public by default. It should be noted, however, that a recent change in Twitter’s ownership has led to significant changes in how researchers can access its data.</p>
+<p>Early explorations into using Twitter as a digital public health surveillance data source focused on influenza-like illnesses (ILI), for reasons described earlier. Starting in 2010, a number of papers <span class="citation" data-cites="chew2010pandemics culotta2010towards lampos2010tracking corley2010text signorini2011use">(e.g. <a href="references.html#ref-chew2010pandemics" role="doc-biblioref">Chew and Eysenbach 2010</a>; <a href="references.html#ref-culotta2010towards" role="doc-biblioref">Culotta 2010</a>; <a href="references.html#ref-lampos2010tracking" role="doc-biblioref">Lampos and Cristianini 2010</a>; <a href="references.html#ref-corley2010text" role="doc-biblioref">Corley et al. 2010</a>; <a href="references.html#ref-signorini2011use" role="doc-biblioref">Signorini et al. 2011</a>)</span> examined the use of Twitter data to estimate ILI activity in the US. Shortly thereafter, Twitter data was used to assess a wider range of illnesses <span class="citation" data-cites="paul2011you">(<a href="references.html#ref-paul2011you" role="doc-biblioref">Paul and Dredze 2011</a>)</span> and health behaviors such as vaccination <span class="citation" data-cites="salathe2011assessing">(<a href="references.html#ref-salathe2011assessing" role="doc-biblioref">Salathé and Khandelwal 2011</a>)</span>. Since then, the range of health issues addressed using Twitter data has expanded, covering areas from both infectious and non-communicable diseases, health services, health behaviors, environmental hazards, nutrition, and more (<a href="#fig-digital-surveillance" class="quarto-xref">Figure&nbsp;<span>8.1</span></a>). The key strength of social media analyses, as opposed to search query analyses and participatory surveillance, is that they are based on user-generated content created without any specific request from health researchers or practitioners. This allows for <strong>content analyses</strong>. Furthermore, because social media occurs in the context of social networks, social media analyses also enable <strong>network analyses</strong>, for example, to understand the effect of social influences on health status or behaviors of interest <span class="citation" data-cites="salathe2013dynamics">(<a href="references.html#ref-salathe2013dynamics" role="doc-biblioref">Salathé et al. 2013</a>)</span>.</p>
+<p>It is worthwhile to examine a typical process of social media analysis. In previous years, Twitter provided access to two types of data streams. The first is a random sample of 1% of all tweets, which, in the case of about 500 million tweets per day, still corresponds to a large number of tweets. The second is a filtered stream, which allows filtering according to certain rules<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a>. The most basic rule is the presence of a specific keyword, but rules can also constrain filters to certain geographic regions, languages, whether tweets are retweets, whether they have images, and so on. The filtered stream was capped at 250 tweets per second for academic research, corresponding to a maximum throughput of 21,600,000 tweets per day. Thus, in the first step, a decision must be made about tweet filtration to obtain meaningful raw data to work with. The Twitter API can also provide other information, such as counts of tweets, which is helpful when gauging interest in a given topic. Taking a random timepoint in the Fall of 2022 as an example, the average daily count across the most recent seven days was 18,432 tweets for “influenza,” 581,259 tweets for “COVID,” and 148,031 tweets for “vaccine.” Keeping in mind that these are just daily counts, it is easy to see how Twitter became such an interesting data source for digital public health surveillance.</p>
+<p>The key challenge in terms of content analysis is making sense of the actual tweet content. While early work was based on simple counts of tweets with certain keywords, researchers increasingly used machine learning to explore the content of the tweets. They resort to either <strong>supervised</strong> or <strong>unsupervised</strong> approaches to do so. In the supervised approach, a machine learning model is trained to classify tweets based on a labeled dataset. For example, if we are interested in classifying tweets as negative, neutral, or positive, we will need a training dataset of tweets where we have already assigned those labels. The model can then learn based on this training data, and once it has achieved a certain accuracy, it can be used to classify other tweets. This NLP (natural language processing) approach is becoming ever more sophisticated. A decade ago, simple classifiers such as Naive Bayes and Maximum Entropy classifiers were commonly used (see, for example, <span class="citation" data-cites="salathe2011assessing">Salathé and Khandelwal (<a href="references.html#ref-salathe2011assessing" role="doc-biblioref">2011</a>)</span>). Today, the current state-of-the-art approach leverages transformer models <span class="citation" data-cites="vaswani2017attention">(<a href="references.html#ref-vaswani2017attention" role="doc-biblioref">Vaswani et al. 2017</a>)</span> such as BERT <span class="citation" data-cites="devlin2018bert">(<a href="references.html#ref-devlin2018bert" role="doc-biblioref">Devlin et al. 2018</a>)</span>, which can be pre-trained on specific target domains, such as tweets about COVID <span class="citation" data-cites="muller2020covid">(<a href="references.html#ref-muller2020covid" role="doc-biblioref">Müller et al. 2020</a>)</span>. Large language models like GPT (<span class="citation" data-cites="radford2018improving"><span class="nocase">Radford et al.</span> (<a href="references.html#ref-radford2018improving" role="doc-biblioref">2018</a>)</span>) - which also uses the transfomer architecture - will almost certainly replace previous approaches. Unsupervised approaches, on the other hand, also attempt to categorize tweets but do so without knowing the categories in advance. A popular approach is <em>topic modeling</em>, which can identify topics by finding and clustering text patterns in documents. A popular example in the public health domain is the Ailment Topic Aspect Model (ATAM), which identified word clusters that mapped to real-world events without human supervision <span class="citation" data-cites="paul2014discovering">(<a href="references.html#ref-paul2014discovering" role="doc-biblioref">Paul and Dredze 2014</a>)</span>. A key advantage of unsupervised approaches is that they can identify novel, unknown patterns, which can be particularly important in emerging health crises.</p>
+<p>It should be noted once again that Twitter is, of course, not the only social network, and more health-oriented networks may also provide pertinent information, especially in the early days of a health crisis. For example, the Chinese social network DXY.cn, a platform for people interested in healthcare, broadcast information from local and national health authorities during the early days of COVID-19. Extracting individual-level patient data from updates on the site, researchers were able to describe outbreak dynamics from 507 patients with COVID-19 reported until the end of January 2020 <span class="citation" data-cites="sun2020early">(<a href="references.html#ref-sun2020early" role="doc-biblioref">Sun et al. 2020</a>)</span>. <a href="#fig-dxy" class="quarto-xref">Figure&nbsp;<span>8.10</span></a> shows how the data captured the mortality of older people already at this very early stage of the unfolding pandemic. The data also aligned well with other aspects of COVID-19, such as the incubation period.</p>
+<div id="fig-dxy" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dxy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch8/dxy.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dxy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.10: Age distribution of 507 Chinese COVID-19 patients in January 2020, collected from the social network DXY.cn. Source: <span class="citation" data-cites="sun2020early">Sun et al. (<a href="references.html#ref-sun2020early" role="doc-biblioref">2020</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>Social media analysis can be used for applications beyond disease surveillance. One area of growing interest is digital pharmacovigilance. As discussed in <a href="ch4.html" class="quarto-xref"><span>Chapter 4</span></a>, pharmacovigilance refers to monitoring pharmaceutical drugs once they are on the market. Patients and healthcare professionals can report adverse drug reactions (ADRs) to pharmacovigilance systems provided by health authorities. However, these systems can be slow, and many people simply aren’t aware that they exist in the first place. Social media has been shown to be a complementary data source for ADRs <span class="citation" data-cites="freifeld2014digital">(<a href="references.html#ref-freifeld2014digital" role="doc-biblioref">Freifeld et al. 2014</a>)</span>. One study extracted ADRs related to HIV medication from Twitter and showed that they aligned well with the clinical picture, accurately capturing well-recognized toxicities <span class="citation" data-cites="adrover2015identifying">(<a href="references.html#ref-adrover2015identifying" role="doc-biblioref"><span class="nocase">Adrover et al.</span> 2015</a>)</span>. In this study, starting from a body of over 40 million tweets extracted through keyword search, less than 2,000 were found to be actual ADRs reported by individual patients. Nevertheless, the example showed that even ADRs related to drugs for diseases that still carry a substantial stigma, such as HIV/AIDS, can be captured on social media.</p>
+</section>
+<section id="mobile-phones" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="mobile-phones"><span class="header-section-number">8.4</span> Mobile phones</h2>
+<p>As mentioned earlier, the way we communicate online has changed dramatically over the years. While most communication and information seeking on the web initially happened on a personal computer, today, mobile phones are the dominant devices through which we access the internet. Since around 2016, most website traffic has come from mobile devices<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a>. This change is significant because many of these phones are smartphones, meaning they have substantial computation and storage power, enabling the emergence of a rich ecosystem of mobile applications, or smartphone apps. Besides the ability to connect to websites, smartphones can collect and generate vastly richer data than text data, including, but not limited to, image and video data, network data, location and movement data, and other data enabled by a growing array of smartphone sensors.</p>
+<p>We’ve already mentioned two examples of leveraging smartphone capabilities: digital contact tracing, and mobile participatory surveillance. Let’s now look at some examples that leverage the smartphone’s capability of determining its geographic location. Almost all smartphones can track the user’s location with GPS or cell tower location, and these data can be helpful for epidemiological purposes. We’ve seen in the chapter on spatial models that long-distance connections can have an enormous impact on disease dynamics. For this reason, movement patterns have long been highly relevant in understanding epidemics. Still, until the rise of smartphones, we had to rely on official data sources such as air travel patterns <span class="citation" data-cites="balcan2009multiscale">(<a href="references.html#ref-balcan2009multiscale" role="doc-biblioref">Balcan et al. 2009</a>)</span>. Other creative approaches to infer movement data included the location tracking of dollar bills via crowdsourcing websites “Where’s George?” <span class="citation" data-cites="brockmann2006scaling">(<a href="references.html#ref-brockmann2006scaling" role="doc-biblioref">Brockmann et al. 2006</a>)</span>. However, obtaining movement patterns from mobile phones has two critical advantages over previous approaches. First, mobile phones are now widespread around the globe, which means that movement data are available even in low-income countries. Second, because mobile phones are with the person almost constantly, location data from the phones can capture all human movement, from the very local scale to global air travel.</p>
+<p>A study published in 2011 looked at population displacement in Haiti after the 2010 earthquake, using location data of SIM cards, determined by the mobile phone towers through which calls were made <span class="citation" data-cites="bengtsson2011improved">(<a href="references.html#ref-bengtsson2011improved" role="doc-biblioref">Bengtsson et al. 2011</a>)</span>. The data from 2.8 million SIM cards was able to produce human movement reports in the early days of a Cholera outbreak, which were later used to predict the spatial spread of Cholera <span class="citation" data-cites="bengtsson2015using">(<a href="references.html#ref-bengtsson2015using" role="doc-biblioref">Bengtsson et al. 2015</a>)</span>. In 2012, a study using mobile phone data in Kenya showed that geographic parasite sources and sinks could be identified by combining the travel patterns of nearly 15 million people with malaria prevalence maps <span class="citation" data-cites="wesolowski2012quantifying">(<a href="references.html#ref-wesolowski2012quantifying" role="doc-biblioref">Wesolowski et al. 2012</a>)</span>. Similarly, using location data of nearly 40 million SIM cards in Pakistan, a 2015 study showed that an epidemiological model based on movement estimates from mobile phones predicted the timing and geographic spread of Dengue epidemics in the country <span class="citation" data-cites="wesolowski2015impact">(<a href="references.html#ref-wesolowski2015impact" role="doc-biblioref">Wesolowski et al. 2015</a>)</span>. Indeed, one of the most thorough assessments of the spatial distribution of the vector transmitting Dengue and other infectious diseases (Aedes aegypti and Aedes albopictus) uses location data from mobile phone calls and texts, as well as GPS location data from Baidu, a Chinese consumer technology company <span class="citation" data-cites="kraemer2019past">(<a href="references.html#ref-kraemer2019past" role="doc-biblioref"><span class="nocase">Kraemer et al.</span> 2019</a>)</span>. Mobile phone data provides not only high spatial resolution, but also high temporal resolution, which can be important for disease dynamics. For example, mobile phone data revealed the epidemiological importance of mass gatherings and the resulting overcrowding during the 2005 Cholera outbreak in Senegal <span class="citation" data-cites="finger2016mobile">(<a href="references.html#ref-finger2016mobile" role="doc-biblioref">Finger et al. 2016</a>)</span>. More recently, mobile location data highlighted the effect of human movement around local holidays on the 2017 Chikungunya outbreak in Dhaka, Bangladesh <span class="citation" data-cites="mahmud2021megacities">(<a href="references.html#ref-mahmud2021megacities" role="doc-biblioref"><span class="nocase">Mahmud et al.</span> 2021</a>)</span>.</p>
+<p>These and many other studies highlighted that mobile phones are a useful data source for epidemiology <span class="citation" data-cites="lai2019measuring">(<a href="references.html#ref-lai2019measuring" role="doc-biblioref">Lai et al. 2019</a>)</span>. This shouldn’t surprise us: when people move, they take their pathogens with them. The COVID-19 pandemic provided once again a powerful demonstration of the utility of this approach. Early in the pandemic, location data from mobile phones in China provided insights into movement patterns before the Chinese lockdown of Wuhan, and its effect on the spread of SARS-CoV-2 <span class="citation" data-cites="kraemer2020effect">(<a href="references.html#ref-kraemer2020effect" role="doc-biblioref"><span class="nocase">Kraemer et al.</span> 2020</a>)</span>. <a href="#fig-mobile-china" class="quarto-xref">Figure&nbsp;<span>8.11</span></a> shows the strong correlation between population outflow from Wuhan, where the virus first emerged, and the confirmed cases in the different cities. The figure also shows that population movement was the best predictor of new cases, compared to the distance from Wuhan, GDP, population size, and Baidu searches.</p>
+<div id="fig-mobile-china" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mobile-china-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch8/mobile_china.png" class="img-fluid figure-img" width="550">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mobile-china-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.11: Upper panel: correlation between outflow from Wuhan to other cities, and confirmed cases in those cities (both log-transformed). Lower panel: correlation between daily new cases and different quantities. Modified from <span class="citation" data-cites="jia2020population">Jia et al. (<a href="references.html#ref-jia2020population" role="doc-biblioref">2020</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>Location data obtained from Tencent, another sizeable Chinese consumer technology company, was used in a mathematical model of disease dynamics to suggest that substantial undocumented infections were driving the early COVID-19 outbreak in China <span class="citation" data-cites="li2020substantial">(<a href="references.html#ref-li2020substantial" role="doc-biblioref">Li et al. 2020</a>)</span>. Similar data from companies providing location-based services (LBS) and mobile phone carriers were used to investigate the effect of non-pharmaceutical interventions during the first few weeks of the outbreak in China <span class="citation" data-cites="tian2020investigation">(<a href="references.html#ref-tian2020investigation" role="doc-biblioref"><span class="nocase">Tian et al.</span> 2020</a>)</span>. In the US, location data from 98 million people - obtained from SafeGraph, a company that aggregates location data from mobile applications - was integrated into an SEIR model, identifying specific points of interest as potential superspreader locations <span class="citation" data-cites="chang2021mobility">(<a href="references.html#ref-chang2021mobility" role="doc-biblioref">Chang et al. 2021</a>)</span>. In Italy, data of anonymously shared positions of about 170,000 de-identified smartphone users before and during the first COVID-19 wave was made available <span class="citation" data-cites="pepe2020covid">(<a href="references.html#ref-pepe2020covid" role="doc-biblioref">Pepe et al. 2020</a>)</span>. Among other use cases, the data were used to assess the impact of containment measures on epidemic dynamics <span class="citation" data-cites="gatto2020spread">(<a href="references.html#ref-gatto2020spread" role="doc-biblioref">Gatto et al. 2020</a>)</span>. In the US state of Massachusetts, mobility data enabled highly accurate hospital-specific COVID-19 admission forecasts 21 days ahead <span class="citation" data-cites="klein2023forecasting">(<a href="references.html#ref-klein2023forecasting" role="doc-biblioref"><span class="nocase">Klein et al.</span> 2023</a>)</span>.</p>
+<p>The value of data from mobile phones in understanding and controlling the COVID-19 pandemic has long been recognized, along with its challenges <span class="citation" data-cites="oliver2020mobile buckee2020aggregated">(<a href="references.html#ref-oliver2020mobile" role="doc-biblioref"><span class="nocase">Oliver et al.</span> 2020</a>; <a href="references.html#ref-buckee2020aggregated" role="doc-biblioref"><span class="nocase">Buckee et al.</span> 2020</a>)</span>. From digital contact tracing to individual and public health surveillance to informing epidemiological models, mobile phones have demonstrated a breadth of utility that we are only beginning to understand <span class="citation" data-cites="pandit2022smartphone">(<a href="references.html#ref-pandit2022smartphone" role="doc-biblioref">Pandit et al. 2022</a>)</span>.</p>
+</section>
+<section id="wearable-sensors" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="wearable-sensors"><span class="header-section-number">8.5</span> Wearable sensors</h2>
+<p>Wearable devices such as the Apple Watch or Fitbit have grown in popularity since launching a few years ago. They are highly relevant to digital epidemiology because they are marketed explicitly as health devices based on an increasing array of built-in sensors. Fitbit, which clearly emphasizes health in its name, touts itself as an activity tracker. Apple Watch also positions itself primarily as a health device. As I write this in late 2022, five of the six sentences used in the product’s marketing summary refer to health (women’s health, crash detection, sleep, workouts, and the future of health). While these devices are currently nowhere near as ubiquitous as smartphones, their adoption is increasing rapidly. A recent US study found that more than 20% of respondents own a fitness tracker or smartwatch, and a majority would like to get one <span class="citation" data-cites="holko2022wearable">(<a href="references.html#ref-holko2022wearable" role="doc-biblioref">Holko et al. 2022</a>)</span>. Their importance for digital epidemiology will thus increase substantially in the future.</p>
+<p>Already before the COVID-19 pandemic, data from wearable devices showed promise in improving ILI estimates. Sleep and resting heart rate data from Fitbit devices in the US improved estimates of state-level ILI activity <span class="citation" data-cites="radin2020harnessing">(<a href="references.html#ref-radin2020harnessing" role="doc-biblioref">Radin et al. 2020</a>)</span>, showing the potential of wearables for digital public health surveillance. A cohort study showed that data from wearable devices could be used to detect pre-symptomatic COVID-19 <span class="citation" data-cites="mishra2020pre">(<a href="references.html#ref-mishra2020pre" role="doc-biblioref"><span class="nocase">Mishra et al.</span> 2020</a>)</span>. The DETECT study (Digital Engagement and Tracking for Early Control and Treatment), which collected participants’ sensor data along with health records, self-reported symptoms, and other data revealed that while neither resting heart rate, sleep, or activity alone were better than self-reported symptoms at discriminating between presence or absence of COVID-19, combining all data outperformed all other approaches <span class="citation" data-cites="quer2021wearable">(<a href="references.html#ref-quer2021wearable" role="doc-biblioref">Quer et al. 2021</a>)</span>. In the same vein, smartwatch data was shown to be more sensitive to post-vaccination reactions and return to pre-vaccination baselines than survey responses <span class="citation" data-cites="guan2022higher">(<a href="references.html#ref-guan2022higher" role="doc-biblioref">Guan et al. 2022</a>)</span>.</p>
+<p>The DETECT study also investigated the predictive value of wearable sensor data to estimate SARS-CoV-2 activity at the population level over time <span class="citation" data-cites="radin2022sensor">(<a href="references.html#ref-radin2022sensor" role="doc-biblioref"><span class="nocase">Radin et al.</span> 2022</a>)</span>, and it’s worth looking at it in more detail. The study was open to adults with a smartwatch or fitness tracker that connects to Apple HealthKit or Google Fit. Apple HealthKit and GoogleFit are APIs that allow apps on the smartphone to access data from compatible sensors, such as Apple Watch and Fitbit, and use this data in particular ways (for example, to share them with a study like DETECT). The sensor data of interest were resting heart rate, and step count. People with COVID-19 are expected to have a higher resting heart rate compared to their baseline, as the body fights the infection, and fever in particular is known to be associated with higher heart rates. At the same time, step counts are expected to decrease, as even mild COVID-19 disease severity can be quite exhausting. Thus, anomalous sensor days were defined as days in which both signals were sufficiently different from baselines in the directions expected with COVID-19. These data were then compared to CDC-reported COVID-19 cases in the entire US, and the state of California alone (<a href="#fig-DETECT1" class="quarto-xref">Figure&nbsp;<span>8.12</span></a> shows the comparison for the US). The correlation (Pearson’s r) was 0.68 (95% CI 0.64 - 0.72) for a real time comparison, and 0.79 (95% CI 0.76 - 0.82) and 0.84 (95% CI 0.82 - 0.87) for comparisons 6 and 12 days in the future, respectively.</p>
+<div id="fig-DETECT1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-DETECT1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch8/DETECT1.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-DETECT1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.12: Comparison of 7-day moving average of proportion of users with anomalous data (blue line, left vertical axis), and CDC-reported COVID-19 cases (red line, right vertical axis). Modified from <span class="citation" data-cites="radin2022sensor"><span class="nocase">Radin et al.</span> (<a href="references.html#ref-radin2022sensor" role="doc-biblioref">2022</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>While this is already a strong correlation, the authors looked at the potential of wearable sensor data to improve a prediction model using past CDC data. To do this, they used a negative binomial model to predict CDC-reported 7-day moving average of COVID-19 cases, with an autoregressive term using COVID-19 case data reported 3 days before a given time period of interest. The two models compared were H<sub>0</sub>, where anomalous days from wearable sensor data did not play a role in the model, and H<sub>1</sub>, where it did. <a href="#fig-DETECT2" class="quarto-xref">Figure&nbsp;<span>8.13</span></a> shows the 7 day moving averages from both models, along with the official CDC case counts. For the US, the predictions 6 and 12 days in the future improved from 0.92 (95% CI 0.91 - 0.93) for H<sub>0</sub> to 0.97 (95% CI 0.97 - 0.98) for H<sub>1</sub>, and from 0.82 (95% CI 0.79 - 0.84) for H<sub>0</sub> to 0.92 (95% CI 0.91 - 0.93) for H<sub>1</sub>, respectively. This represents a 12.2% improvement in the correlation for the 12 days prediction. Results for the state of California alone were even stronger, with a 12 days improvement of 32.9%.</p>
+<div id="fig-DETECT2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-DETECT2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch8/DETECT2.png" class="img-fluid figure-img" width="600">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-DETECT2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.13: Predicted and reported 7-day moving average of COVID-19 case counts. The H<sub>0</sub> model includes an autoregressive term for past CDC data but no wearable sensors data; the H<sub>1</sub> model includes both. Modified from <span class="citation" data-cites="radin2022sensor"><span class="nocase">Radin et al.</span> (<a href="references.html#ref-radin2022sensor" role="doc-biblioref">2022</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>Overall, such studies highlight the potential of wearables for digital public health surveillance. Indeed, a 2022 systematic review of studies using wearables to predict SARS-CoV-2 infection concluded that the studies showed promise while calling for prospective studies under ideally controlled conditions <span class="citation" data-cites="mitratza2022performance">(<a href="references.html#ref-mitratza2022performance" role="doc-biblioref"><span class="nocase">Mitratza et al.</span> 2022</a>)</span>. This once again highlights the patterns of evidence accumulation we discussed earlier in the book, where early reports and pragmatic study designs provide the rationale for ever larger and more controlled studies to provide increasingly strong evidence.</p>
+</section>
+<section id="challenges-of-digital-public-health-surveillance" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="challenges-of-digital-public-health-surveillance"><span class="header-section-number">8.6</span> Challenges of digital public health surveillance</h2>
+<p>We’ve seen above a few examples of five different types of digital public health surveillance. These are not exclusive, and other types also exist, but they represent major developments in the field. It is worth going back to the discussion on surveillance earlier in the book, where we looked at active vs passive, sentinel vs population-based, case-based vs aggregate, and syndromic vs laboratory-confirmed surveillance. We have seen examples of different types in this chapter. For example, Google Flu Trends is a passive, aggregate, syndromic surveillance system. It’s likely very close to a population-based surveillance system as well, because of its strong dominance in the search market. On the other hand, systems like DETECT or the COVID Symptom Study app are active, case-based surveillance examples, which can be either purely syndromic, or include laboratory-confirmed data such as results of lab tests.</p>
+<p>Furthermore, studies may combine multiple types of digital public health surveillance, combining their respective strengths, and even combining them with traditional data sources <span class="citation" data-cites="santillana2015combining">(<a href="references.html#ref-santillana2015combining" role="doc-biblioref">Santillana et al. 2015</a>)</span>. A 2021 study on COVID-19 surveillance can serve as a particularly powerful example, bringing together data from six different sources: Google Trends, Twitter, search queries; mobility data, smart thermometer data, and output from a computational model <span class="citation" data-cites="kogan2021early">(<a href="references.html#ref-kogan2021early" role="doc-biblioref"><span class="nocase">Kogan et al.</span> 2021</a>)</span>. More recently, a 2023 study analyzed different machine learning methods to build prospective and real-time early warning systems for COVID-19 in the US. The results showed that combining multiple data sources not only successfully anticipated most outbreak events between January 2020 and January 2022, but also had far fewer false alarms than single-source models <span class="citation" data-cites="stolerman2023using">(<a href="references.html#ref-stolerman2023using" role="doc-biblioref">Stolerman et al. 2023</a>)</span>.</p>
+<p>Overall, digital public health surveillance has demonstrated its potential across a large number of research publications. However, its integration into practice by public health authorities is still only marginal. Why is that? Ultimately, digital public health surveillance must be useful and trustworthy; in other words, it must have clear goals, and it must be continuously evaluated. This is harder than it sounds and involves both scientific and technical challenges, as well as non-scientific issues such as having the right skills, stakeholder collaboration, clear communication, and others.<a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> Both public health practitioners and researchers can play an important role in addressing these, which is critical for transitioning from proof-of-concept to integration into regular public health practice <span class="citation" data-cites="althouse2015enhancing">(<a href="references.html#ref-althouse2015enhancing" role="doc-biblioref"><span class="nocase">Althouse et al.</span> 2015</a>)</span>.</p>
+<p>One of the challenges that is mentioned regularly is the availability - and ultimately ownership - of data. Google Flu Trends was heavily criticized because the underlying data was never publicly available. Other data sources, such as Twitter data, have been more easily accessible, but without binding agreements, access nevertheless remains at the mercy of the owner of Twitter Inc.&nbsp;There are countless examples like these, reflecting the fact that most data used in digital epidemiology comes from the private sector. However, this should not be an insurmountable obstacle. Many of the sources of traditional public health come from private, or semi-private healthcare actors already - extending this collaboration to the digital sector should be feasible, but must take into account a number of issues specific to digital data. First, there should be reasonable expectations on both sides regarding <strong>data availability</strong> and transparency. Any expectation about data availability must be aligned with the economic reality of the value of data to technology companies. An uncompromising demand to make all raw data publicly available is neither realistic, nor is it compatible with the data management capacities of most public health authorities. Second, the <strong>legal constraints</strong> regarding sharing private data with governmental actors must be addressed. People have understandably become wary of digital surveillance, and as we’ve seen in the chapter on digital contact tracing, the simplistic argument that surveillance is done for the public good, or addressing a health crisis, is not sufficient to address these concerns. Privacy-preserving methods using a privacy-by-design approach will undoubtedly be part of the solution to this challenge. Third, the environment in which technology providers operate is generally much faster-paced than that of traditional healthcare providers. While public health ideally has continued access to data and services, there needs to be a clear understanding of how quickly certain data sources can disappear, and new ones can emerge. Correspondingly, and in line with the observations mentioned above, <strong>multiple data streams</strong> should be used in parallel, and adjusted continuously.</p>
+<p>Another key challenge is <strong>bias</strong>. Bias - here using the definition of “a systematic distortion in the sampled data that compromises its representativeness” <span class="citation" data-cites="olteanu2019social">(<a href="references.html#ref-olteanu2019social" role="doc-biblioref">Olteanu et al. 2019</a>)</span> - is a general problem in science, but digital data sources present some specific challenges. Data from digital services is generated by people who use those services. Thus, if access and usage of such services are not representative of the general population, the resulting data will be biased. That’s not a problem per se, but it needs to be considered before making sweeping statements about the generalizability of results. Bias can also be introduced during the data analysis process, for example if an annotation step is part of the analysis. But perhaps most importantly, online services such as search engines, social media, or mobile phone applications can easily be <em>algorithmically confounded</em> - that is, the services themselves have economic goals that can strongly influence how users are led to interact with the services <span class="citation" data-cites="salganik2019bit">(<a href="references.html#ref-salganik2019bit" role="doc-biblioref">Salganik 2019</a>)</span>.</p>
+<p>Further, as most people can personally relate to, our digital self is often quite different from our true self. What we share on online services is already highly selective. As an example, consider studying nutrition intake on social media. Food can have a strong impact on health, but the exact path from nutritional intake to any given health outcome is often unclear. Measuring food intake is typically already the first challenge in understanding this path, and so it’s not surprising that researchers may want to turn to social media to study food intake. A recent analysis comparing food behavior captured on Twitter with data from a photo-based food tracking app<a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> revealed that food posts on Twitter are perceived as more delicious, higher in calories, less healthy, less likely to have been consumed at home, more complex, and larger in portion size compared to foods that are tracked and consumed <span class="citation" data-cites="gligoric2022biased">(<a href="references.html#ref-gligoric2022biased" role="doc-biblioref">Gligoric et al. 2022</a>)</span>. While the analysis was limited to Switzerland, the results are hardly surprising - food pictures on Twitter are like holiday pictures on Facebook or Instagram: extraordinary snapshots of a personal experience that is most likely highly selective, i.e.&nbsp;different from the average experience. That said, social media data may be an excellent data source when it comes to assessing what type of food is considered socially desirable. The pitfalls of bias really do depend on the context of each individual study.</p>
+<p>In addition, digital systems do inherently suffer from challenges related to computer-generated content and fake identity accounts. The extent of bot-generated internet traffic is generally underappreciated. Cloudflare, one of the largest providers of internet servers, reported that in 2022, about one-third of all internet traffic was generated by bots<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a>. Bots are an enormous problem on social media: a 2022 report suggested that almost a third of Twitter content in the US is generated by bots<a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a>. Indeed, social bots are known to play an outsized role in spreading articles from low-credibility sources <span class="citation" data-cites="shao2018spread">(<a href="references.html#ref-shao2018spread" role="doc-biblioref">Shao et al. 2018</a>)</span>. A 2018 study demonstrated that falsehood diffused faster and more broadly than the truth across a number of categories <span class="citation" data-cites="vosoughi2018spread">(<a href="references.html#ref-vosoughi2018spread" role="doc-biblioref">Vosoughi et al. 2018</a>)</span>, underscoring the problem of health misinformation <span class="citation" data-cites="wang2019systematic">(<a href="references.html#ref-wang2019systematic" role="doc-biblioref">Wang et al. 2019</a>)</span> that became very visible during COVID-19 <span class="citation" data-cites="loomba2021measuring">(<a href="references.html#ref-loomba2021measuring" role="doc-biblioref">Loomba et al. 2021</a>)</span>. Similarly, so-called “trolls” - accounts specifically designed to sow discord - have in the past amplified discussions on health topics, for example debates about vaccines <span class="citation" data-cites="broniatowski2018weaponized">(<a href="references.html#ref-broniatowski2018weaponized" role="doc-biblioref">Broniatowski et al. 2018</a>)</span>. Given the rapid advances in AI-driven content generation, especially with the recent developments of large language models, these problems will get worse in the future. There are potential solutions to address these issues, such as identity verification for online services, but as the forces that benefit from bots and trolls will likely adjust, we may find ourselves in a perpetual race of measures and counter-measures (also referred to as information war <span class="citation" data-cites="schiavo2020vaccine">(<a href="references.html#ref-schiavo2020vaccine" role="doc-biblioref">Schiavo 2020</a>)</span>).</p>
+<p>Last but not least, as we’ve seen at the very beginning of the chapter, digital epidemiology models trained on historical data from dynamic environments can over time deteriorate quite significantly. Online behavior and content can change rapidly, reflecting the fast pace of the technology and information environment. If models are not adjusted continuously, they may experience performance degradation, commonly referred to as the problem of <em>concept drift</em> <span class="citation" data-cites="bayram2022concept">(<a href="references.html#ref-bayram2022concept" role="doc-biblioref">Bayram et al. 2022</a>)</span>. While generally an issue, the problem can be exacerbated during a crisis, as Google Flu Trends’ difficulty in picking up the 2009 influenza A (H1N1) pandemic highlighted. More recently, the COVID-19 pandemic offered similar examples. For example, sentiments about vaccination seem to have deteriorated considerably in 2020, but models trained on pre-COVID-19 data might have easily missed this trend <span class="citation" data-cites="muller2020addressing">(<a href="references.html#ref-muller2020addressing" role="doc-biblioref">Müller and Salathé 2020</a>)</span>.</p>
+<div id="fig-concept-drift" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-concept-drift-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="imgs/ch8/concept_drift.png" class="img-fluid figure-img" width="650">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-concept-drift-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.14: Impact of concept drift on the predictions made by vaccine sentiment models. The divergent black line reflects the predictions of a model trained in August 2018, while the colored line shows the predictions from a model that was continuously updated every 90 days. Modified from <span class="citation" data-cites="muller2020addressing">Müller and Salathé (<a href="references.html#ref-muller2020addressing" role="doc-biblioref">2020</a>)</span>
+</figcaption>
+</figure>
+</div>
+<p>How to deal with all of these issues is beyond the scope of this book, and will depend on the details of each study. But being aware of the problems is the first step to addressing them. No system is perfect, and exploration is an essential aspect of any field, especially in young fields. But as a field matures, it must get more serious about developing rigorous methods that are capable of addressing its underlying, or sometimes even unique, problems.</p>
+</section>
+<section id="the-future-of-digital-public-health-surveillance" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="the-future-of-digital-public-health-surveillance"><span class="header-section-number">8.7</span> The future of digital public health surveillance</h2>
+<p>In this chapter, we’ve looked at how the internet has changed public health surveillance. In the early days, the internet was mostly used to aggregate data rapidly from different locations, often relying on simple methods such as email. As mass adoption of the web took off, search engine data became an important source for digital public health surveillance. The widespread usage of the web also enabled the emergence of participatory surveillance systems. The rise of social media represented yet another milestone, when log data as a proxy for interest in certain topics was replaced by the analysis of content written by people themselves, thereby broadening the scope of public health surveillance. The rapid adoption of smartphones, and more recently wearables, marks the latest development in the field, but certainly not the last. It’s thus prudent to look ahead at possible future developments.</p>
+<p>The old saying that predictions are hard, especially about the future, applies here just as it does elsewhere. It’s not useful to speculate about technology developments that have not yet demonstrated scalability, so we are going to focus on those that have. Two of those are advances in machine learning, colloquially referred to as <strong>artificial intelligence (AI)</strong>, and <strong>miniaturization</strong>. AI will impact digital public health surveillance in multiple ways. Already, machine learning is used heavily in text content analysis, as we’ve seen above. Most modern machine learning approaches are based on deep learning, where multi-layered (artificial) neural networks are trained to perform tasks such as image recognition, language processing, and decision-making. Major recent developments revolve around the concept of generative AI, where the networks are trained to generate content of any type, including text and images - increasingly at the level of human capacities or even beyond. AI is a transformative technology across domains, and will thus impact all aspects of digital public health surveillance. While almost all examples in this chapter were in one way or another based on text (search queries, participatory surveillance questionnaires, social media posts, etc.), surveillance applications that are image-based will become increasingly common. For example, apps that can automatically assess user-uploaded images - of disease vectors <span class="citation" data-cites="pataki2021deep">(<a href="references.html#ref-pataki2021deep" role="doc-biblioref">Pataki et al. 2021</a>)</span>, plant diseases <span class="citation" data-cites="mohanty2016using">(<a href="references.html#ref-mohanty2016using" role="doc-biblioref">Mohanty et al. 2016</a>)</span>, food <span class="citation" data-cites="mohanty2022food">(<a href="references.html#ref-mohanty2022food" role="doc-biblioref">Mohanty et al. 2022</a>)</span>, or any other visual phenomenon - will substantially expand the scope of participatory surveillance.</p>
+<p>Miniaturization refers to the fact that more and more biological and medical measurements can be done anywhere, and increasingly at home. This development is significant in many ways. Consider for example the gold standard of ILI surveillance, where sentinel physicians share reports about ILI - including in the form of test results, the strongest form of evidence - with public health authorities. The COVID-19 pandemic has seen the emergence of the rapid antigen home test, and it’s likely that other such tests will soon be available as mass products. With the right incentive structures, and more accurate self-tests, digitally self-reported test results could enable large-scale, highly accurate participatory surveillance systems. More generally, while data collected from wearables always need to be assessed for accuracy, they are increasingly shown to be able to give a better depiction of vital signs than clinical measurements <span class="citation" data-cites="dunn2021wearable">(<a href="references.html#ref-dunn2021wearable" role="doc-biblioref"><span class="nocase">Dunn et al.</span> 2021</a>)</span>.</p>
+<p>Continuous and longitudinal assessment of physiological measurement will become common, enabling new forms of digital public health surveillance at scale. Efforts like DETECT, the Covid Symptom Study app, or the German “Corona Datenspende”<a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a> (a participatory surveillance effort by the Rober Koch Institute), are examples of the power of this approach. Population-wide, long-term digital cohorts can collect an ever-growing variety of health signals at a scale beyond even the largest sentinel systems. Those signals can be combined with on-site biomarker collection as needed. That said, even the collection of biological samples - including blood collection<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a> - can increasingly be done at home, giving rise to the emergence of fully digital health cohorts. The COVID-19 pandemic has highlighted the critical importance of data from large-scale, long-term cohorts. Countries around the world are working on establishing such cohorts, which are almost certainly going to be digital. In the next chapter, we’ll take a closer look at digital cohorts and trials.</p>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-adrover2015identifying" class="csl-entry" role="listitem">
+<span class="nocase">Adrover, Cosme, Todd Bodnar, Zhuojie Huang, Amalio Telenti, Marcel Salathé, et al.</span> 2015. <span>“Identifying Adverse Effects of HIV Drug Treatment and Associated Sentiments Using Twitter.”</span> <em>JMIR Public Health and Surveillance</em> 1 (2): e4488.
+</div>
+<div id="ref-althouse2015enhancing" class="csl-entry" role="listitem">
+<span class="nocase">Althouse, Benjamin M, Samuel V Scarpino, Lauren Ancel Meyers, et al.</span> 2015. <span>“Enhancing Disease Surveillance with Novel Data Streams: Challenges and Opportunities.”</span> <em>EPJ Data Science</em> 4 (1): 1–8.
+</div>
+<div id="ref-bakker2016digital" class="csl-entry" role="listitem">
+Bakker, Kevin M, Micaela Elvira Martinez-Bakker, Barbara Helm, and Tyler J Stevenson. 2016. <span>“Digital Epidemiology Reveals Global Childhood Disease Seasonality and the Effects of Immunization.”</span> <em>Proceedings of the National Academy of Sciences</em> 113 (24): 6689–94.
+</div>
+<div id="ref-balcan2009multiscale" class="csl-entry" role="listitem">
+Balcan, Duygu, Vittoria Colizza, Bruno Gonçalves, Hao Hu, José J Ramasco, and Alessandro Vespignani. 2009. <span>“Multiscale Mobility Networks and the Spatial Spreading of Infectious Diseases.”</span> <em>Proceedings of the National Academy of Sciences</em> 106 (51): 21484–89.
+</div>
+<div id="ref-bayram2022concept" class="csl-entry" role="listitem">
+Bayram, Firas, Bestoun S Ahmed, and Andreas Kassler. 2022. <span>“From Concept Drift to Model Degradation: An Overview on Performance-Aware Drift Detectors.”</span> <em>Knowledge-Based Systems</em>, 108632.
+</div>
+<div id="ref-bengtsson2015using" class="csl-entry" role="listitem">
+Bengtsson, Linus, Jean Gaudart, Xin Lu, et al. 2015. <span>“Using Mobile Phone Data to Predict the Spatial Spread of Cholera.”</span> <em>Scientific Reports</em> 5 (1): 8923.
+</div>
+<div id="ref-bengtsson2011improved" class="csl-entry" role="listitem">
+Bengtsson, Linus, Xin Lu, Anna Thorson, Richard Garfield, and Johan Von Schreeb. 2011. <span>“Improved Response to Disasters and Outbreaks by Tracking Population Movements with Mobile Phone Network Data: A Post-Earthquake Geospatial Study in Haiti.”</span> <em>PLoS Medicine</em> 8 (8): e1001083.
+</div>
+<div id="ref-bhutta2014global" class="csl-entry" role="listitem">
+Bhutta, Zulfiqar A, Johannes Sommerfeld, Zohra S Lassi, Rehana A Salam, and Jai K Das. 2014. <span>“Global Burden, Distribution, and Interventions for Infectious Diseases of Poverty.”</span> <em>Infectious Diseases of Poverty</em> 3 (1): 1–7.
+</div>
+<div id="ref-brockmann2006scaling" class="csl-entry" role="listitem">
+Brockmann, Dirk, Lars Hufnagel, and Theo Geisel. 2006. <span>“The Scaling Laws of Human Travel.”</span> <em>Nature</em> 439 (7075): 462–65.
+</div>
+<div id="ref-broniatowski2018weaponized" class="csl-entry" role="listitem">
+Broniatowski, David A, Amelia M Jamison, SiHua Qi, et al. 2018. <span>“Weaponized Health Communication: Twitter Bots and Russian Trolls Amplify the Vaccine Debate.”</span> <em>American Journal of Public Health</em> 108 (10): 1378–84.
+</div>
+<div id="ref-brownstein2009digital" class="csl-entry" role="listitem">
+Brownstein, John S, Clark C Freifeld, and Lawrence C Madoff. 2009. <span>“Digital Disease Detection—Harnessing the Web for Public Health Surveillance.”</span> <em>The New England Journal of Medicine</em> 360 (21): 2153.
+</div>
+<div id="ref-buckee2020aggregated" class="csl-entry" role="listitem">
+<span class="nocase">Buckee, Caroline O, Satchit Balsari, Jennifer Chan, et al.</span> 2020. <span>“Aggregated Mobility Data Could Help Fight COVID-19.”</span> <em>Science</em> 368 (6487): 145–46.
+</div>
+<div id="ref-callard2021and" class="csl-entry" role="listitem">
+Callard, Felicity, and Elisa Perego. 2021. <span>“How and Why Patients Made Long Covid.”</span> <em>Social Science &amp; Medicine</em> 268: 113426.
+</div>
+<div id="ref-camacho2013estimation" class="csl-entry" role="listitem">
+Camacho, Anton, Ken Eames, Alma Adler, Sebastian Funk, and John Edmunds. 2013. <span>“Estimation of the Quality of Life Effect of Seasonal Influenza Infection in the UK with the Internet-Based Flusurvey Cohort: An Observational Cohort Study.”</span> <em>The Lancet</em> 382: S8.
+</div>
+<div id="ref-carter2018revitalizing" class="csl-entry" role="listitem">
+Carter, Dave, Marta Stojanovic, and Berry de Bruijn. 2018. <span>“Revitalizing the Global Public Health Intelligence Network (GPHIN).”</span> <em>Online Journal of Public Health Informatics</em> 10 (1).
+</div>
+<div id="ref-chang2021mobility" class="csl-entry" role="listitem">
+Chang, Serina, Emma Pierson, Pang Wei Koh, et al. 2021. <span>“Mobility Network Models of COVID-19 Explain Inequities and Inform Reopening.”</span> <em>Nature</em> 589 (7840): 82–87.
+</div>
+<div id="ref-chew2010pandemics" class="csl-entry" role="listitem">
+Chew, Cynthia, and Gunther Eysenbach. 2010. <span>“Pandemics in the Age of Twitter: Content Analysis of Tweets During the 2009 H1N1 Outbreak.”</span> <em>PloS One</em> 5 (11): e14118.
+</div>
+<div id="ref-cook2011assessing" class="csl-entry" role="listitem">
+Cook, Samantha, Corrie Conrad, Ashley L Fowlkes, and Matthew H Mohebbi. 2011. <span>“Assessing Google Flu Trends Performance in the United States During the 2009 Influenza Virus a (H1N1) Pandemic.”</span> <em>PloS One</em> 6 (8): e23610.
+</div>
+<div id="ref-corley2010text" class="csl-entry" role="listitem">
+Corley, Courtney D, Diane J Cook, Armin R Mikler, and Karan P Singh. 2010. <span>“Text and Structural Data Mining of Influenza Mentions in Web and Social Media.”</span> <em>International Journal of Environmental Research and Public Health</em> 7 (2): 596–615.
+</div>
+<div id="ref-crawley2019global" class="csl-entry" role="listitem">
+Crawley, AW, D Paolotti, C Dalton, J Brownstein, and M Smolinski. 2019. <span>“Global Flu View: A Platform to Connect Crowdsourced Disease Surveillance Around the World.”</span> <em>International Journal of Infectious Diseases</em> 79: 7.
+</div>
+<div id="ref-culotta2010towards" class="csl-entry" role="listitem">
+Culotta, Aron. 2010. <span>“Towards Detecting Influenza Epidemics by Analyzing Twitter Messages.”</span> <em>Proceedings of the First Workshop on Social Media Analytics</em>, 115–22.
+</div>
+<div id="ref-dalton2009flutracking" class="csl-entry" role="listitem">
+<span class="nocase">Dalton, Craig, David Durrheim, John Fejsa, et al.</span> 2009. <span>“Flutracking: A Weekly Australian Community Online Survey of Influenza-Like Illness in 2006, 2007 and 2008.”</span> <em>Communicable Diseases Intelligence Quarterly Report</em> 33 (3): 316–22.
+</div>
+<div id="ref-devlin2018bert" class="csl-entry" role="listitem">
+Devlin, Jacob, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova. 2018. <span>“Bert: Pre-Training of Deep Bidirectional Transformers for Language Understanding.”</span> <em>arXiv Preprint arXiv:1810.04805</em>.
+</div>
+<div id="ref-drew2020rapid" class="csl-entry" role="listitem">
+<span class="nocase">Drew, David A, Long H Nguyen, Claire J Steves, et al.</span> 2020. <span>“Rapid Implementation of Mobile Technology for Real-Time Epidemiology of COVID-19.”</span> <em>Science</em> 368 (6497): 1362–67.
+</div>
+<div id="ref-dunn2021wearable" class="csl-entry" role="listitem">
+<span class="nocase">Dunn, Jessilyn, Lukasz Kidzinski, Ryan Runge, et al.</span> 2021. <span>“Wearable Sensors Enable Personalized Predictions of Clinical Laboratory Measurements.”</span> <em>Nature Medicine</em> 27 (6): 1105–12.
+</div>
+<div id="ref-eysenbach2006infodemiology" class="csl-entry" role="listitem">
+Eysenbach, Gunther. 2006. <span>“Infodemiology: Tracking Flu-Related Searches on the Web for Syndromic Surveillance.”</span> <em>AMIA Annual Symposium Proceedings</em> 2006: 244.
+</div>
+<div id="ref-finger2016mobile" class="csl-entry" role="listitem">
+Finger, Flavio, Tina Genolet, Lorenzo Mari, et al. 2016. <span>“Mobile Phone Data Highlights the Role of Mass Gatherings in the Spreading of Cholera Outbreaks.”</span> <em>Proceedings of the National Academy of Sciences</em> 113 (23): 6421–26.
+</div>
+<div id="ref-freifeld2014digital" class="csl-entry" role="listitem">
+Freifeld, Clark C, John S Brownstein, Christopher M Menone, et al. 2014. <span>“Digital Drug Safety Surveillance: Monitoring Pharmaceutical Products in Twitter.”</span> <em>Drug Safety</em> 37: 343–50.
+</div>
+<div id="ref-freifeld2008healthmap" class="csl-entry" role="listitem">
+Freifeld, Clark C, Kenneth D Mandl, Ben Y Reis, and John S Brownstein. 2008. <span>“HealthMap: Global Infectious Disease Monitoring Through Automated Classification and Visualization of Internet Media Reports.”</span> <em>Journal of the American Medical Informatics Association</em> 15 (2): 150–57.
+</div>
+<div id="ref-gatto2020spread" class="csl-entry" role="listitem">
+Gatto, Marino, Enrico Bertuzzo, Lorenzo Mari, et al. 2020. <span>“Spread and Dynamics of the COVID-19 Epidemic in Italy: Effects of Emergency Containment Measures.”</span> <em>Proceedings of the National Academy of Sciences</em> 117 (19): 10484–91.
+</div>
+<div id="ref-generous2014global" class="csl-entry" role="listitem">
+Generous, Nicholas, Geoffrey Fairchild, Alina Deshpande, Sara Y Del Valle, and Reid Priedhorsky. 2014. <span>“Global Disease Monitoring and Forecasting with Wikipedia.”</span> <em>PLoS Computational Biology</em> 10 (11): e1003892.
+</div>
+<div id="ref-ginsberg2009detecting" class="csl-entry" role="listitem">
+Ginsberg, Jeremy, Matthew H Mohebbi, Rajan S Patel, Lynnette Brammer, Mark S Smolinski, and Larry Brilliant. 2009. <span>“Detecting Influenza Epidemics Using Search Engine Query Data.”</span> <em>Nature</em> 457 (7232): 1012–14.
+</div>
+<div id="ref-gligoric2022biased" class="csl-entry" role="listitem">
+Gligoric, Kristina, Irena Dordevic, and Robert West. 2022. <span>“Biased Bytes: On the Validity of Estimating Food Consumption from Digital Traces.”</span> <em>Proceedings of the ACM on Human-Computer Interaction</em> 6 (CSCW2): 1–27.
+</div>
+<div id="ref-guan2022higher" class="csl-entry" role="listitem">
+Guan, Grace, Merav Mofaz, Gary Qian, et al. 2022. <span>“Higher Sensitivity Monitoring of Reactions to COVID-19 Vaccination Using Smartwatches.”</span> <em>NPJ Digital Medicine</em> 5 (1): 140.
+</div>
+<div id="ref-guerrisi2019factors" class="csl-entry" role="listitem">
+<span class="nocase">Guerrisi, Caroline, Marie Ecollan, Cécile Souty, et al.</span> 2019. <span>“Factors Associated with Influenza-Like-Illness: A Crowdsourced Cohort Study from 2012/13 to 2017/18.”</span> <em>BMC Public Health</em> 19: 1–9.
+</div>
+<div id="ref-guerrisi2016participatory" class="csl-entry" role="listitem">
+<span class="nocase">Guerrisi, Caroline, Clément Turbelin, Thierry Blanchon, et al.</span> 2016. <span>“Participatory Syndromic Surveillance of Influenza in Europe.”</span> <em>The Journal of Infectious Diseases</em> 214 (suppl_4): S386–92.
+</div>
+<div id="ref-guerrisi2018potential" class="csl-entry" role="listitem">
+Guerrisi, Caroline, Clément Turbelin, Cécile Souty, et al. 2018. <span>“The Potential Value of Crowdsourced Surveillance Systems in Supplementing Sentinel Influenza Networks: The Case of France.”</span> <em>Eurosurveillance</em> 23 (25): 1700337.
+</div>
+<div id="ref-hegelich2020facebook" class="csl-entry" role="listitem">
+Hegelich, Simon. 2020. <span>“Facebook Needs to Share More with Researchers.”</span> <em>Nature</em> 579 (7800): 473–74.
+</div>
+<div id="ref-holko2022wearable" class="csl-entry" role="listitem">
+Holko, Michelle, Tamara R Litwin, Fatima Munoz, et al. 2022. <span>“Wearable Fitness Tracker Use in Federally Qualified Health Center Patients: Strategies to Improve the Health of All of Us Using Digital Health Devices.”</span> <em>NPJ Digital Medicine</em> 5 (1): 53.
+</div>
+<div id="ref-jia2020population" class="csl-entry" role="listitem">
+Jia, Jayson S, Xin Lu, Yun Yuan, Ge Xu, Jianmin Jia, and Nicholas A Christakis. 2020. <span>“Population Flow Drives Spatio-Temporal Distribution of COVID-19 in China.”</span> <em>Nature</em> 582 (7812): 389–94.
+</div>
+<div id="ref-kandula2019reappraising" class="csl-entry" role="listitem">
+Kandula, Sasikiran, and Jeffrey Shaman. 2019. <span>“Reappraising the Utility of Google Flu Trends.”</span> <em>PLoS Computational Biology</em> 15 (8): e1007258.
+</div>
+<div id="ref-klein2023forecasting" class="csl-entry" role="listitem">
+<span class="nocase">Klein, Brennan, Ana C Zenteno, Daisha Joseph, et al.</span> 2023. <span>“Forecasting Hospital-Level COVID-19 Admissions Using Real-Time Mobility Data.”</span> <em>Communications Medicine</em> 3 (1): 25.
+</div>
+<div id="ref-kogan2021early" class="csl-entry" role="listitem">
+<span class="nocase">Kogan, Nicole E, Leonardo Clemente, Parker Liautaud, et al.</span> 2021. <span>“An Early Warning Approach to Monitor COVID-19 Activity with Multiple Digital Traces in Near Real Time.”</span> <em>Science Advances</em> 7 (10): eabd6989.
+</div>
+<div id="ref-koppeschaar2017influenzanet" class="csl-entry" role="listitem">
+<span class="nocase">Koppeschaar, Carl E, Vittoria Colizza, Caroline Guerrisi, et al.</span> 2017. <span>“Influenzanet: Citizens Among 10 Countries Collaborating to Monitor Influenza in Europe.”</span> <em>JMIR Public Health and Surveillance</em> 3 (3): e7429.
+</div>
+<div id="ref-kraemer2019past" class="csl-entry" role="listitem">
+<span class="nocase">Kraemer, Moritz UG, Robert C Reiner Jr, Oliver J Brady, et al.</span> 2019. <span>“Past and Future Spread of the Arbovirus Vectors Aedes Aegypti and Aedes Albopictus.”</span> <em>Nature Microbiology</em> 4 (5): 854–63.
+</div>
+<div id="ref-kraemer2020effect" class="csl-entry" role="listitem">
+<span class="nocase">Kraemer, Moritz UG, Chia-Hung Yang, Bernardo Gutierrez, et al.</span> 2020. <span>“The Effect of Human Mobility and Control Measures on the COVID-19 Epidemic in China.”</span> <em>Science</em> 368 (6490): 493–97.
+</div>
+<div id="ref-lai2019measuring" class="csl-entry" role="listitem">
+Lai, Shengjie, Andrea Farnham, Nick W Ruktanonchai, and Andrew J Tatem. 2019. <span>“Measuring Mobility, Disease Connectivity and Individual Risk: A Review of Using Mobile Phone Data and mHealth for Travel Medicine.”</span> <em>Journal of Travel Medicine</em> 26 (3): taz019.
+</div>
+<div id="ref-lampos2010tracking" class="csl-entry" role="listitem">
+Lampos, Vasileios, and Nello Cristianini. 2010. <span>“Tracking the Flu Pandemic by Monitoring the Social Web.”</span> <em>2010 2nd International Workshop on Cognitive Information Processing</em>, 411–16.
+</div>
+<div id="ref-lampos2021tracking" class="csl-entry" role="listitem">
+Lampos, Vasileios, Maimuna S Majumder, Elad Yom-Tov, et al. 2021. <span>“Tracking COVID-19 Using Online Search.”</span> <em>NPJ Digital Medicine</em> 4 (1): 17.
+</div>
+<div id="ref-lazer2014parable" class="csl-entry" role="listitem">
+Lazer, David, Ryan Kennedy, Gary King, and Alessandro Vespignani. 2014. <span>“The Parable of Google Flu: Traps in Big Data Analysis.”</span> <em>Science</em> 343 (6176): 1203–5.
+</div>
+<div id="ref-li2020substantial" class="csl-entry" role="listitem">
+Li, Ruiyun, Sen Pei, Bin Chen, et al. 2020. <span>“Substantial Undocumented Infection Facilitates the Rapid Dissemination of Novel Coronavirus (SARS-CoV-2).”</span> <em>Science</em> 368 (6490): 489–93.
+</div>
+<div id="ref-loomba2021measuring" class="csl-entry" role="listitem">
+Loomba, Sahil, Alexandre de Figueiredo, Simon J Piatek, Kristen de Graaf, and Heidi J Larson. 2021. <span>“Measuring the Impact of COVID-19 Vaccine Misinformation on Vaccination Intent in the UK and USA.”</span> <em>Nature Human Behaviour</em> 5 (3): 337–48.
+</div>
+<div id="ref-mahmud2021megacities" class="csl-entry" role="listitem">
+<span class="nocase">Mahmud, Ayesha S, Md Iqbal Kabir, Kenth Engø-Monsen, et al.</span> 2021. <span>“Megacities as Drivers of National Outbreaks: The 2017 Chikungunya Outbreak in Dhaka, Bangladesh.”</span> <em>PLOS Neglected Tropical Diseases</em> 15 (2): e0009106.
+</div>
+<div id="ref-marquet2006internet" class="csl-entry" role="listitem">
+Marquet, Richard L, Aad IM Bartelds, Sander P Van Noort, et al. 2006. <span>“Internet-Based Monitoring of Influenza-Like Illness (ILI) in the General Population of the Netherlands During the 2003–2004 Influenza Season.”</span> <em>BMC Public Health</em> 6: 1–8.
+</div>
+<div id="ref-mavragani2018assessing" class="csl-entry" role="listitem">
+Mavragani, Amaryllis, Gabriela Ochoa, and Konstantinos P Tsagarakis. 2018. <span>“Assessing the Methods, Tools, and Statistical Approaches in Google Trends Research: Systematic Review.”</span> <em>Journal of Medical Internet Research</em> 20 (11): e270.
+</div>
+<div id="ref-mazidi2021diet" class="csl-entry" role="listitem">
+<span class="nocase">Mazidi, Mohsen, Emily R Leeming, Jordi Merino, et al.</span> 2021. <span>“Diet and Lifestyle Behaviour Disruption Related to the Pandemic Was Varied and Bidirectional Among US and UK Adults Participating in the ZOE COVID Study.”</span> <em>Nature Food</em> 2 (12): 957–69.
+</div>
+<div id="ref-mciver2014wikipedia" class="csl-entry" role="listitem">
+McIver, David J, and John S Brownstein. 2014. <span>“Wikipedia Usage Estimates Prevalence of Influenza-Like Illness in the United States in Near Real-Time.”</span> <em>PLoS Computational Biology</em> 10 (4): e1003581.
+</div>
+<div id="ref-mcneil2022landscape" class="csl-entry" role="listitem">
+McNeil, Carrie, Sarah Verlander, Nomita Divi, and Mark Smolinski. 2022. <span>“The Landscape of Participatory Surveillance Systems Across the One Health Spectrum: Systematic Review.”</span> <em>JMIR Public Health and Surveillance</em> 8 (8): e38551.
+</div>
+<div id="ref-menni2021vaccine" class="csl-entry" role="listitem">
+<span class="nocase">Menni, Cristina, Kerstin Klaser, Anna May, et al.</span> 2021. <span>“Vaccine Side-Effects and SARS-CoV-2 Infection After Vaccination in Users of the COVID Symptom Study App in the UK: A Prospective Observational Study.”</span> <em>The Lancet Infectious Diseases</em> 21 (7): 939–49.
+</div>
+<div id="ref-menni2020real" class="csl-entry" role="listitem">
+<span class="nocase">Menni, Cristina, Ana M Valdes, Maxim B Freidin, et al.</span> 2020. <span>“Real-Time Tracking of Self-Reported Symptoms to Predict Potential COVID-19.”</span> <em>Nature Medicine</em> 26 (7): 1037–40.
+</div>
+<div id="ref-mishra2020pre" class="csl-entry" role="listitem">
+<span class="nocase">Mishra, Tejaswini, Meng Wang, Ahmed A Metwally, et al.</span> 2020. <span>“Pre-Symptomatic Detection of COVID-19 from Smartwatch Data.”</span> <em>Nature Biomedical Engineering</em> 4 (12): 1208–20.
+</div>
+<div id="ref-mitratza2022performance" class="csl-entry" role="listitem">
+<span class="nocase">Mitratza, Marianna, Brianna Mae Goodale, Aizhan Shagadatova, et al.</span> 2022. <span>“The Performance of Wearable Sensors in the Detection of SARS-CoV-2 Infection: A Systematic Review.”</span> <em>The Lancet Digital Health</em> 4 (5): e370–83.
+</div>
+<div id="ref-mohanty2016using" class="csl-entry" role="listitem">
+Mohanty, Sharada P, David P Hughes, and Marcel Salathé. 2016. <span>“Using Deep Learning for Image-Based Plant Disease Detection.”</span> <em>Frontiers in Plant Science</em> 7: 1419.
+</div>
+<div id="ref-mohanty2022food" class="csl-entry" role="listitem">
+Mohanty, Sharada Prasanna, Gaurav Singhal, Eric Antoine Scuccimarra, et al. 2022. <span>“The Food Recognition Benchmark: Using Deep Learning to Recognize Food in Images.”</span> <em>Frontiers in Nutrition</em> 9.
+</div>
+<div id="ref-muller2020addressing" class="csl-entry" role="listitem">
+Müller, Martin, and Marcel Salathé. 2020. <span>“Addressing Machine Learning Concept Drift Reveals Declining Vaccine Sentiment During the COVID-19 Pandemic.”</span> <em>arXiv Preprint arXiv:2012.02197</em>.
+</div>
+<div id="ref-muller2020covid" class="csl-entry" role="listitem">
+Müller, Martin, Marcel Salathé, and Per E Kummervold. 2020. <span>“Covid-Twitter-Bert: A Natural Language Processing Model to Analyse Covid-19 Content on Twitter.”</span> <em>arXiv Preprint arXiv:2005.07503</em>.
+</div>
+<div id="ref-nguyen2020risk" class="csl-entry" role="listitem">
+<span class="nocase">Nguyen, Long H, David A Drew, Mark S Graham, et al.</span> 2020. <span>“Risk of COVID-19 Among Front-Line Health-Care Workers and the General Community: A Prospective Cohort Study.”</span> <em>The Lancet Public Health</em> 5 (9): e475–83.
+</div>
+<div id="ref-niessen2018tackling" class="csl-entry" role="listitem">
+Niessen, Louis W, Diwakar Mohan, Jonathan K Akuoku, et al. 2018. <span>“Tackling Socioeconomic Inequalities and Non-Communicable Diseases in Low-Income and Middle-Income Countries Under the Sustainable Development Agenda.”</span> <em>The Lancet</em> 391 (10134): 2036–46.
+</div>
+<div id="ref-van2015ten" class="csl-entry" role="listitem">
+Noort, Sander P van, Claudia T Codeco, Carl E Koppeschaar, Marc Van Ranst, Daniela Paolotti, and M Gabriela M Gomes. 2015. <span>“Ten-Year Performance of Influenzanet: ILI Time Series, Risks, Vaccine Effects, and Care-Seeking Behaviour.”</span> <em>Epidemics</em> 13: 28–36.
+</div>
+<div id="ref-van2007gripenet" class="csl-entry" role="listitem">
+Noort, Sander P van, M Muehlen, H Rebelo De Andrade, C Koppeschaar, JM Lima Lourenço, and M GM Gomes. 2007. <span>“Gripenet: An Internet-Based System to Monitor Influenza-Like Illness Uniformly Across Europe.”</span> <em>Eurosurveillance</em> 12 (7): 5–6.
+</div>
+<div id="ref-oliver2020mobile" class="csl-entry" role="listitem">
+<span class="nocase">Oliver, Nuria, Bruno Lepri, Harald Sterly, et al.</span> 2020. <span>“Mobile Phone Data for Informing Public Health Actions Across the COVID-19 Pandemic Life Cycle.”</span> In <em>Science Advances</em>, No. 23, vol. 6. American Association for the Advancement of Science.
+</div>
+<div id="ref-olson2013reassessing" class="csl-entry" role="listitem">
+Olson, Donald R, Kevin J Konty, Marc Paladini, Cecile Viboud, and Lone Simonsen. 2013. <span>“Reassessing Google Flu Trends Data for Detection of Seasonal and Pandemic Influenza: A Comparative Epidemiological Study at Three Geographic Scales.”</span> <em>PLoS Computational Biology</em> 9 (10): e1003256.
+</div>
+<div id="ref-olteanu2019social" class="csl-entry" role="listitem">
+Olteanu, Alexandra, Carlos Castillo, Fernando Diaz, and Emre Kıcıman. 2019. <span>“Social Data: Biases, Methodological Pitfalls, and Ethical Boundaries.”</span> <em>Frontiers in Big Data</em> 2: 13.
+</div>
+<div id="ref-palmer2017citizen" class="csl-entry" role="listitem">
+Palmer, John RB, Aitana Oltra, Francisco Collantes, et al. 2017. <span>“Citizen Science Provides a Reliable and Scalable Tool to Track Disease-Carrying Mosquitoes.”</span> <em>Nature Communications</em> 8 (1): 916.
+</div>
+<div id="ref-pandit2022smartphone" class="csl-entry" role="listitem">
+Pandit, Jay A, Jennifer M Radin, Giorgio Quer, and Eric J Topol. 2022. <span>“Smartphone Apps in the COVID-19 Pandemic.”</span> <em>Nature Biotechnology</em> 40 (7): 1013–22.
+</div>
+<div id="ref-paolotti2014web" class="csl-entry" role="listitem">
+<span class="nocase">Paolotti, Daniela, Annasara Carnahan, Vittoria Colizza, et al.</span> 2014. <span>“Web-Based Participatory Surveillance of Infectious Diseases: The Influenzanet Participatory Surveillance Experience.”</span> <em>Clinical Microbiology and Infection</em> 20 (1): 17–21.
+</div>
+<div id="ref-pataki2021deep" class="csl-entry" role="listitem">
+Pataki, Balint Armin, Joan Garriga, Roger Eritja, John RB Palmer, Frederic Bartumeus, and Istvan Csabai. 2021. <span>“Deep Learning Identification for Citizen Science Surveillance of Tiger Mosquitoes.”</span> <em>Scientific Reports</em> 11 (1): 4718.
+</div>
+<div id="ref-paul2014discovering" class="csl-entry" role="listitem">
+Paul, Michael J, and Mark Dredze. 2014. <span>“Discovering Health Topics in Social Media Using Topic Models.”</span> <em>PloS One</em> 9 (8): e103408.
+</div>
+<div id="ref-paul2011you" class="csl-entry" role="listitem">
+Paul, Michael, and Mark Dredze. 2011. <span>“You Are What You Tweet: Analyzing Twitter for Public Health.”</span> <em>Proceedings of the International AAAI Conference on Web and Social Media</em> 5: 265–72.
+</div>
+<div id="ref-pepe2020covid" class="csl-entry" role="listitem">
+Pepe, Emanuele, Paolo Bajardi, Laetitia Gauvin, et al. 2020. <span>“COVID-19 Outbreak Response, a Dataset to Assess Mobility Changes in Italy Following National Lockdown.”</span> <em>Scientific Data</em> 7 (1): 230.
+</div>
+<div id="ref-perrotta2017participatory" class="csl-entry" role="listitem">
+Perrotta, Daniela, Antonino Bella, Caterina Rizzo, and Daniela Paolotti. 2017. <span>“Participatory Online Surveillance as a Supplementary Tool to Sentinel Doctors for Influenza-Like Illness Surveillance in Italy.”</span> <em>PloS One</em> 12 (1): e0169801.
+</div>
+<div id="ref-perrotta2017using" class="csl-entry" role="listitem">
+Perrotta, Daniela, Michele Tizzoni, and Daniela Paolotti. 2017. <span>“Using Participatory Web-Based Surveillance Data to Improve Seasonal Influenza Forecasting in Italy.”</span> <em>Proceedings of the 26th International Conference on World Wide Web</em>, 303–10.
+</div>
+<div id="ref-polgreen2008using" class="csl-entry" role="listitem">
+Polgreen, Philip M, Yiling Chen, David M Pennock, Forrest D Nelson, and Robert A Weinstein. 2008. <span>“Using Internet Searches for Influenza Surveillance.”</span> <em>Clinical Infectious Diseases</em> 47 (11): 1443–48.
+</div>
+<div id="ref-quer2021wearable" class="csl-entry" role="listitem">
+Quer, Giorgio, Jennifer M Radin, Matteo Gadaleta, et al. 2021. <span>“Wearable Sensor Data and Self-Reported Symptoms for COVID-19 Detection.”</span> <em>Nature Medicine</em> 27 (1): 73–77.
+</div>
+<div id="ref-radford2018improving" class="csl-entry" role="listitem">
+<span class="nocase">Radford, Alec, Karthik Narasimhan, Tim Salimans, Ilya Sutskever, et al.</span> 2018. <em>Improving Language Understanding by Generative Pre-Training</em>.
+</div>
+<div id="ref-radin2022sensor" class="csl-entry" role="listitem">
+<span class="nocase">Radin, Jennifer M, Giorgio Quer, Jay A Pandit, et al.</span> 2022. <span>“Sensor-Based Surveillance for Digitising Real-Time COVID-19 Tracking in the USA (DETECT): A Multivariable, Population-Based, Modelling Study.”</span> <em>The Lancet Digital Health</em> 4 (11): e777–86.
+</div>
+<div id="ref-radin2020harnessing" class="csl-entry" role="listitem">
+Radin, Jennifer M, Nathan E Wineinger, Eric J Topol, and Steven R Steinhubl. 2020. <span>“Harnessing Wearable Device Data to Improve State-Level Real-Time Surveillance of Influenza-Like Illness in the USA: A Population-Based Study.”</span> <em>The Lancet Digital Health</em> 2 (2): e85–93.
+</div>
+<div id="ref-salathe2011assessing" class="csl-entry" role="listitem">
+Salathé, Marcel, and Shashank Khandelwal. 2011. <span>“Assessing Vaccination Sentiments with Online Social Media: Implications for Infectious Disease Dynamics and Control.”</span> <em>PLoS Computational Biology</em> 7 (10): e1002199.
+</div>
+<div id="ref-salathe2013dynamics" class="csl-entry" role="listitem">
+Salathé, Marcel, Duy Q Vu, Shashank Khandelwal, and David R Hunter. 2013. <span>“The Dynamics of Health Behavior Sentiments on a Large Online Social Network.”</span> <em>EPJ Data Science</em> 2: 1–12.
+</div>
+<div id="ref-salganik2019bit" class="csl-entry" role="listitem">
+Salganik, Matthew J. 2019. <em>Bit by Bit: Social Research in the Digital Age</em>. Princeton University Press.
+</div>
+<div id="ref-santillana2015combining" class="csl-entry" role="listitem">
+Santillana, Mauricio, André T Nguyen, Mark Dredze, Michael J Paul, Elaine O Nsoesie, and John S Brownstein. 2015. <span>“Combining Search, Social Media, and Traditional Data Sources to Improve Influenza Surveillance.”</span> <em>PLoS Computational Biology</em> 11 (10): e1004513.
+</div>
+<div id="ref-schiavo2020vaccine" class="csl-entry" role="listitem">
+Schiavo, Renata. 2020. <span>“Vaccine Communication in the Age of COVID-19: Getting Ready for an Information War.”</span> In <em>Journal of Communication in Healthcare</em>, No. 2, vol. 13. Taylor &amp; Francis.
+</div>
+<div id="ref-shakeri2021digital" class="csl-entry" role="listitem">
+Shakeri Hossein Abad, Zahra, Adrienne Kline, Madeena Sultana, et al. 2021. <span>“Digital Public Health Surveillance: A Systematic Scoping Review.”</span> <em>NPJ Digital Medicine</em> 4 (1): 41.
+</div>
+<div id="ref-shao2018spread" class="csl-entry" role="listitem">
+Shao, Chengcheng, Giovanni Luca Ciampaglia, Onur Varol, Kai-Cheng Yang, Alessandro Flammini, and Filippo Menczer. 2018. <span>“The Spread of Low-Credibility Content by Social Bots.”</span> <em>Nature Communications</em> 9 (1): 1–9.
+</div>
+<div id="ref-signorini2011use" class="csl-entry" role="listitem">
+Signorini, Alessio, Alberto Maria Segre, and Philip M Polgreen. 2011. <span>“The Use of Twitter to Track Levels of Disease Activity and Public Concern in the US During the Influenza a H1N1 Pandemic.”</span> <em>PloS One</em> 6 (5): e19467.
+</div>
+<div id="ref-smolinski2015flu" class="csl-entry" role="listitem">
+Smolinski, Mark S, Adam W Crawley, Kristin Baltrusaitis, et al. 2015. <span>“Flu Near You: Crowdsourced Symptom Reporting Spanning 2 Influenza Seasons.”</span> <em>American Journal of Public Health</em> 105 (10): 2124–30.
+</div>
+<div id="ref-souty2016improving" class="csl-entry" role="listitem">
+Souty, Cécile, and Pierre-Yves Boëlle. 2016. <span>“Improving Incidence Estimation in Practice-Based Sentinel Surveillance Networks Using Spatial Variation in General Practitioner Density.”</span> <em>BMC Medical Research Methodology</em> 16 (1): 1–8.
+</div>
+<div id="ref-stolerman2023using" class="csl-entry" role="listitem">
+Stolerman, Lucas M, Leonardo Clemente, Canelle Poirier, et al. 2023. <span>“Using Digital Traces to Build Prospective and Real-Time County-Level Early Warning Systems to Anticipate COVID-19 Outbreaks in the United States.”</span> <em>Science Advances</em> 9 (3): eabq0199.
+</div>
+<div id="ref-sudre2021attributes" class="csl-entry" role="listitem">
+<span class="nocase">Sudre, Carole H, Benjamin Murray, Thomas Varsavsky, et al.</span> 2021. <span>“Attributes and Predictors of Long COVID.”</span> <em>Nature Medicine</em> 27 (4): 626–31.
+</div>
+<div id="ref-sudre2020attributes" class="csl-entry" role="listitem">
+<span class="nocase">Sudre, CH, B Murray, T Varsavsky, et al.</span> 2020. <span>“Attributes and Predictors of Long-COVID: Analysis of COVID Cases and Their Symptoms Collected by the Covid Symptoms Study App. medRxiv.”</span> <em>medRxiv</em>.
+</div>
+<div id="ref-sun2020early" class="csl-entry" role="listitem">
+Sun, Kaiyuan, Jenny Chen, and Cécile Viboud. 2020. <span>“Early Epidemiological Analysis of the Coronavirus Disease 2019 Outbreak Based on Crowdsourced Data: A Population-Level Observational Study.”</span> <em>The Lancet Digital Health</em> 2 (4): e201–8.
+</div>
+<div id="ref-tian2020investigation" class="csl-entry" role="listitem">
+<span class="nocase">Tian, Huaiyu, Yonghong Liu, Yidan Li, et al.</span> 2020. <span>“An Investigation of Transmission Control Measures During the First 50 Days of the COVID-19 Epidemic in China.”</span> <em>Science</em> 368 (6491): 638–42.
+</div>
+<div id="ref-vaswani2017attention" class="csl-entry" role="listitem">
+Vaswani, Ashish, Noam Shazeer, Niki Parmar, et al. 2017. <span>“Attention Is All You Need.”</span> <em>Advances in Neural Information Processing Systems</em> 30.
+</div>
+<div id="ref-vosoughi2018spread" class="csl-entry" role="listitem">
+Vosoughi, Soroush, Deb Roy, and Sinan Aral. 2018. <span>“The Spread of True and False News Online.”</span> <em>Science</em> 359 (6380): 1146–51.
+</div>
+<div id="ref-wang2019systematic" class="csl-entry" role="listitem">
+Wang, Yuxi, Martin McKee, Aleksandra Torbica, and David Stuckler. 2019. <span>“Systematic Literature Review on the Spread of Health-Related Misinformation on Social Media.”</span> <em>Social Science &amp; Medicine</em> 240: 112552.
+</div>
+<div id="ref-wesolowski2012quantifying" class="csl-entry" role="listitem">
+Wesolowski, Amy, Nathan Eagle, Andrew J Tatem, et al. 2012. <span>“Quantifying the Impact of Human Mobility on Malaria.”</span> <em>Science</em> 338 (6104): 267–70.
+</div>
+<div id="ref-wesolowski2015impact" class="csl-entry" role="listitem">
+Wesolowski, Amy, Taimur Qureshi, Maciej F Boni, et al. 2015. <span>“Impact of Human Mobility on the Emergence of Dengue Epidemics in Pakistan.”</span> <em>Proceedings of the National Academy of Sciences</em> 112 (38): 11887–92.
+</div>
+<div id="ref-wojcik2014public" class="csl-entry" role="listitem">
+Wójcik, Oktawia P, John S Brownstein, Rumi Chunara, and Michael A Johansson. 2014. <span>“Public Health for the People: Participatory Infectious Disease Surveillance in the Digital Age.”</span> <em>Emerging Themes in Epidemiology</em> 11 (1): 1–7.
+</div>
+</div>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><a href="https://promedmail.org">https://promedmail.org</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="https://promedmail.org/promed-post/?id=6864153">https://promedmail.org/promed-post/?id=6864153</a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="https://ai.googleblog.com/2015/08/the-next-chapter-for-flu-trends.html">https://ai.googleblog.com/2015/08/the-next-chapter-for-flu-trends.html</a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><a href="https://trends.google.com/">https://trends.google.com/</a><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><a href="https://wikimedia.org/api/rest_v1/">https://wikimedia.org/api/rest_v1/</a><a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p><a href="https://www.itu.int/hub/2021/11/facts-and-figures-2021-2-9-billion-people-still-offline/">https://www.itu.int/hub/2021/11/facts-and-figures-2021-2-9-billion-people-still-offline/</a><a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p><a href="https://investor.fb.com/investor-news/press-release-details/2022/Meta-Reports-Third-Quarter-2022-Results/default.aspx">https://investor.fb.com/investor-news/press-release-details/2022/Meta-Reports-Third-Quarter-2022-Results/default.aspx</a><a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p><a href="https://investor.twitterinc.com/financial-information/default.aspx">https://investor.twitterinc.com/financial-information/default.aspx</a><a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p><a href="https://developer.twitter.com/en/blog/product-news/2021/enabling-the-future-of-academic-research-with-the-twitter-api">https://developer.twitter.com/en/blog/product-news/2021/enabling-the-future-of-academic-research-with-the-twitter-api</a><a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p><a href="https://about.fb.com/news/2018/04/restricting-data-access/">https://about.fb.com/news/2018/04/restricting-data-access/</a><a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn11"><p><a href="https://developer.twitter.com/en/docs/twitter-api/tweets/filtered-stream/integrate/build-a-rule">https://developer.twitter.com/en/docs/twitter-api/tweets/filtered-stream/integrate/build-a-rule</a><a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn12"><p><a href="https://gs.statcounter.com/platform-market-share/desktop-mobile/worldwide/#yearly-2011-2022">https://gs.statcounter.com/platform-market-share/desktop-mobile/worldwide/#yearly-2011-2022</a><a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn13"><p><a href="https://www.ecdc.europa.eu/en/publications-data/digital-technologies-key-public-health-functions-results-ecdc-expert-consultation">https://www.ecdc.europa.eu/en/publications-data/digital-technologies-key-public-health-functions-results-ecdc-expert-consultation</a><a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn14"><p><a href="https://www.myfoodrepo.org">https://www.myfoodrepo.org</a><a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn15"><p><a href="https://radar.cloudflare.com/year-in-review/2022">https://radar.cloudflare.com/year-in-review/2022</a><a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn16"><p><a href="https://www.similarweb.com/blog/insights/twitter-bot-research-news">https://www.similarweb.com/blog/insights/twitter-bot-research-news</a><a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn17"><p><a href="https://corona-datenspende.de/science/en/">https://corona-datenspende.de/science/en/</a><a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn18"><p><a href="https://digitaltrials.scripps.edu/the-inner-workings-of-site-less-digital-clinical-trials-part-2-the-at-home-blood-collection-kit/">https://digitaltrials.scripps.edu/the-inner-workings-of-site-less-digital-clinical-trials-part-2-the-at-home-blood-collection-kit/</a><a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./ch7.html" class="pagination-link" aria-label="Digital Contact Tracing">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Digital Contact Tracing</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./ch9.html" class="pagination-link" aria-label="Digital Health Cohorts &amp; Trials">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Digital Health Cohorts &amp; Trials</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2024, Marcel Salathé. All Rights Reserved.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

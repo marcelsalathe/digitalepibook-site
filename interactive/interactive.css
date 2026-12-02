@@ -1,0 +1,6 @@
+/* Shared styles for the interactive (Observable JS) figures. */
+.fig-readout { margin: 0.6rem 0 0.4rem; font-size: 1.05rem; text-align: left; }
+.fig-readout .fig-counts { font-size: 0.9rem; opacity: 0.75; }
+.fig-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; align-items: center; font-size: 0.85rem; margin: 0.5rem 0 0.2rem; }
+.fig-legend-title { font-weight: 600; }
+.fig-legend i { display: inline-block; width: 1.4rem; height: 3px; margin-right: 0.35rem; vertical-align: middle; border-radius: 2px; }
