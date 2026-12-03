@@ -373,3 +373,8 @@ body.quarto-dark .ntp-picked { color: #ff7a5e; }
 @media (max-width: 520px) { .ntp-row { grid-template-columns: 7.5rem minmax(0, 1fr) 3.2rem; font-size: 0.82rem; } }
 .aic-readout { min-height: 3.2em; }
 .aic-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Re-identification figure (ch11) ---------- */
+.rid-switches { gap: 0.55rem 1.4rem; }
+.bk-figure .rid-readout { min-height: 3.3em; }
+.rid-grid { display: block; margin: 0.2rem 0 0.3rem; cursor: crosshair; }

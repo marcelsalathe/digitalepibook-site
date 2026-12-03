@@ -26,7 +26,61 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -80,6 +134,8 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 <script defer="" data-domain="digitalepibook.com" src="https://plausible.io/js/script.js"></script>
 
 
@@ -277,11 +333,6 @@ ul.task-list li input[type="checkbox"] {
 </i> 
 <span class="menu-text"></span></a>
   </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://mastodon.social/%40marcelsalathe"> <i class="bi bi-mastodon" role="img" aria-label="Mastodon">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -390,8 +441,31 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#four-principles" id="toc-four-principles" class="nav-link active" data-scroll-target="#four-principles"><span class="header-section-number">11.1</span> Four principles</a>
+  <ul class="collapse">
+  <li><a href="#respect-for-autonomy" id="toc-respect-for-autonomy" class="nav-link" data-scroll-target="#respect-for-autonomy">Respect for autonomy</a></li>
+  <li><a href="#beneficence" id="toc-beneficence" class="nav-link" data-scroll-target="#beneficence">Beneficence</a></li>
+  <li><a href="#non-maleficence" id="toc-non-maleficence" class="nav-link" data-scroll-target="#non-maleficence">Non-maleficence</a></li>
+  <li><a href="#justice" id="toc-justice" class="nav-link" data-scroll-target="#justice">Justice</a></li>
+  </ul></li>
+  <li><a href="#from-patients-to-populations" id="toc-from-patients-to-populations" class="nav-link" data-scroll-target="#from-patients-to-populations"><span class="header-section-number">11.2</span> From patients to populations</a></li>
+  <li><a href="#thinking-through-cases" id="toc-thinking-through-cases" class="nav-link" data-scroll-target="#thinking-through-cases"><span class="header-section-number">11.3</span> Thinking through cases</a>
+  <ul class="collapse">
+  <li><a href="#tweets-for-public-health-surveillance" id="toc-tweets-for-public-health-surveillance" class="nav-link" data-scroll-target="#tweets-for-public-health-surveillance">Tweets for public health surveillance</a></li>
+  <li><a href="#contact-tracing-apps" id="toc-contact-tracing-apps" class="nav-link" data-scroll-target="#contact-tracing-apps">Contact tracing apps</a></li>
+  <li><a href="#wastewater-surveillance-in-a-school-or-a-prison" id="toc-wastewater-surveillance-in-a-school-or-a-prison" class="nav-link" data-scroll-target="#wastewater-surveillance-in-a-school-or-a-prison">Wastewater surveillance in a school or a prison</a></li>
+  <li><a href="#who-is-in-the-cohort" id="toc-who-is-in-the-cohort" class="nav-link" data-scroll-target="#who-is-in-the-cohort">Who is in the cohort?</a></li>
+  <li><a href="#a-chatbot-for-study-participants" id="toc-a-chatbot-for-study-participants" class="nav-link" data-scroll-target="#a-chatbot-for-study-participants">A chatbot for study participants</a></li>
+  <li><a href="#fighting-misinformation" id="toc-fighting-misinformation" class="nav-link" data-scroll-target="#fighting-misinformation">Fighting misinformation</a></li>
+  </ul></li>
+  <li><a href="#earning-trust" id="toc-earning-trust" class="nav-link" data-scroll-target="#earning-trust"><span class="header-section-number">11.4</span> Earning trust</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -416,13 +490,546 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Coming soon.</p>
-<p>To receive notifications when new chapters are published, please subscribe to my substack <a href="https://digitalepi.substack.com/">Digital Epidemiology</a>.</p>
-<p>You can also follow me on <a href="https://www.linkedin.com/in/salathe/">LinkedIn</a> or on <a href="https://mastodon.social/@marcelsalathe">Mastodon</a>.</p>
+<p>Throughout this book, we’ve mostly asked what digital epidemiology can do. In this final chapter, I want to ask what it should do. Almost all of the data we’ve encountered - search queries, tweets, phone locations, Bluetooth contacts, heart rhythms, photos of meals, even the contents of sewers - are, in the end, data about people. Most of these people never thought of themselves as participants in a study.</p>
+<p>This chapter will not give you a set of rules. Ethics is not a recipe, and thoughtful people often come to different conclusions about the same question. Instead, I’ll introduce a framework that has proven useful for thinking through such questions, and then we’ll apply it to some of the situations we’ve encountered in this book. For each of them, I’ll lay out arguments for and against, and leave the conclusion to you.</p>
+<section id="four-principles" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="four-principles"><span class="header-section-number">11.1</span> Four principles</h2>
+<p>Modern research ethics was born out of scandal. After the Second World War, the Nuremberg trials revealed the experiments that Nazi physicians had conducted on concentration camp prisoners, and the Nuremberg Code, drafted during the trials, became the prototype of many later codes of research ethics <span class="citation" data-cites="ncphs1979belmont">(<a href="references.html#ref-ncphs1979belmont" role="doc-biblioref">National Commission for the Protection of Human Subjects of Biomedical and Behavioral Research 1979</a>)</span>. In the United States, the US Public Health Service ran a study in Tuskegee, Alabama, to observe the natural course of untreated syphilis in Black men. The 399 men with syphilis were never asked for their informed consent, and they were not offered treatment, even after penicillin had become widely available<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. The study ran from 1932 to 1972, and it only ended after it had been reported in the press. In 1974, the US Congress set up a national commission to identify the basic ethical principles for research with human subjects. Its report, published in 1979 and known as the Belmont Report, named three: respect for persons, beneficence, and justice <span class="citation" data-cites="ncphs1979belmont">(<a href="references.html#ref-ncphs1979belmont" role="doc-biblioref">National Commission for the Protection of Human Subjects of Biomedical and Behavioral Research 1979</a>)</span>. In the same year, Tom Beauchamp and James Childress published the first edition of <em>Principles of Biomedical Ethics</em>, which has shaped medical ethics ever since <span class="citation" data-cites="beauchamp2019principles">(<a href="references.html#ref-beauchamp2019principles" role="doc-biblioref">Beauchamp and Childress 2019</a>)</span>. They proposed four principles: respect for autonomy, beneficence, non-maleficence, and justice.</p>
+<p>None of these principles is absolute. They often pull in different directions, and the hard part is weighing them against each other in a specific situation. But they give us a shared vocabulary, and a checklist to make sure we don’t overlook anything important. Let’s look at each of them from the perspective of digital epidemiology.</p>
+<section id="respect-for-autonomy" class="level3">
+<h3 class="anchored" data-anchor-id="respect-for-autonomy">Respect for autonomy</h3>
+<p>Respect for autonomy means that people should be able to make their own decisions about matters that affect them, including whether to take part in research, and what happens with data about them. In medicine and research, its most important practical expression is <em>informed consent</em>: before a treatment or a study, people need to understand what will happen, what the risks are, and that they are free to say no.</p>
+<p>In digital epidemiology, this is much harder than it sounds. When we analyze millions of tweets or search queries, we cannot ask every person for consent, and the data were usually generated for an entirely different purpose. The standard answer has been to anonymize the data, by removing names and other direct identifiers. Unfortunately, anonymity is far more fragile than most people think. In the 1990s, the computer scientist Latanya Sweeney identified the medical records of William Weld, then governor of Massachusetts, in a supposedly anonymous dataset, using only his ZIP code, his date of birth, and his sex <span class="citation" data-cites="rocher2019estimating">(<a href="references.html#ref-rocher2019estimating" role="doc-biblioref">Rocher et al. 2019</a>)</span>. Each of these attributes is shared by many people - but their combination often isn’t (<a href="#fig-reidentification" class="quarto-xref">Figure&nbsp;<span>11.1</span></a>). In 2019, a study estimated that 99.98% of Americans could be correctly re-identified in any dataset that contains 15 of their demographic attributes <span class="citation" data-cites="rocher2019estimating">(<a href="references.html#ref-rocher2019estimating" role="doc-biblioref">Rocher et al. 2019</a>)</span>.</p>
+<div id="fig-reidentification" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-reidentification-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<!-- New figure for ch11: how combinations of harmless attributes make
+     people unique. A simulated population (fixed seed) with a realistic age
+     structure and about one postcode per 2,500 people. Readers choose which
+     attributes a dataset contains and how many people live in the area (10,000
+     to 1,000,000; the first 10,000 are drawn), and
+     see who is the only person with their combination. Hover (or tap) a
+     square for that person and the others who share their combination.
+     Prefix "rid". -->
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="1" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {palette <span class="im">as</span> ridPal} <span class="im">from</span> <span class="st">"./interactive/bookplot.js"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> {segmented <span class="im">as</span> ridSeg} <span class="im">from</span> <span class="st">"./interactive/bookui.js"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="0" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line -1;"><span id="cb2-0"><a href="#cb2-0" aria-hidden="true" tabindex="-1"></a>ridPops <span class="op">=</span> {</span>
+<span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>  <span class="co">// one simulated population per size, always the same (fixed seed)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> make <span class="op">=</span> n <span class="kw">=&gt;</span> {</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> rng <span class="op">=</span> d3<span class="op">.</span><span class="fu">randomLcg</span>(<span class="dv">2026</span> <span class="op">+</span> n)<span class="op">,</span> norm <span class="op">=</span> d3<span class="op">.</span><span class="at">randomNormal</span><span class="op">.</span><span class="fu">source</span>(rng)(<span class="dv">0</span><span class="op">,</span> <span class="fl">0.6</span>)<span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> ageCum <span class="op">=</span> d3<span class="op">.</span><span class="fu">cumsum</span>(d3<span class="op">.</span><span class="fu">range</span>(<span class="dv">100</span>)<span class="op">.</span><span class="fu">map</span>(a <span class="kw">=&gt;</span> a <span class="op">&lt;</span> <span class="dv">60</span> <span class="op">?</span> <span class="dv">1</span> <span class="op">:</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="fl">0.03</span><span class="op">,</span> <span class="dv">1</span> <span class="op">-</span> (a <span class="op">-</span> <span class="dv">60</span>) <span class="op">/</span> <span class="dv">40</span>)))<span class="op">;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> nz <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">1</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(n <span class="op">/</span> <span class="dv">2500</span>))<span class="op">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> zipCum <span class="op">=</span> d3<span class="op">.</span><span class="fu">cumsum</span>(d3<span class="op">.</span><span class="fu">range</span>(nz)<span class="op">.</span><span class="fu">map</span>(() <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">exp</span>(<span class="fu">norm</span>())))<span class="op">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> pick <span class="op">=</span> cum <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(cum<span class="op">.</span><span class="at">length</span> <span class="op">-</span> <span class="dv">1</span><span class="op">,</span> d3<span class="op">.</span><span class="fu">bisectRight</span>(cum<span class="op">,</span> <span class="fu">rng</span>() <span class="op">*</span> cum[cum<span class="op">.</span><span class="at">length</span> <span class="op">-</span> <span class="dv">1</span>]))<span class="op">;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> sex <span class="op">=</span> <span class="kw">new</span> <span class="bu">Uint8Array</span>(n)<span class="op">,</span> age <span class="op">=</span> <span class="kw">new</span> <span class="bu">Uint8Array</span>(n)<span class="op">,</span> day <span class="op">=</span> <span class="kw">new</span> <span class="bu">Uint16Array</span>(n)<span class="op">,</span> zip <span class="op">=</span> <span class="kw">new</span> <span class="bu">Uint16Array</span>(n)<span class="op">;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++</span>) { sex[i] <span class="op">=</span> <span class="fu">rng</span>() <span class="op">&lt;</span> <span class="fl">0.5</span> <span class="op">?</span> <span class="dv">1</span> <span class="op">:</span> <span class="dv">0</span><span class="op">;</span> age[i] <span class="op">=</span> <span class="fu">pick</span>(ageCum)<span class="op">;</span> day[i] <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">floor</span>(<span class="fu">rng</span>() <span class="op">*</span> <span class="dv">365</span>)<span class="op">;</span> zip[i] <span class="op">=</span> <span class="fu">pick</span>(zipCum)<span class="op">;</span> }</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {n<span class="op">,</span> nz<span class="op">,</span> sex<span class="op">,</span> age<span class="op">,</span> day<span class="op">,</span> zip}<span class="op">;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  }<span class="op">;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="co">// made when first needed, so the page doesn't simulate a million people up front</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> cache <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>()<span class="op">;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> n <span class="kw">=&gt;</span> { <span class="cf">if</span> (<span class="op">!</span>cache<span class="op">.</span><span class="fu">has</span>(n)) cache<span class="op">.</span><span class="fu">set</span>(n<span class="op">,</span> <span class="fu">make</span>(n))<span class="op">;</span> <span class="cf">return</span> cache<span class="op">.</span><span class="fu">get</span>(n)<span class="op">;</span> }<span class="op">;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="0" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line -1;"><span id="cb3-0"><a href="#cb3-0" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> attrs <span class="op">=</span> [{<span class="dt">key</span><span class="op">:</span> <span class="st">"sex"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Sex"</span>}<span class="op">,</span> {<span class="dt">key</span><span class="op">:</span> <span class="st">"age"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Year of birth"</span>}<span class="op">,</span> {<span class="dt">key</span><span class="op">:</span> <span class="st">"day"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Birthday"</span>}<span class="op">,</span> {<span class="dt">key</span><span class="op">:</span> <span class="st">"zip"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"Postcode"</span>}]<span class="op">;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> on <span class="op">=</span> {<span class="dt">sex</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">age</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">day</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">zip</span><span class="op">:</span> <span class="kw">false</span>}<span class="op">;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> num <span class="op">=</span> d3<span class="op">.</span><span class="fu">format</span>(<span class="st">","</span>)<span class="op">,</span> dayName <span class="op">=</span> d <span class="kw">=&gt;</span> d3<span class="op">.</span><span class="fu">timeFormat</span>(<span class="st">"%-d %B"</span>)(<span class="kw">new</span> <span class="bu">Date</span>(<span class="dv">2001</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">1</span> <span class="op">+</span> d))<span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> pct <span class="op">=</span> v <span class="kw">=&gt;</span> v <span class="op">===</span> <span class="dv">0</span> <span class="op">?</span> <span class="st">"0%"</span> <span class="op">:</span> v <span class="op">&lt;</span> <span class="fl">0.01</span> <span class="op">?</span> <span class="st">"less than 1%"</span> <span class="op">:</span> d3<span class="op">.</span><span class="fu">format</span>(<span class="st">".0%"</span>)(v)<span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> pop<span class="op">,</span> key<span class="op">,</span> group<span class="op">,</span> hover <span class="op">=</span> <span class="op">-</span><span class="dv">1</span><span class="op">,</span> cols <span class="op">=</span> <span class="dv">100</span><span class="op">,</span> cell <span class="op">=</span> <span class="dv">6</span><span class="op">;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> switches <span class="op">=</span> attrs<span class="op">.</span><span class="fu">map</span>(a <span class="kw">=&gt;</span> {</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> input <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;input type="checkbox"&gt;`</span><span class="op">;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    input<span class="op">.</span><span class="at">checked</span> <span class="op">=</span> on[a<span class="op">.</span><span class="at">key</span>]<span class="op">;</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    input<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">"input"</span><span class="op">,</span> () <span class="kw">=&gt;</span> { on[a<span class="op">.</span><span class="at">key</span>] <span class="op">=</span> input<span class="op">.</span><span class="at">checked</span><span class="op">;</span> <span class="fu">update</span>()<span class="op">;</span> })<span class="op">;</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;label class="td-switch"&gt;</span><span class="sc">${</span>input<span class="sc">}</span><span class="vs">&lt;span&gt;</span><span class="sc">${</span>a<span class="op">.</span><span class="at">label</span><span class="sc">}</span><span class="vs">&lt;/span&gt;&lt;/label&gt;`</span><span class="op">;</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> people <span class="op">=</span> <span class="fu">ridSeg</span>({<span class="dt">label</span><span class="op">:</span> <span class="st">"People"</span><span class="op">,</span> <span class="dt">options</span><span class="op">:</span> [<span class="dv">10000</span><span class="op">,</span> <span class="dv">100000</span><span class="op">,</span> <span class="dv">1000000</span>]<span class="op">.</span><span class="fu">map</span>(v <span class="kw">=&gt;</span> ({<span class="dt">label</span><span class="op">:</span> <span class="fu">num</span>(v)<span class="op">,</span> <span class="dt">value</span><span class="op">:</span> v}))<span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">10000</span>})<span class="op">;</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  people<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">"input"</span><span class="op">,</span> () <span class="kw">=&gt;</span> { hover <span class="op">=</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span> <span class="fu">update</span>()<span class="op">;</span> })<span class="op">;</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> readout <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div class="fig-readout rid-readout"&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> canvas <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;canvas class="rid-grid" aria-label="Grid of squares, one per person; people with a unique combination are highlighted"&gt;&lt;/canvas&gt;`</span><span class="op">;</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> hint <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div class="bk-hint"&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> <span class="bu">root</span> <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div class="bk-figure"&gt;&lt;div class="bk-toolbar rid-switches"&gt;</span><span class="sc">${</span>switches<span class="sc">}</span><span class="vs">&lt;/div&gt;&lt;div class="bk-toolbar"&gt;</span><span class="sc">${</span>people<span class="sc">}</span><span class="vs">&lt;/div&gt;</span><span class="sc">${</span>readout<span class="sc">}${</span>canvas<span class="sc">}${</span>hint<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="kw">function</span> <span class="fu">compute</span>() {</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    pop <span class="op">=</span> <span class="fu">ridPops</span>(people<span class="op">.</span><span class="at">value</span>)<span class="op">;</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> {n<span class="op">,</span> nz} <span class="op">=</span> pop<span class="op">,</span> counts <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>()<span class="op">;</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    key <span class="op">=</span> <span class="kw">new</span> <span class="bu">Float64Array</span>(n)<span class="op">;</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++</span>) {</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>      <span class="kw">let</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (on<span class="op">.</span><span class="at">sex</span>) k <span class="op">=</span> k <span class="op">*</span> <span class="dv">2</span> <span class="op">+</span> pop<span class="op">.</span><span class="at">sex</span>[i]<span class="op">;</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (on<span class="op">.</span><span class="at">age</span>) k <span class="op">=</span> k <span class="op">*</span> <span class="dv">100</span> <span class="op">+</span> pop<span class="op">.</span><span class="at">age</span>[i]<span class="op">;</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (on<span class="op">.</span><span class="at">day</span>) k <span class="op">=</span> k <span class="op">*</span> <span class="dv">365</span> <span class="op">+</span> pop<span class="op">.</span><span class="at">day</span>[i]<span class="op">;</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (on<span class="op">.</span><span class="at">zip</span>) k <span class="op">=</span> k <span class="op">*</span> nz <span class="op">+</span> pop<span class="op">.</span><span class="at">zip</span>[i]<span class="op">;</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>      key[i] <span class="op">=</span> k<span class="op">;</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>      counts<span class="op">.</span><span class="fu">set</span>(k<span class="op">,</span> (counts<span class="op">.</span><span class="fu">get</span>(k) <span class="op">||</span> <span class="dv">0</span>) <span class="op">+</span> <span class="dv">1</span>)<span class="op">;</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    group <span class="op">=</span> <span class="kw">new</span> <span class="bu">Int32Array</span>(n)<span class="op">;</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++</span>) group[i] <span class="op">=</span> counts<span class="op">.</span><span class="fu">get</span>(key[i])<span class="op">;</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>  <span class="co">// one square per person (at most 10,000 shown); unique people in the accent color</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>  <span class="kw">function</span> <span class="fu">draw</span>() {</span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    <span class="co">// the text color (used for the gray squares) is only known once the figure is on the page</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="op">!</span><span class="bu">root</span><span class="op">.</span><span class="at">isConnected</span>) { <span class="fu">requestAnimationFrame</span>(draw)<span class="op">;</span> <span class="cf">return</span><span class="op">;</span> }</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> m <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(pop<span class="op">.</span><span class="at">n</span><span class="op">,</span> <span class="dv">10000</span>)<span class="op">,</span> w <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(width<span class="op">,</span> <span class="dv">640</span>)<span class="op">,</span> wide <span class="op">=</span> w <span class="op">&gt;=</span> <span class="dv">480</span><span class="op">;</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    cols <span class="op">=</span> m <span class="op">&lt;=</span> <span class="dv">1000</span> <span class="op">?</span> (wide <span class="op">?</span> <span class="dv">50</span> <span class="op">:</span> <span class="dv">40</span>) <span class="op">:</span> (wide <span class="op">?</span> <span class="dv">125</span> <span class="op">:</span> <span class="dv">100</span>)<span class="op">;</span> cell <span class="op">=</span> w <span class="op">/</span> cols<span class="op">;</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> h <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">ceil</span>(m <span class="op">/</span> cols) <span class="op">*</span> cell<span class="op">,</span> dpr <span class="op">=</span> <span class="bu">window</span><span class="op">.</span><span class="at">devicePixelRatio</span> <span class="op">||</span> <span class="dv">1</span><span class="op">,</span> gap <span class="op">=</span> cell <span class="op">&gt;=</span> <span class="dv">5</span> <span class="op">?</span> <span class="dv">1</span> <span class="op">:</span> cell <span class="op">&gt;=</span> <span class="dv">3</span> <span class="op">?</span> <span class="fl">0.5</span> <span class="op">:</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>    canvas<span class="op">.</span><span class="at">width</span> <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(w <span class="op">*</span> dpr)<span class="op">;</span> canvas<span class="op">.</span><span class="at">height</span> <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(h <span class="op">*</span> dpr)<span class="op">;</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    canvas<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">width</span> <span class="op">=</span> <span class="vs">`</span><span class="sc">${</span>w<span class="sc">}</span><span class="vs">px`</span><span class="op">;</span> canvas<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">height</span> <span class="op">=</span> <span class="vs">`</span><span class="sc">${</span>h<span class="sc">}</span><span class="vs">px`</span><span class="op">;</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> ctx <span class="op">=</span> canvas<span class="op">.</span><span class="fu">getContext</span>(<span class="st">"2d"</span>)<span class="op">,</span> fg <span class="op">=</span> <span class="fu">getComputedStyle</span>(<span class="bu">root</span>)<span class="op">.</span><span class="at">color</span><span class="op">;</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>    ctx<span class="op">.</span><span class="fu">setTransform</span>(dpr<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> dpr<span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="dv">0</span>)<span class="op">;</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>    ctx<span class="op">.</span><span class="fu">clearRect</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> w<span class="op">,</span> h)<span class="op">;</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> hk <span class="op">=</span> hover <span class="op">&gt;=</span> <span class="dv">0</span> <span class="op">?</span> key[hover] <span class="op">:</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> m<span class="op">;</span> i<span class="op">++</span>) {</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> unique <span class="op">=</span> group[i] <span class="op">===</span> <span class="dv">1</span><span class="op">,</span> same <span class="op">=</span> hk <span class="op">!==</span> <span class="kw">null</span> <span class="op">&amp;&amp;</span> key[i] <span class="op">===</span> hk<span class="op">;</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>      ctx<span class="op">.</span><span class="at">globalAlpha</span> <span class="op">=</span> unique <span class="op">?</span> <span class="dv">1</span> <span class="op">:</span> same <span class="op">?</span> <span class="fl">0.75</span> <span class="op">:</span> <span class="fl">0.16</span><span class="op">;</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>      ctx<span class="op">.</span><span class="at">fillStyle</span> <span class="op">=</span> unique <span class="op">?</span> ridPal[<span class="dv">1</span>] <span class="op">:</span> fg<span class="op">;</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>      ctx<span class="op">.</span><span class="fu">fillRect</span>((i <span class="op">%</span> cols) <span class="op">*</span> cell<span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">floor</span>(i <span class="op">/</span> cols) <span class="op">*</span> cell<span class="op">,</span> cell <span class="op">-</span> gap<span class="op">,</span> cell <span class="op">-</span> gap)<span class="op">;</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (hover <span class="op">&gt;=</span> <span class="dv">0</span>) {</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>      ctx<span class="op">.</span><span class="at">globalAlpha</span> <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> ctx<span class="op">.</span><span class="at">strokeStyle</span> <span class="op">=</span> fg<span class="op">;</span> ctx<span class="op">.</span><span class="at">lineWidth</span> <span class="op">=</span> <span class="dv">2</span><span class="op">;</span></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>      ctx<span class="op">.</span><span class="fu">strokeRect</span>((hover <span class="op">%</span> cols) <span class="op">*</span> cell <span class="op">-</span> <span class="dv">2</span><span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">floor</span>(hover <span class="op">/</span> cols) <span class="op">*</span> cell <span class="op">-</span> <span class="dv">2</span><span class="op">,</span> cell <span class="op">-</span> gap <span class="op">+</span> <span class="dv">4</span><span class="op">,</span> cell <span class="op">-</span> gap <span class="op">+</span> <span class="dv">4</span>)<span class="op">;</span></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>    ctx<span class="op">.</span><span class="at">globalAlpha</span> <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>  <span class="kw">function</span> <span class="fu">show</span>() {</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> n <span class="op">=</span> pop<span class="op">.</span><span class="at">n</span><span class="op">,</span> sel <span class="op">=</span> attrs<span class="op">.</span><span class="fu">filter</span>(a <span class="kw">=&gt;</span> on[a<span class="op">.</span><span class="at">key</span>])<span class="op">;</span></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> u <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++</span>) <span class="cf">if</span> (group[i] <span class="op">===</span> <span class="dv">1</span>) u<span class="op">++;</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> others <span class="op">=</span> d3<span class="op">.</span><span class="fu">median</span>(group) <span class="op">-</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> first <span class="op">=</span> sel<span class="op">.</span><span class="at">length</span></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>      <span class="op">?</span> <span class="fu">html</span><span class="vs">`&lt;div&gt;&lt;strong&gt;</span><span class="sc">${</span><span class="fu">num</span>(u)<span class="sc">}</span><span class="vs">&lt;/strong&gt; of </span><span class="sc">${</span><span class="fu">num</span>(n)<span class="sc">}</span><span class="vs"> people (</span><span class="sc">${</span><span class="fu">pct</span>(u <span class="op">/</span> n)<span class="sc">}</span><span class="vs">) </span><span class="sc">${</span>u <span class="op">===</span> <span class="dv">1</span> <span class="op">?</span> <span class="st">"is the only one"</span> <span class="op">:</span> <span class="st">"are the only ones"</span><span class="sc">}</span><span class="vs"> with their combination.&lt;/div&gt;`</span></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>      <span class="op">:</span> <span class="fu">html</span><span class="vs">`&lt;div&gt;Choose what the dataset contains about each person.&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> second<span class="op">;</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (hover <span class="op">&gt;=</span> <span class="dv">0</span>) {</span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> g <span class="op">=</span> group[hover]<span class="op">,</span> year <span class="op">=</span> <span class="dv">2026</span> <span class="op">-</span> pop<span class="op">.</span><span class="at">age</span>[hover]<span class="op">,</span> parts <span class="op">=</span> []<span class="op">;</span></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (on<span class="op">.</span><span class="at">sex</span>) parts<span class="op">.</span><span class="fu">push</span>(pop<span class="op">.</span><span class="at">sex</span>[hover] <span class="op">?</span> <span class="st">"woman"</span> <span class="op">:</span> <span class="st">"man"</span>)<span class="op">;</span></span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (on<span class="op">.</span><span class="at">age</span> <span class="op">&amp;&amp;</span> on<span class="op">.</span><span class="at">day</span>) parts<span class="op">.</span><span class="fu">push</span>(<span class="vs">`born </span><span class="sc">${</span><span class="fu">dayName</span>(pop<span class="op">.</span><span class="at">day</span>[hover])<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span>year<span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>      <span class="cf">else</span> <span class="cf">if</span> (on<span class="op">.</span><span class="at">age</span>) parts<span class="op">.</span><span class="fu">push</span>(<span class="vs">`born in </span><span class="sc">${</span>year<span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>      <span class="cf">else</span> <span class="cf">if</span> (on<span class="op">.</span><span class="at">day</span>) parts<span class="op">.</span><span class="fu">push</span>(<span class="vs">`birthday </span><span class="sc">${</span><span class="fu">dayName</span>(pop<span class="op">.</span><span class="at">day</span>[hover])<span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (on<span class="op">.</span><span class="at">zip</span>) parts<span class="op">.</span><span class="fu">push</span>(<span class="vs">`postcode </span><span class="sc">${</span><span class="dv">8001</span> <span class="op">+</span> pop<span class="op">.</span><span class="at">zip</span>[hover] <span class="op">*</span> <span class="dv">3</span><span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>      second <span class="op">=</span> <span class="vs">`Person </span><span class="sc">${</span><span class="fu">num</span>(hover <span class="op">+</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs">: </span><span class="sc">${</span>parts<span class="op">.</span><span class="at">length</span> <span class="op">?</span> parts<span class="op">.</span><span class="fu">join</span>(<span class="st">", "</span>) <span class="op">:</span> <span class="st">"nothing known"</span><span class="sc">}</span><span class="vs"> - </span><span class="sc">${</span>g <span class="op">===</span> <span class="dv">1</span> <span class="op">?</span> <span class="st">"the only one with this combination"</span> <span class="op">:</span> <span class="vs">`shares it with </span><span class="sc">${</span><span class="fu">num</span>(g <span class="op">-</span> <span class="dv">1</span>)<span class="sc">}</span><span class="vs"> other</span><span class="sc">${</span>g <span class="op">===</span> <span class="dv">2</span> <span class="op">?</span> <span class="st">""</span> <span class="op">:</span> <span class="st">"s"</span><span class="sc">}</span><span class="vs">`</span><span class="sc">}</span><span class="vs">.`</span><span class="op">;</span></span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> {</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>      second <span class="op">=</span> sel<span class="op">.</span><span class="at">length</span> <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span>sel<span class="op">.</span><span class="fu">map</span>(a <span class="kw">=&gt;</span> a<span class="op">.</span><span class="at">label</span>)<span class="op">.</span><span class="fu">join</span>(<span class="st">" + "</span>)<span class="sc">}</span><span class="vs">: </span><span class="sc">${</span>others <span class="op">===</span> <span class="dv">0</span> <span class="op">?</span> <span class="st">"most people can be singled out."</span> <span class="op">:</span> <span class="vs">`the typical person shares their combination with </span><span class="sc">${</span><span class="fu">num</span>(others)<span class="sc">}</span><span class="vs"> other</span><span class="sc">${</span>others <span class="op">===</span> <span class="dv">1</span> <span class="op">?</span> <span class="st">""</span> <span class="op">:</span> <span class="st">"s"</span><span class="sc">}</span><span class="vs">.`</span><span class="sc">}</span><span class="vs">`</span></span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>        <span class="op">:</span> <span class="st">"Without any information, nobody can be singled out."</span><span class="op">;</span></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>    readout<span class="op">.</span><span class="fu">replaceChildren</span>(first<span class="op">,</span> <span class="fu">html</span><span class="vs">`&lt;div class="fig-counts"&gt;</span><span class="sc">${</span>second<span class="sc">}</span><span class="vs">&lt;/div&gt;`</span>)<span class="op">;</span></span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>    hint<span class="op">.</span><span class="at">textContent</span> <span class="op">=</span> <span class="vs">`Hover over (or tap) a square to see that person and, in gray, everyone who shares their combination. `</span> <span class="op">+</span></span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>      <span class="vs">`Simulated population with a realistic age structure and about one postcode per 2,500 people</span><span class="sc">${</span>n <span class="op">&gt;</span> <span class="dv">10000</span> <span class="op">?</span> <span class="vs">`; the first 10,000 of the </span><span class="sc">${</span><span class="fu">num</span>(n)<span class="sc">}</span><span class="vs"> people are shown`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">.`</span><span class="op">;</span></span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>  <span class="kw">function</span> <span class="fu">update</span>() { <span class="fu">compute</span>()<span class="op">;</span> <span class="fu">draw</span>()<span class="op">;</span> <span class="fu">show</span>()<span class="op">;</span> }</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> at <span class="op">=</span> e <span class="kw">=&gt;</span> {</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> r <span class="op">=</span> canvas<span class="op">.</span><span class="fu">getBoundingClientRect</span>()<span class="op">,</span> i <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">floor</span>((e<span class="op">.</span><span class="at">clientY</span> <span class="op">-</span> r<span class="op">.</span><span class="at">top</span>) <span class="op">/</span> cell) <span class="op">*</span> cols <span class="op">+</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">floor</span>((e<span class="op">.</span><span class="at">clientX</span> <span class="op">-</span> r<span class="op">.</span><span class="at">left</span>) <span class="op">/</span> cell)<span class="op">;</span></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> next <span class="op">=</span> i <span class="op">&gt;=</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> i <span class="op">&lt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(pop<span class="op">.</span><span class="at">n</span><span class="op">,</span> <span class="dv">10000</span>) <span class="op">?</span> i <span class="op">:</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (next <span class="op">!==</span> hover) { hover <span class="op">=</span> next<span class="op">;</span> <span class="fu">draw</span>()<span class="op">;</span> <span class="fu">show</span>()<span class="op">;</span> }</span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>  }<span class="op">;</span></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>  canvas<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">"pointermove"</span><span class="op">,</span> at)<span class="op">;</span></span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>  canvas<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">"pointerdown"</span><span class="op">,</span> at)<span class="op">;</span></span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>  canvas<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">"pointerleave"</span><span class="op">,</span> () <span class="kw">=&gt;</span> { hover <span class="op">=</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span> <span class="fu">draw</span>()<span class="op">;</span> <span class="fu">show</span>()<span class="op">;</span> })<span class="op">;</span></span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>  <span class="co">// redraw when the reader switches between light and dark mode</span></span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> obs <span class="op">=</span> <span class="kw">new</span> <span class="bu">MutationObserver</span>(draw)<span class="op">;</span></span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>  obs<span class="op">.</span><span class="fu">observe</span>(<span class="bu">document</span><span class="op">.</span><span class="at">body</span><span class="op">,</span> {<span class="dt">attributes</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">attributeFilter</span><span class="op">:</span> [<span class="st">"class"</span>]})<span class="op">;</span></span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>  invalidation<span class="op">.</span><span class="fu">then</span>(() <span class="kw">=&gt;</span> obs<span class="op">.</span><span class="fu">disconnect</span>())<span class="op">;</span></span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a>  <span class="fu">update</span>()<span class="op">;</span></span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="bu">root</span><span class="op">;</span></span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-reidentification-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.1: How combinations of harmless attributes single people out. Each square is one person in a simulated population. Choose which attributes a dataset contains about each person: people who are the only ones with their particular combination are highlighted. No single attribute identifies anyone, but combinations quickly do.
+</figcaption>
+</figure>
+</div>
+<p>The lesson is not that data can never be shared, but that “anonymized” is a claim to be checked, rather than a property to be taken for granted. Fortunately, privacy can also be protected by design. Data can be aggregated before they leave the device or the organization that holds them, statistical noise can be added in a controlled way so that nothing can be learned about any single individual, and models can be trained without the raw data ever being pooled in one place. We’ve seen an example in <a href="ch7.html" class="quarto-xref"><span>Chapter 7</span></a>: the decentralized DP3T protocol made it possible to notify contacts of infected people without anyone, including the health authorities, learning who had met whom.</p>
+</section>
+<section id="beneficence" class="level3">
+<h3 class="anchored" data-anchor-id="beneficence">Beneficence</h3>
+<p>Beneficence is the obligation to do good, that is, to act in the interest of others. For a physician, this means acting in the interest of the patient. For public health, it means acting in the interest of the population - and this is where digital epidemiology finds its justification.</p>
+<p>This principle is easy to overlook, because the risks of using data tend to be more visible than the risks of not using them. An outbreak that is detected a week later, or a safety signal that is missed, also has victims; they’re just much harder to see. At the beginning of the COVID-19 pandemic, Michelle Mello and Jason Wang argued that the question was not whether new digital data sources should be used to fight the pandemic, but how <span class="citation" data-cites="mello2020ethics">(<a href="references.html#ref-mello2020ethics" role="doc-biblioref">Mello and Wang 2020</a>)</span>.</p>
+<p>At the same time, beneficence requires that the benefit is real, and not just hoped for. A digital tool that doesn’t work cannot do good, no matter how good the intentions behind it. In a paper with Effy Vayena and colleagues, we argued that for this reason, methodological robustness is “an ethical, not just a scientific, requirement” <span class="citation" data-cites="vayena2015ethical">(<a href="references.html#ref-vayena2015ethical" role="doc-biblioref">Vayena et al. 2015</a>)</span>. The overestimation of flu activity by Google Flu Trends, which we discussed in <a href="ch8.html" class="quarto-xref"><span>Chapter 8</span></a>, is a reminder of what is at stake: wasted resources, and lost trust. And as we’ve seen in <a href="ch10.html" class="quarto-xref"><span>Chapter 10</span></a>, language models that identified the right condition in 95% of medical scenarios on their own did not help the members of the public who used them do any better than people without them <span class="citation" data-cites="bean2026clinical">(<a href="references.html#ref-bean2026clinical" role="doc-biblioref"><span class="nocase">Bean et al.</span> 2026</a>)</span>. Benefits have to be demonstrated, with the same rigor that we would apply to any other intervention in health.</p>
+</section>
+<section id="non-maleficence" class="level3">
+<h3 class="anchored" data-anchor-id="non-maleficence">Non-maleficence</h3>
+<p>Non-maleficence is the obligation not to cause harm, captured in the old medical maxim <em>first, do no harm</em>. In digital epidemiology, harm is rarely physical. It takes the form of stigma, discrimination, loss of privacy, or loss of trust. A tourist region falsely identified as the location of an outbreak may suffer financial losses, a community singled out as a source of disease may be stigmatized, and an individual falsely identified as infected may have their freedom of movement restricted <span class="citation" data-cites="vayena2015ethical">(<a href="references.html#ref-vayena2015ethical" role="doc-biblioref">Vayena et al. 2015</a>)</span>.</p>
+<p>An instructive example of a different kind came from Facebook. In January 2012, researchers manipulated the news feeds of 689,003 Facebook users for a week, showing some of them fewer positive posts and others fewer negative posts, to find out whether emotions spread through social networks <span class="citation" data-cites="kramer2014experimental">(<a href="references.html#ref-kramer2014experimental" role="doc-biblioref">Kramer et al. 2014</a>)</span>. They did, although the effects were very small. The users had agreed to Facebook’s terms of service, but none of them had been asked whether they wanted to take part in an experiment. After the study was published in 2014, the journal issued an editorial expression of concern, noting that the data collection may not have been fully consistent with the principles of informed consent and of allowing participants to opt out <span class="citation" data-cites="verma2014editorial">(<a href="references.html#ref-verma2014editorial" role="doc-biblioref">Verma 2014</a>)</span>. Whether the experiment caused any real harm is debatable. But it illustrates an important distinction: observing what people do is not the same as intervening in what they experience - a distinction we already encountered when we discussed observational studies and randomized trials in <a href="ch3.html" class="quarto-xref"><span>Chapter 3</span></a>.</p>
+<p>Harm can also come from tools that are deployed at scale without proper evaluation. A sepsis prediction model built into the electronic health record software used by hundreds of US hospitals turned out, when it was independently validated, to miss two thirds of sepsis cases, while raising an alert for 18% of all hospitalized patients <span class="citation" data-cites="wong2021external">(<a href="references.html#ref-wong2021external" role="doc-biblioref"><span class="nocase">Wong et al.</span> 2021</a>)</span>. Missed cases and false alarms are both harmful: the first directly, the second by teaching staff to ignore the alerts.</p>
+</section>
+<section id="justice" class="level3">
+<h3 class="anchored" data-anchor-id="justice">Justice</h3>
+<p>Justice, in this context, concerns the fair distribution of benefits and burdens. The Belmont Report pointed out that the Tuskegee study had placed the burdens of research on disadvantaged, rural Black men, to study a disease that is “by no means confined to that population” <span class="citation" data-cites="ncphs1979belmont">(<a href="references.html#ref-ncphs1979belmont" role="doc-biblioref">National Commission for the Protection of Human Subjects of Biomedical and Behavioral Research 1979</a>)</span>.</p>
+<p>In digital epidemiology, justice has two sides: who is represented in the data, and who benefits from what we learn from them. Digital data inherit the digital divide. People without smartphones, without internet access, or without the latest wearable devices are underrepresented or absent - and they are often the people with the greatest health needs. Biomedical research has a long history with this problem. In 2009, 96% of the participants in genome-wide association studies were of European descent; by 2016, this share had fallen to about 80%, mostly thanks to more studies in Asian populations, while the representation of people of African and Latin American ancestry, and of indigenous peoples, had barely changed <span class="citation" data-cites="popejoy2016genomics">(<a href="references.html#ref-popejoy2016genomics" role="doc-biblioref">Popejoy and Fullerton 2016</a>)</span>.</p>
+<p>Algorithms can also turn existing inequalities into seemingly objective decisions. A study in 2019 examined an algorithm that US health systems used to identify patients who would benefit from extra care <span class="citation" data-cites="obermeyer2019dissecting">(<a href="references.html#ref-obermeyer2019dissecting" role="doc-biblioref">Obermeyer et al. 2019</a>)</span>. The algorithm predicted future health care costs, assuming that patients who cost more are sicker. But because less money was spent on Black patients with the same level of illness, the algorithm systematically underestimated their needs. Correcting this would have increased the share of Black patients identified for extra help from 17.7% to 46.5%. Nobody had programmed the algorithm to discriminate - it learned to do so from data that reflected existing inequalities in access to care.</p>
+</section>
+</section>
+<section id="from-patients-to-populations" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="from-patients-to-populations"><span class="header-section-number">11.2</span> From patients to populations</h2>
+<p>The four principles were developed for clinical medicine and research, where the focus is on an individual patient or participant. Public health is different in important ways. It aims to improve the health of populations, often through measures taken by the state, and its benefits are often statistical: we may never know whose life was saved by an early warning. Conflicts between individual interests and the common good are therefore not the exception, but the rule - think of quarantine, which restricts the freedom of a few to protect many.</p>
+<p>To navigate such conflicts, James Childress - the same Childress - and colleagues proposed five conditions that should be met whenever a public health measure infringes on other important values, such as liberty or privacy <span class="citation" data-cites="childress2002public">(<a href="references.html#ref-childress2002public" role="doc-biblioref">Childress et al. 2002</a>)</span>:</p>
+<ul>
+<li><em>Effectiveness</em>: Is the measure likely to protect public health?</li>
+<li><em>Proportionality</em>: Do the expected benefits outweigh the values that are infringed?</li>
+<li><em>Necessity</em>: Is the infringement necessary to achieve the goal?</li>
+<li><em>Least infringement</em>: Is this the least intrusive way to achieve it?</li>
+<li><em>Public justification</em>: Can the measure be explained and justified to the people it affects?</li>
+</ul>
+<p>I find these conditions very useful for digital epidemiology, and we’ll come back to them in the cases below.</p>
+<p>With the rise of AI, many organizations have formulated ethical principles of their own. By 2019, there were already 84 sets of AI ethics guidelines, which largely converged on transparency, justice and fairness, non-maleficence, responsibility, and privacy, but differed considerably in how these should be interpreted and implemented <span class="citation" data-cites="jobin2019global">(<a href="references.html#ref-jobin2019global" role="doc-biblioref">Jobin et al. 2019</a>)</span>. Luciano Floridi and Josh Cowls showed that the principles of several prominent guidelines can be summarized by the four principles of biomedical ethics, plus a fifth one specific to AI: <em>explicability</em>, meaning that we should be able to understand how an AI system works, and who is accountable for it <span class="citation" data-cites="floridi2019unified">(<a href="references.html#ref-floridi2019unified" role="doc-biblioref">Floridi and Cowls 2019</a>)</span>. The World Health Organization has published six principles of its own for AI in health <span class="citation" data-cites="who2021ethics">(<a href="references.html#ref-who2021ethics" role="doc-biblioref">World Health Organization 2021</a>)</span>. But as Brent Mittelstadt has pointed out, principles alone cannot guarantee ethical AI <span class="citation" data-cites="mittelstadt2019principles">(<a href="references.html#ref-mittelstadt2019principles" role="doc-biblioref">Mittelstadt 2019</a>)</span>. Medicine can rely on common goals and a duty of care towards patients, a long professional history with established norms, proven ways of translating principles into practice, and mechanisms of accountability; the development of AI, by and large, has none of these.</p>
+<p>Finally, digital epidemiology raises some issues of its own. In the paper with Effy Vayena mentioned above, we highlighted three of them <span class="citation" data-cites="vayena2015ethical">(<a href="references.html#ref-vayena2015ethical" role="doc-biblioref">Vayena et al. 2015</a>)</span>. The first is <em>context sensitivity</em>: the same data can be acceptable to use in one context, but not in another. Tweets analyzed to improve public health are not the same as tweets analyzed to target advertising, and the obligations - including those of the companies that hold the data - differ accordingly. The second is the <em>nexus of ethics and methodology</em>: as discussed above, poor methods are an ethical problem, not just a scientific one. The third is <em>legitimacy</em>: it’s not enough to appeal to the common good. Digital epidemiology has to earn the trust of the people whose data it uses, through transparent procedures and mechanisms of accountability.</p>
+</section>
+<section id="thinking-through-cases" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="thinking-through-cases"><span class="header-section-number">11.3</span> Thinking through cases</h2>
+<p>Let’s now apply these ideas to some of the situations we’ve encountered in this book. For each of them, I’ll briefly describe the situation, and list arguments for and against, organized by the principles. I won’t tell you what I think the right answer is. The point is to practice weighing the arguments - and you’ll find that the answer often depends on the details.</p>
+<section id="tweets-for-public-health-surveillance" class="level3">
+<h3 class="anchored" data-anchor-id="tweets-for-public-health-surveillance">Tweets for public health surveillance</h3>
+<p>You want to track vaccine sentiment by collecting all public tweets that mention vaccines, as we’ve seen in <a href="ch8.html" class="quarto-xref"><span>Chapter 8</span></a>. You’ll classify them with a language model, and publish the trends over time.</p>
+<p><strong>Arguments for</strong></p>
+<ul>
+<li><em>Beneficence</em>: Changes in sentiment can be detected much faster and more cheaply than with surveys, which allows health authorities to respond early.</li>
+<li><em>Non-maleficence</em>: The analysis is aggregate, and no individual is contacted or singled out.</li>
+<li><em>Autonomy</em>: The tweets were posted publicly, and the platform’s terms of service allowed their use for research.</li>
+</ul>
+<p><strong>Arguments against</strong></p>
+<ul>
+<li><em>Autonomy</em>: Most people don’t expect their tweets to be used for research. In a survey of Twitter users, few were aware that researchers could use their public tweets, and most felt that researchers should ask for their consent <span class="citation" data-cites="fiesler2018participant">(<a href="references.html#ref-fiesler2018participant" role="doc-biblioref">Fiesler and Proferes 2018</a>)</span>.</li>
+<li><em>Non-maleficence</em>: Individual tweets can easily be found again by searching for their text, so quoting them can identify their authors - which matters much more if the topic is mental health or HIV than if it is vaccines.</li>
+<li><em>Justice</em>: Twitter users are not representative of the population, and conclusions drawn from them may overlook those who are not online.</li>
+<li><em>Justice</em>: Access to such data is controlled by companies, which decide who can do this kind of research, and who can’t - as the end of free research access to Twitter in 2023 showed <span class="citation" data-cites="salathe2025decentralized">(<a href="references.html#ref-salathe2025decentralized" role="doc-biblioref">Salathé and Mohanty 2025</a>)</span>.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Questions to think about
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Does it make a difference whether you only report aggregate trends, or also quote individual tweets?</li>
+<li>Would your answer change if the topic were mental health rather than vaccines?</li>
+<li>Should platforms have an obligation to make such data available for public health research?</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="contact-tracing-apps" class="level3">
+<h3 class="anchored" data-anchor-id="contact-tracing-apps">Contact tracing apps</h3>
+<p>During a pandemic, a government wants to launch a digital contact tracing app, as discussed in <a href="ch7.html" class="quarto-xref"><span>Chapter 7</span></a>. It has to decide whether using the app should be voluntary, and whether contact data should be stored centrally, where health authorities can use them, or only on people’s phones. In practice, much of this was decided by Apple and Google, whose operating systems determined what apps could and couldn’t do.</p>
+<p><strong>Arguments for</strong></p>
+<ul>
+<li><em>Beneficence</em>: Digital tracing can notify contacts much faster than manual tracing, which is critical for diseases that are transmitted before symptoms appear.</li>
+<li><em>Least infringement</em>: A voluntary, decentralized design achieves much of the benefit with minimal data, and without a central record of who met whom.</li>
+<li><em>Autonomy</em>: People decide for themselves whether to install the app, and whether to report a positive test.</li>
+</ul>
+<p><strong>Arguments against</strong></p>
+<ul>
+<li><em>Effectiveness</em>: The benefit depends on how many people use the app, and on whether the proximity it measures corresponds to the actual risk of transmission - which, for an airborne disease, it often doesn’t.</li>
+<li><em>Autonomy</em>: “Voluntary” may not be voluntary if employers, schools, or venues start requiring the app.</li>
+<li><em>Justice</em>: People without a recent smartphone, many of them older and at higher risk, can’t benefit.</li>
+<li><em>Legitimacy</em>: Several governments that wanted a centralized design ended up adopting the companies’ framework, because their apps couldn’t work well otherwise. Tamar Sharon has argued that the focus on privacy obscured a more important development: technology companies becoming de facto health policy makers <span class="citation" data-cites="sharon2021blind">(<a href="references.html#ref-sharon2021blind" role="doc-biblioref">Sharon 2020</a>)</span>.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Questions to think about
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Who should decide how a public health tool is designed: health authorities, or the companies that control the platforms it runs on?</li>
+<li>Is a more privacy-preserving but less effective app more ethical than a more effective but more intrusive one?</li>
+<li>Could a mandatory app ever be justified? Use the five conditions above to think it through.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="wastewater-surveillance-in-a-school-or-a-prison" class="level3">
+<h3 class="anchored" data-anchor-id="wastewater-surveillance-in-a-school-or-a-prison">Wastewater surveillance in a school or a prison</h3>
+<p>City-wide wastewater surveillance has proven its value, as we’ve seen in <a href="ch8.html" class="quarto-xref"><span>Chapter 8</span></a>. A boarding school, a prison, and a nursing home ask whether they could also monitor the sewer lines of their own buildings, to detect outbreaks early.</p>
+<p><strong>Arguments for</strong></p>
+<ul>
+<li><em>Beneficence</em>: These are settings where outbreaks spread quickly and residents may be vulnerable; early detection allows targeted testing.</li>
+<li><em>Least infringement</em>: Sampling sewage is far less intrusive than regularly testing every resident.</li>
+<li><em>Autonomy</em>: No samples are taken from any individual.</li>
+</ul>
+<p><strong>Arguments against</strong></p>
+<ul>
+<li><em>Autonomy</em>: The smaller the catchment, the closer the measurement comes to testing individuals without their consent. More than a decade ago, researchers analyzing the ethics of using wastewater to monitor illicit drug use pointed out that city-wide analyses raise few ethical concerns, whereas sampling small settings such as prisons, schools, or workplaces could harm the people in them <span class="citation" data-cites="hall2012analysis">(<a href="references.html#ref-hall2012analysis" role="doc-biblioref">Hall et al. 2012</a>)</span>.</li>
+<li><em>Non-maleficence</em>: A sample collected to detect a virus can also be tested for drugs, or for other things the residents might not want to reveal.</li>
+<li><em>Autonomy</em>: Prisoners can’t avoid using the toilets, and they have little power to object.</li>
+<li><em>Non-maleficence</em>: A school that is publicly identified as a hotspot may face stigma.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Questions to think about
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Where would you draw the line in terms of the size of the catchment?</li>
+<li>Who should see the results, and what should they be allowed to do with them?</li>
+<li>Does it matter whether the people being monitored have been informed, or whether they could opt out?</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="who-is-in-the-cohort" class="level3">
+<h3 class="anchored" data-anchor-id="who-is-in-the-cohort">Who is in the cohort?</h3>
+<p>You’re designing a digital cohort study on physical activity and heart health, as discussed in <a href="ch9.html" class="quarto-xref"><span>Chapter 9</span></a>. Recruiting participants through a smartphone app is fast and cheap, and they can contribute data from their own wearables.</p>
+<p><strong>Arguments for</strong></p>
+<ul>
+<li><em>Beneficence</em>: Large numbers of participants, and continuous, objective data, at a fraction of the cost of a traditional cohort.</li>
+<li><em>Autonomy</em>: Participants decide for themselves, can see their own data, and can withdraw easily.</li>
+</ul>
+<p><strong>Arguments against</strong></p>
+<ul>
+<li><em>Justice</em>: The people who own the latest smartphones and wearables tend to be younger and wealthier than the population as a whole. The findings may not apply to everyone, and the benefits of the resulting knowledge may flow mostly to those who were already better off.</li>
+<li><em>Autonomy</em>: Data from consumer devices often flow through company servers, under terms of service that few participants read.</li>
+<li><em>Justice</em>: Communities that have been exploited by research in the past have good reasons to be skeptical, which makes them harder to recruit, and further increases their underrepresentation.</li>
+</ul>
+<p>Correcting this takes deliberate effort. The All of Us Research Program set out from the start to include groups that have historically been underrepresented in biomedical research; by mid-2019, more than 80% of the 175,000 participants who had provided biospecimens came from such groups <span class="citation" data-cites="allofus2019all">(<a href="references.html#ref-allofus2019all" role="doc-biblioref">The All of Us Research Program Investigators 2019</a>)</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Questions to think about
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Is a study that only includes people with smartphones unethical, or just limited?</li>
+<li>Should funders require diverse recruitment, even if it makes studies slower and more expensive?</li>
+<li>What would a study need to do to earn the trust of communities that have been exploited by research in the past?</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="a-chatbot-for-study-participants" class="level3">
+<h3 class="anchored" data-anchor-id="a-chatbot-for-study-participants">A chatbot for study participants</h3>
+<p>The cohort from the previous case plans to use a chatbot based on a large language model to answer participants’ questions, send them personalized reminders, and explain the study to them, as discussed in <a href="ch9.html" class="quarto-xref"><span>Chapter 9</span></a>.</p>
+<p><strong>Arguments for</strong></p>
+<ul>
+<li><em>Beneficence</em>: A chatbot is available at any time, endlessly patient, and speaks many languages. In one study, health care professionals preferred a chatbot’s answers to patients’ questions over those of physicians in 78.6% of evaluations, and rated them as empathetic far more often <span class="citation" data-cites="ayers2023comparing">(<a href="references.html#ref-ayers2023comparing" role="doc-biblioref"><span class="nocase">Ayers et al.</span> 2023</a>)</span> - although the chatbot’s answers were also much longer, and the physicians had answered voluntarily, on a public online forum.</li>
+<li><em>Justice</em>: It could help participants with low health literacy, or those who don’t speak the language of the study team.</li>
+</ul>
+<p><strong>Arguments against</strong></p>
+<ul>
+<li><em>Beneficence</em>: Good answers in a test don’t guarantee better outcomes, as we’ve seen above <span class="citation" data-cites="bean2026clinical">(<a href="references.html#ref-bean2026clinical" role="doc-biblioref"><span class="nocase">Bean et al.</span> 2026</a>)</span>.</li>
+<li><em>Non-maleficence</em>: Language models can make mistakes that sound convincing, and participants may not be able to tell. And when a mistake causes harm, it’s not clear who is responsible.</li>
+<li><em>Justice</em>: Language models can reproduce biases in their training data. GPT-4, for example, was shown to produce clinical cases and diagnoses that stereotyped patients by race, ethnicity, and gender <span class="citation" data-cites="zack2024assessing">(<a href="references.html#ref-zack2024assessing" role="doc-biblioref"><span class="nocase">Zack et al.</span> 2024</a>)</span>.</li>
+<li><em>Autonomy</em>: Participants’ messages, which may contain sensitive health information, are sent to a cloud-based model. And some ethicists have started to ask whether a chatbot could not only explain a consent form, but obtain consent <span class="citation" data-cites="allen2024consent">(<a href="references.html#ref-allen2024consent" role="doc-biblioref">Allen et al. 2023</a>)</span>.</li>
+<li><em>Justice</em>: The most capable models are controlled by a handful of companies <span class="citation" data-cites="kraemer2025artificial">(<a href="references.html#ref-kraemer2025artificial" role="doc-biblioref"><span class="nocase">Kraemer et al.</span> 2025</a>)</span>, which can change or withdraw them at any time - making studies that depend on them hard to reproduce.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Questions to think about
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Should participants always know when they’re talking to a machine?</li>
+<li>Should a chatbot be allowed to explain a consent form? To obtain consent?</li>
+<li>If a chatbot gives better answers than an overworked study team on average, but occasionally makes a serious mistake, should it be used?</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="fighting-misinformation" class="level3">
+<h3 class="anchored" data-anchor-id="fighting-misinformation">Fighting misinformation</h3>
+<p>During an outbreak, false claims about a new vaccine spread widely on social media. A health authority is considering two options: asking the platforms to remove or demote posts that it considers misinformation, or deploying an AI chatbot that engages in conversation with people who believe the claims.</p>
+<p><strong>Arguments for</strong></p>
+<ul>
+<li><em>Non-maleficence</em>: Misinformation can cause real harm. False news spreads farther and faster than true news on social media <span class="citation" data-cites="vosoughi2018spread">(<a href="references.html#ref-vosoughi2018spread" role="doc-biblioref">Vosoughi et al. 2018</a>)</span>, and in a randomized experiment in the UK and the US, exposure to misinformation about COVID-19 vaccines reduced the share of people who said they would definitely get vaccinated by about six percentage points <span class="citation" data-cites="loomba2021measuring">(<a href="references.html#ref-loomba2021measuring" role="doc-biblioref">Loomba et al. 2021</a>)</span>.</li>
+<li><em>Beneficence</em>: Conversations can work. In one study, a few rounds of conversation with GPT-4 reduced participants’ belief in a conspiracy theory of their choice by about 20%, and the effect lasted at least two months <span class="citation" data-cites="costello2024durably">(<a href="references.html#ref-costello2024durably" role="doc-biblioref">Costello et al. 2024</a>)</span>.</li>
+</ul>
+<p><strong>Arguments against</strong></p>
+<ul>
+<li><em>Autonomy</em>: Who decides what counts as misinformation? Early in the COVID-19 pandemic, the WHO stated on social media that the virus was “NOT airborne” - and it didn’t officially use the word airborne until December 2021 <span class="citation" data-cites="lewis2022why">(<a href="references.html#ref-lewis2022why" role="doc-biblioref">Lewis 2022</a>)</span>, even though the evidence for aerosol transmission had been mounting since 2020, as we’ve seen in <a href="ch7.html" class="quarto-xref"><span>Chapter 7</span></a>. A policy of removing claims that contradicted the WHO would have removed claims that turned out to be correct.</li>
+<li><em>Non-maleficence</em>: Removing content can backfire, by fueling distrust, and by pushing conversations to places where they can no longer be observed.</li>
+<li><em>Non-maleficence</em>: The persuasive power of language models cuts both ways. In a 2023 test, several widely used language models readily produced convincing health disinformation when asked to <span class="citation" data-cites="menz2024current">(<a href="references.html#ref-menz2024current" role="doc-biblioref"><span class="nocase">Menz et al.</span> 2024</a>)</span>.</li>
+<li><em>Autonomy</em>: Is it acceptable for a government to deploy a machine designed to change people’s beliefs, even if those beliefs are false?</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Questions to think about
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Who should decide what counts as health misinformation, and how should that decision be revisited when the evidence changes?</li>
+<li>Is engaging people in conversation more respectful of their autonomy than removing content? Is it more effective?</li>
+<li>Would you feel differently if the chatbot were deployed by a company, rather than by a public health authority?</li>
+</ul>
+</div>
+</div>
+</section>
+</section>
+<section id="earning-trust" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="earning-trust"><span class="header-section-number">11.4</span> Earning trust</h2>
+<p>None of these cases has a simple answer, and you may well disagree with others who have thought about them just as carefully. That’s fine. What matters is that the questions are asked, ideally before a system is built, rather than after it has been deployed.</p>
+<p>If there’s one thread that runs through all of them, it’s trust. Public health depends on people’s willingness to share information, to follow advice, and to take part in studies - and that willingness depends on whether they trust those who are asking. Trust is earned slowly and lost quickly, and the long shadow of Tuskegee shows how long its loss can last. Digital epidemiology has given us remarkable new ways to see and understand the health of populations. Whether it lives up to its promise will depend not only on how good our methods are, but also on whether we use them in ways that people would find acceptable, if they knew what we were doing.</p>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-allen2024consent" class="csl-entry" role="listitem">
+Allen, Jemima Winifred, Brian D Earp, Julian Koplin, and Dominic Wilkinson. 2023. <span>“<span class="nocase">Consent-GPT: is it ethical to delegate procedural consent to conversational AI?</span>”</span> <em>Journal of Medical Ethics</em> 50 (2): 77–83. <a href="https://doi.org/10.1136/jme-2023-109347">https://doi.org/10.1136/jme-2023-109347</a>.
+</div>
+<div id="ref-ayers2023comparing" class="csl-entry" role="listitem">
+<span class="nocase">Ayers, John W., Adam Poliak, Mark Dredze, et al.</span> 2023. <span>“<span class="nocase">Comparing Physician and Artificial Intelligence Chatbot Responses to Patient Questions Posted to a Public Social Media Forum</span>.”</span> <em>JAMA Internal Medicine</em> 183 (6): 589. <a href="https://doi.org/10.1001/jamainternmed.2023.1838">https://doi.org/10.1001/jamainternmed.2023.1838</a>.
+</div>
+<div id="ref-bean2026clinical" class="csl-entry" role="listitem">
+<span class="nocase">Bean, Andrew M., Rebecca Elizabeth Payne, Guy Parsons, et al.</span> 2026. <span>“<span class="nocase">Reliability of LLMs as medical assistants for the general public: a randomized preregistered study</span>.”</span> <em>Nature Medicine</em> 32 (2): 609–15. <a href="https://doi.org/10.1038/s41591-025-04074-y">https://doi.org/10.1038/s41591-025-04074-y</a>.
+</div>
+<div id="ref-beauchamp2019principles" class="csl-entry" role="listitem">
+Beauchamp, Tom L., and James F. Childress. 2019. <em><span class="nocase">Principles of Biomedical Ethics</span></em>. 8th ed. Oxford University Press.
+</div>
+<div id="ref-childress2002public" class="csl-entry" role="listitem">
+Childress, James F., Ruth R. Faden, Ruth D. Gaare, et al. 2002. <span>“<span class="nocase">Public Health Ethics: Mapping the Terrain</span>.”</span> <em>Journal of Law, Medicine &amp; Ethics</em> 30 (2): 170–78. <a href="https://doi.org/10.1111/j.1748-720x.2002.tb00384.x">https://doi.org/10.1111/j.1748-720x.2002.tb00384.x</a>.
+</div>
+<div id="ref-costello2024durably" class="csl-entry" role="listitem">
+Costello, Thomas H., Gordon Pennycook, and David G. Rand. 2024. <span>“<span class="nocase">Durably reducing conspiracy beliefs through dialogues with AI</span>.”</span> <em>Science</em> 385 (6714). <a href="https://doi.org/10.1126/science.adq1814">https://doi.org/10.1126/science.adq1814</a>.
+</div>
+<div id="ref-fiesler2018participant" class="csl-entry" role="listitem">
+Fiesler, Casey, and Nicholas Proferes. 2018. <span>“<span class="nocase"><span>‘Participant’</span> Perceptions of Twitter Research Ethics</span>.”</span> <em>Social Media + Society</em> 4 (1). <a href="https://doi.org/10.1177/2056305118763366">https://doi.org/10.1177/2056305118763366</a>.
+</div>
+<div id="ref-floridi2019unified" class="csl-entry" role="listitem">
+Floridi, Luciano, and Josh Cowls. 2019. <span>“<span class="nocase">A Unified Framework of Five Principles for AI in Society</span>.”</span> <em>Harvard Data Science Review</em> 1 (1). <a href="https://doi.org/10.1162/99608f92.8cd550d1">https://doi.org/10.1162/99608f92.8cd550d1</a>.
+</div>
+<div id="ref-hall2012analysis" class="csl-entry" role="listitem">
+Hall, Wayne, Jeremy Prichard, Paul Kirkbride, et al. 2012. <span>“<span class="nocase">An analysis of ethical issues in using wastewater analysis to monitor illicit drug use</span>.”</span> <em>Addiction</em> 107 (10): 1767–73. <a href="https://doi.org/10.1111/j.1360-0443.2012.03887.x">https://doi.org/10.1111/j.1360-0443.2012.03887.x</a>.
+</div>
+<div id="ref-jobin2019global" class="csl-entry" role="listitem">
+Jobin, Anna, Marcello Ienca, and Effy Vayena. 2019. <span>“<span class="nocase">The global landscape of AI ethics guidelines</span>.”</span> <em>Nature Machine Intelligence</em> 1 (9): 389–99. <a href="https://doi.org/10.1038/s42256-019-0088-2">https://doi.org/10.1038/s42256-019-0088-2</a>.
+</div>
+<div id="ref-kraemer2025artificial" class="csl-entry" role="listitem">
+<span class="nocase">Kraemer, Moritz U. G., Joseph L.-H. Tsui, Serina Y. Chang, et al.</span> 2025. <span>“<span class="nocase">Artificial intelligence for modelling infectious disease epidemics</span>.”</span> <em>Nature</em> 638 (8051): 623–35. <a href="https://doi.org/10.1038/s41586-024-08564-w">https://doi.org/10.1038/s41586-024-08564-w</a>.
+</div>
+<div id="ref-kramer2014experimental" class="csl-entry" role="listitem">
+Kramer, Adam D. I., Jamie E. Guillory, and Jeffrey T. Hancock. 2014. <span>“<span class="nocase">Experimental evidence of massive-scale emotional contagion through social networks</span>.”</span> <em>Proceedings of the National Academy of Sciences</em> 111 (24): 8788–90. <a href="https://doi.org/10.1073/pnas.1320040111">https://doi.org/10.1073/pnas.1320040111</a>.
+</div>
+<div id="ref-lewis2022why" class="csl-entry" role="listitem">
+Lewis, Dyani. 2022. <span>“<span class="nocase">Why the WHO took two years to say COVID is airborne</span>.”</span> <em>Nature</em> 604 (7904): 26–31. <a href="https://doi.org/10.1038/d41586-022-00925-7">https://doi.org/10.1038/d41586-022-00925-7</a>.
+</div>
+<div id="ref-loomba2021measuring" class="csl-entry" role="listitem">
+Loomba, Sahil, Alexandre de Figueiredo, Simon J Piatek, Kristen de Graaf, and Heidi J Larson. 2021. <span>“Measuring the Impact of COVID-19 Vaccine Misinformation on Vaccination Intent in the UK and USA.”</span> <em>Nature Human Behaviour</em> 5 (3): 337–48.
+</div>
+<div id="ref-mello2020ethics" class="csl-entry" role="listitem">
+Mello, Michelle M., and C. Jason Wang. 2020. <span>“<span class="nocase">Ethics and governance for digital disease surveillance</span>.”</span> <em>Science</em> 368 (6494): 951–54. <a href="https://doi.org/10.1126/science.abb9045">https://doi.org/10.1126/science.abb9045</a>.
+</div>
+<div id="ref-menz2024current" class="csl-entry" role="listitem">
+<span class="nocase">Menz, Bradley D, Nicole M Kuderer, Stephen Bacchi, et al.</span> 2024. <span>“<span class="nocase">Current safeguards, risk mitigation, and transparency measures of large language models against the generation of health disinformation: repeated cross sectional analysis</span>.”</span> <em>BMJ</em> 384: e078538. <a href="https://doi.org/10.1136/bmj-2023-078538">https://doi.org/10.1136/bmj-2023-078538</a>.
+</div>
+<div id="ref-mittelstadt2019principles" class="csl-entry" role="listitem">
+Mittelstadt, Brent. 2019. <span>“<span class="nocase">Principles alone cannot guarantee ethical AI</span>.”</span> <em>Nature Machine Intelligence</em> 1 (11): 501–7. <a href="https://doi.org/10.1038/s42256-019-0114-4">https://doi.org/10.1038/s42256-019-0114-4</a>.
+</div>
+<div id="ref-ncphs1979belmont" class="csl-entry" role="listitem">
+National Commission for the Protection of Human Subjects of Biomedical and Behavioral Research. 1979. <em><span class="nocase">The Belmont Report: Ethical Principles and Guidelines for the Protection of Human Subjects of Research</span></em>. Federal Register 44(76): 23192. <a href="https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html">https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html</a>.
+</div>
+<div id="ref-obermeyer2019dissecting" class="csl-entry" role="listitem">
+Obermeyer, Ziad, Brian Powers, Christine Vogeli, and Sendhil Mullainathan. 2019. <span>“<span class="nocase">Dissecting racial bias in an algorithm used to manage the health of populations</span>.”</span> <em>Science</em> 366 (6464): 447–53. <a href="https://doi.org/10.1126/science.aax2342">https://doi.org/10.1126/science.aax2342</a>.
+</div>
+<div id="ref-popejoy2016genomics" class="csl-entry" role="listitem">
+Popejoy, Alice B., and Stephanie M. Fullerton. 2016. <span>“<span class="nocase">Genomics is failing on diversity</span>.”</span> <em>Nature</em> 538 (7624): 161–64. <a href="https://doi.org/10.1038/538161a">https://doi.org/10.1038/538161a</a>.
+</div>
+<div id="ref-rocher2019estimating" class="csl-entry" role="listitem">
+Rocher, Luc, Julien M. Hendrickx, and Yves-Alexandre de Montjoye. 2019. <span>“<span class="nocase">Estimating the success of re-identifications in incomplete datasets using generative models</span>.”</span> <em>Nature Communications</em> 10 (1). <a href="https://doi.org/10.1038/s41467-019-10933-3">https://doi.org/10.1038/s41467-019-10933-3</a>.
+</div>
+<div id="ref-salathe2025decentralized" class="csl-entry" role="listitem">
+Salathé, Marcel, and Sharada P. Mohanty. 2025. <em><span class="nocase">Decentralized Social Media and Artificial Intelligence in Digital Public Health Monitoring</span></em>. arXiv:2512.04232. <a href="https://arxiv.org/abs/2512.04232">https://arxiv.org/abs/2512.04232</a>.
+</div>
+<div id="ref-sharon2021blind" class="csl-entry" role="listitem">
+Sharon, Tamar. 2020. <span>“<span class="nocase">Blind-sided by privacy? Digital contact tracing, the Apple/Google API and big tech’s newfound role as global health policy makers</span>.”</span> <em>Ethics and Information Technology</em> 23 (S1): 45–57. <a href="https://doi.org/10.1007/s10676-020-09547-x">https://doi.org/10.1007/s10676-020-09547-x</a>.
+</div>
+<div id="ref-allofus2019all" class="csl-entry" role="listitem">
+The All of Us Research Program Investigators. 2019. <span>“<span>The <span>‘All of Us’</span> Research Program</span>.”</span> <em>New England Journal of Medicine</em> 381 (7): 668–76. <a href="https://doi.org/10.1056/nejmsr1809937">https://doi.org/10.1056/nejmsr1809937</a>.
+</div>
+<div id="ref-vayena2015ethical" class="csl-entry" role="listitem">
+Vayena, Effy, Marcel Salathé, Lawrence C. Madoff, and John S. Brownstein. 2015. <span>“<span class="nocase">Ethical Challenges of Big Data in Public Health</span>.”</span> <em>PLOS Computational Biology</em> 11 (2): e1003904. <a href="https://doi.org/10.1371/journal.pcbi.1003904">https://doi.org/10.1371/journal.pcbi.1003904</a>.
+</div>
+<div id="ref-verma2014editorial" class="csl-entry" role="listitem">
+Verma, Inder M. 2014. <span>“<span class="nocase">Editorial Expression of Concern: Experimental evidence of massive-scale emotional contagion through social networks</span>.”</span> <em>Proceedings of the National Academy of Sciences</em> 111 (29): 10779–79. <a href="https://doi.org/10.1073/pnas.1412469111">https://doi.org/10.1073/pnas.1412469111</a>.
+</div>
+<div id="ref-vosoughi2018spread" class="csl-entry" role="listitem">
+Vosoughi, Soroush, Deb Roy, and Sinan Aral. 2018. <span>“The Spread of True and False News Online.”</span> <em>Science</em> 359 (6380): 1146–51.
+</div>
+<div id="ref-wong2021external" class="csl-entry" role="listitem">
+<span class="nocase">Wong, Andrew, Erkin Otles, John P. Donnelly, et al.</span> 2021. <span>“<span class="nocase">External Validation of a Widely Implemented Proprietary Sepsis Prediction Model in Hospitalized Patients</span>.”</span> <em>JAMA Internal Medicine</em> 181 (8): 1065. <a href="https://doi.org/10.1001/jamainternmed.2021.2626">https://doi.org/10.1001/jamainternmed.2021.2626</a>.
+</div>
+<div id="ref-who2021ethics" class="csl-entry" role="listitem">
+World Health Organization. 2021. <em><span class="nocase">Ethics and governance of artificial intelligence for health: WHO guidance</span></em>. World Health Organization. <a href="https://www.who.int/publications/i/item/9789240029200">https://www.who.int/publications/i/item/9789240029200</a>.
+</div>
+<div id="ref-zack2024assessing" class="csl-entry" role="listitem">
+<span class="nocase">Zack, Travis, Eric Lehman, Mirac Suzgun, et al.</span> 2024. <span>“<span class="nocase">Assessing the potential of GPT-4 to perpetuate racial and gender biases in health care: a model evaluation study</span>.”</span> <em>The Lancet Digital Health</em> 6 (1): e12–22. <a href="https://doi.org/10.1016/s2589-7500(23)00225-x">https://doi.org/10.1016/s2589-7500(23)00225-x</a>.
+</div>
+</div>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><a href="https://www.cdc.gov/tuskegee/about/index.html">https://www.cdc.gov/tuskegee/about/index.html</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
 
 </main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImltcG9ydCB7cGFsZXR0ZSBhcyByaWRQYWx9IGZyb20gXCIuL2ludGVyYWN0aXZlL2Jvb2twbG90LmpzXCJcbmltcG9ydCB7c2VnbWVudGVkIGFzIHJpZFNlZ30gZnJvbSBcIi4vaW50ZXJhY3RpdmUvYm9va3VpLmpzXCJcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InJpZFBvcHMgPSB7XG4gIC8vIG9uZSBzaW11bGF0ZWQgcG9wdWxhdGlvbiBwZXIgc2l6ZSwgYWx3YXlzIHRoZSBzYW1lIChmaXhlZCBzZWVkKVxuICBjb25zdCBtYWtlID0gbiA9PiB7XG4gICAgY29uc3Qgcm5nID0gZDMucmFuZG9tTGNnKDIwMjYgKyBuKSwgbm9ybSA9IGQzLnJhbmRvbU5vcm1hbC5zb3VyY2Uocm5nKSgwLCAwLjYpO1xuICAgIGNvbnN0IGFnZUN1bSA9IGQzLmN1bXN1bShkMy5yYW5nZSgxMDApLm1hcChhID0+IGEgPCA2MCA/IDEgOiBNYXRoLm1heCgwLjAzLCAxIC0gKGEgLSA2MCkgLyA0MCkpKTtcbiAgICBjb25zdCBueiA9IE1hdGgubWF4KDEsIE1hdGgucm91bmQobiAvIDI1MDApKTtcbiAgICBjb25zdCB6aXBDdW0gPSBkMy5jdW1zdW0oZDMucmFuZ2UobnopLm1hcCgoKSA9PiBNYXRoLmV4cChub3JtKCkpKSk7XG4gICAgY29uc3QgcGljayA9IGN1bSA9PiBNYXRoLm1pbihjdW0ubGVuZ3RoIC0gMSwgZDMuYmlzZWN0UmlnaHQoY3VtLCBybmcoKSAqIGN1bVtjdW0ubGVuZ3RoIC0gMV0pKTtcbiAgICBjb25zdCBzZXggPSBuZXcgVWludDhBcnJheShuKSwgYWdlID0gbmV3IFVpbnQ4QXJyYXkobiksIGRheSA9IG5ldyBVaW50MTZBcnJheShuKSwgemlwID0gbmV3IFVpbnQxNkFycmF5KG4pO1xuICAgIGZvciAobGV0IGkgPSAwOyBpIDwgbjsgaSsrKSB7IHNleFtpXSA9IHJuZygpIDwgMC41ID8gMSA6IDA7IGFnZVtpXSA9IHBpY2soYWdlQ3VtKTsgZGF5W2ldID0gTWF0aC5mbG9vcihybmcoKSAqIDM2NSk7IHppcFtpXSA9IHBpY2soemlwQ3VtKTsgfVxuICAgIHJldHVybiB7biwgbnosIHNleCwgYWdlLCBkYXksIHppcH07XG4gIH07XG4gIC8vIG1hZGUgd2hlbiBmaXJzdCBuZWVkZWQsIHNvIHRoZSBwYWdlIGRvZXNuJ3Qgc2ltdWxhdGUgYSBtaWxsaW9uIHBlb3BsZSB1cCBmcm9udFxuICBjb25zdCBjYWNoZSA9IG5ldyBNYXAoKTtcbiAgcmV0dXJuIG4gPT4geyBpZiAoIWNhY2hlLmhhcyhuKSkgY2FjaGUuc2V0KG4sIG1ha2UobikpOyByZXR1cm4gY2FjaGUuZ2V0KG4pOyB9O1xufVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoie1xuICBjb25zdCBhdHRycyA9IFt7a2V5OiBcInNleFwiLCBsYWJlbDogXCJTZXhcIn0sIHtrZXk6IFwiYWdlXCIsIGxhYmVsOiBcIlllYXIgb2YgYmlydGhcIn0sIHtrZXk6IFwiZGF5XCIsIGxhYmVsOiBcIkJpcnRoZGF5XCJ9LCB7a2V5OiBcInppcFwiLCBsYWJlbDogXCJQb3N0Y29kZVwifV07XG4gIGNvbnN0IG9uID0ge3NleDogdHJ1ZSwgYWdlOiB0cnVlLCBkYXk6IGZhbHNlLCB6aXA6IGZhbHNlfTtcbiAgY29uc3QgbnVtID0gZDMuZm9ybWF0KFwiLFwiKSwgZGF5TmFtZSA9IGQgPT4gZDMudGltZUZvcm1hdChcIiUtZCAlQlwiKShuZXcgRGF0ZSgyMDAxLCAwLCAxICsgZCkpO1xuICBjb25zdCBwY3QgPSB2ID0+IHYgPT09IDAgPyBcIjAlXCIgOiB2IDwgMC4wMSA/IFwibGVzcyB0aGFuIDElXCIgOiBkMy5mb3JtYXQoXCIuMCVcIikodik7XG4gIGxldCBwb3AsIGtleSwgZ3JvdXAsIGhvdmVyID0gLTEsIGNvbHMgPSAxMDAsIGNlbGwgPSA2O1xuXG4gIGNvbnN0IHN3aXRjaGVzID0gYXR0cnMubWFwKGEgPT4ge1xuICAgIGNvbnN0IGlucHV0ID0gaHRtbGA8aW5wdXQgdHlwZT1cImNoZWNrYm94XCI+YDtcbiAgICBpbnB1dC5jaGVja2VkID0gb25bYS5rZXldO1xuICAgIGlucHV0LmFkZEV2ZW50TGlzdGVuZXIoXCJpbnB1dFwiLCAoKSA9PiB7IG9uW2Eua2V5XSA9IGlucHV0LmNoZWNrZWQ7IHVwZGF0ZSgpOyB9KTtcbiAgICByZXR1cm4gaHRtbGA8bGFiZWwgY2xhc3M9XCJ0ZC1zd2l0Y2hcIj4ke2lucHV0fTxzcGFuPiR7YS5sYWJlbH08L3NwYW4+PC9sYWJlbD5gO1xuICB9KTtcbiAgY29uc3QgcGVvcGxlID0gcmlkU2VnKHtsYWJlbDogXCJQZW9wbGVcIiwgb3B0aW9uczogWzEwMDAwLCAxMDAwMDAsIDEwMDAwMDBdLm1hcCh2ID0+ICh7bGFiZWw6IG51bSh2KSwgdmFsdWU6IHZ9KSksIHZhbHVlOiAxMDAwMH0pO1xuICBwZW9wbGUuYWRkRXZlbnRMaXN0ZW5lcihcImlucHV0XCIsICgpID0+IHsgaG92ZXIgPSAtMTsgdXBkYXRlKCk7IH0pO1xuICBjb25zdCByZWFkb3V0ID0gaHRtbGA8ZGl2IGNsYXNzPVwiZmlnLXJlYWRvdXQgcmlkLXJlYWRvdXRcIj48L2Rpdj5gO1xuICBjb25zdCBjYW52YXMgPSBodG1sYDxjYW52YXMgY2xhc3M9XCJyaWQtZ3JpZFwiIGFyaWEtbGFiZWw9XCJHcmlkIG9mIHNxdWFyZXMsIG9uZSBwZXIgcGVyc29uOyBwZW9wbGUgd2l0aCBhIHVuaXF1ZSBjb21iaW5hdGlvbiBhcmUgaGlnaGxpZ2h0ZWRcIj48L2NhbnZhcz5gO1xuICBjb25zdCBoaW50ID0gaHRtbGA8ZGl2IGNsYXNzPVwiYmstaGludFwiPjwvZGl2PmA7XG4gIGNvbnN0IHJvb3QgPSBodG1sYDxkaXYgY2xhc3M9XCJiay1maWd1cmVcIj48ZGl2IGNsYXNzPVwiYmstdG9vbGJhciByaWQtc3dpdGNoZXNcIj4ke3N3aXRjaGVzfTwvZGl2PjxkaXYgY2xhc3M9XCJiay10b29sYmFyXCI+JHtwZW9wbGV9PC9kaXY+JHtyZWFkb3V0fSR7Y2FudmFzfSR7aGludH08L2Rpdj5gO1xuXG4gIGZ1bmN0aW9uIGNvbXB1dGUoKSB7XG4gICAgcG9wID0gcmlkUG9wcyhwZW9wbGUudmFsdWUpO1xuICAgIGNvbnN0IHtuLCBuen0gPSBwb3AsIGNvdW50cyA9IG5ldyBNYXAoKTtcbiAgICBrZXkgPSBuZXcgRmxvYXQ2NEFycmF5KG4pO1xuICAgIGZvciAobGV0IGkgPSAwOyBpIDwgbjsgaSsrKSB7XG4gICAgICBsZXQgayA9IDA7XG4gICAgICBpZiAob24uc2V4KSBrID0gayAqIDIgKyBwb3Auc2V4W2ldO1xuICAgICAgaWYgKG9uLmFnZSkgayA9IGsgKiAxMDAgKyBwb3AuYWdlW2ldO1xuICAgICAgaWYgKG9uLmRheSkgayA9IGsgKiAzNjUgKyBwb3AuZGF5W2ldO1xuICAgICAgaWYgKG9uLnppcCkgayA9IGsgKiBueiArIHBvcC56aXBbaV07XG4gICAgICBrZXlbaV0gPSBrO1xuICAgICAgY291bnRzLnNldChrLCAoY291bnRzLmdldChrKSB8fCAwKSArIDEpO1xuICAgIH1cbiAgICBncm91cCA9IG5ldyBJbnQzMkFycmF5KG4pO1xuICAgIGZvciAobGV0IGkgPSAwOyBpIDwgbjsgaSsrKSBncm91cFtpXSA9IGNvdW50cy5nZXQoa2V5W2ldKTtcbiAgfVxuXG4gIC8vIG9uZSBzcXVhcmUgcGVyIHBlcnNvbiAoYXQgbW9zdCAxMCwwMDAgc2hvd24pOyB1bmlxdWUgcGVvcGxlIGluIHRoZSBhY2NlbnQgY29sb3JcbiAgZnVuY3Rpb24gZHJhdygpIHtcbiAgICAvLyB0aGUgdGV4dCBjb2xvciAodXNlZCBmb3IgdGhlIGdyYXkgc3F1YXJlcykgaXMgb25seSBrbm93biBvbmNlIHRoZSBmaWd1cmUgaXMgb24gdGhlIHBhZ2VcbiAgICBpZiAoIXJvb3QuaXNDb25uZWN0ZWQpIHsgcmVxdWVzdEFuaW1hdGlvbkZyYW1lKGRyYXcpOyByZXR1cm47IH1cbiAgICBjb25zdCBtID0gTWF0aC5taW4ocG9wLm4sIDEwMDAwKSwgdyA9IE1hdGgubWluKHdpZHRoLCA2NDApLCB3aWRlID0gdyA+PSA0ODA7XG4gICAgY29scyA9IG0gPD0gMTAwMCA/ICh3aWRlID8gNTAgOiA0MCkgOiAod2lkZSA/IDEyNSA6IDEwMCk7IGNlbGwgPSB3IC8gY29scztcbiAgICBjb25zdCBoID0gTWF0aC5jZWlsKG0gLyBjb2xzKSAqIGNlbGwsIGRwciA9IHdpbmRvdy5kZXZpY2VQaXhlbFJhdGlvIHx8IDEsIGdhcCA9IGNlbGwgPj0gNSA/IDEgOiBjZWxsID49IDMgPyAwLjUgOiAwO1xuICAgIGNhbnZhcy53aWR0aCA9IE1hdGgucm91bmQodyAqIGRwcik7IGNhbnZhcy5oZWlnaHQgPSBNYXRoLnJvdW5kKGggKiBkcHIpO1xuICAgIGNhbnZhcy5zdHlsZS53aWR0aCA9IGAke3d9cHhgOyBjYW52YXMuc3R5bGUuaGVpZ2h0ID0gYCR7aH1weGA7XG4gICAgY29uc3QgY3R4ID0gY2FudmFzLmdldENvbnRleHQoXCIyZFwiKSwgZmcgPSBnZXRDb21wdXRlZFN0eWxlKHJvb3QpLmNvbG9yO1xuICAgIGN0eC5zZXRUcmFuc2Zvcm0oZHByLCAwLCAwLCBkcHIsIDAsIDApO1xuICAgIGN0eC5jbGVhclJlY3QoMCwgMCwgdywgaCk7XG4gICAgY29uc3QgaGsgPSBob3ZlciA+PSAwID8ga2V5W2hvdmVyXSA6IG51bGw7XG4gICAgZm9yIChsZXQgaSA9IDA7IGkgPCBtOyBpKyspIHtcbiAgICAgIGNvbnN0IHVuaXF1ZSA9IGdyb3VwW2ldID09PSAxLCBzYW1lID0gaGsgIT09IG51bGwgJiYga2V5W2ldID09PSBoaztcbiAgICAgIGN0eC5nbG9iYWxBbHBoYSA9IHVuaXF1ZSA/IDEgOiBzYW1lID8gMC43NSA6IDAuMTY7XG4gICAgICBjdHguZmlsbFN0eWxlID0gdW5pcXVlID8gcmlkUGFsWzFdIDogZmc7XG4gICAgICBjdHguZmlsbFJlY3QoKGkgJSBjb2xzKSAqIGNlbGwsIE1hdGguZmxvb3IoaSAvIGNvbHMpICogY2VsbCwgY2VsbCAtIGdhcCwgY2VsbCAtIGdhcCk7XG4gICAgfVxuICAgIGlmIChob3ZlciA+PSAwKSB7XG4gICAgICBjdHguZ2xvYmFsQWxwaGEgPSAxOyBjdHguc3Ryb2tlU3R5bGUgPSBmZzsgY3R4LmxpbmVXaWR0aCA9IDI7XG4gICAgICBjdHguc3Ryb2tlUmVjdCgoaG92ZXIgJSBjb2xzKSAqIGNlbGwgLSAyLCBNYXRoLmZsb29yKGhvdmVyIC8gY29scykgKiBjZWxsIC0gMiwgY2VsbCAtIGdhcCArIDQsIGNlbGwgLSBnYXAgKyA0KTtcbiAgICB9XG4gICAgY3R4Lmdsb2JhbEFscGhhID0gMTtcbiAgfVxuXG4gIGZ1bmN0aW9uIHNob3coKSB7XG4gICAgY29uc3QgbiA9IHBvcC5uLCBzZWwgPSBhdHRycy5maWx0ZXIoYSA9PiBvblthLmtleV0pO1xuICAgIGxldCB1ID0gMDtcbiAgICBmb3IgKGxldCBpID0gMDsgaSA8IG47IGkrKykgaWYgKGdyb3VwW2ldID09PSAxKSB1Kys7XG4gICAgY29uc3Qgb3RoZXJzID0gZDMubWVkaWFuKGdyb3VwKSAtIDE7XG4gICAgY29uc3QgZmlyc3QgPSBzZWwubGVuZ3RoXG4gICAgICA/IGh0bWxgPGRpdj48c3Ryb25nPiR7bnVtKHUpfTwvc3Ryb25nPiBvZiAke251bShuKX0gcGVvcGxlICgke3BjdCh1IC8gbil9KSAke3UgPT09IDEgPyBcImlzIHRoZSBvbmx5IG9uZVwiIDogXCJhcmUgdGhlIG9ubHkgb25lc1wifSB3aXRoIHRoZWlyIGNvbWJpbmF0aW9uLjwvZGl2PmBcbiAgICAgIDogaHRtbGA8ZGl2PkNob29zZSB3aGF0IHRoZSBkYXRhc2V0IGNvbnRhaW5zIGFib3V0IGVhY2ggcGVyc29uLjwvZGl2PmA7XG4gICAgbGV0IHNlY29uZDtcbiAgICBpZiAoaG92ZXIgPj0gMCkge1xuICAgICAgY29uc3QgZyA9IGdyb3VwW2hvdmVyXSwgeWVhciA9IDIwMjYgLSBwb3AuYWdlW2hvdmVyXSwgcGFydHMgPSBbXTtcbiAgICAgIGlmIChvbi5zZXgpIHBhcnRzLnB1c2gocG9wLnNleFtob3Zlcl0gPyBcIndvbWFuXCIgOiBcIm1hblwiKTtcbiAgICAgIGlmIChvbi5hZ2UgJiYgb24uZGF5KSBwYXJ0cy5wdXNoKGBib3JuICR7ZGF5TmFtZShwb3AuZGF5W2hvdmVyXSl9ICR7eWVhcn1gKTtcbiAgICAgIGVsc2UgaWYgKG9uLmFnZSkgcGFydHMucHVzaChgYm9ybiBpbiAke3llYXJ9YCk7XG4gICAgICBlbHNlIGlmIChvbi5kYXkpIHBhcnRzLnB1c2goYGJpcnRoZGF5ICR7ZGF5TmFtZShwb3AuZGF5W2hvdmVyXSl9YCk7XG4gICAgICBpZiAob24uemlwKSBwYXJ0cy5wdXNoKGBwb3N0Y29kZSAkezgwMDEgKyBwb3AuemlwW2hvdmVyXSAqIDN9YCk7XG4gICAgICBzZWNvbmQgPSBgUGVyc29uICR7bnVtKGhvdmVyICsgMSl9OiAke3BhcnRzLmxlbmd0aCA/IHBhcnRzLmpvaW4oXCIsIFwiKSA6IFwibm90aGluZyBrbm93blwifSAtICR7ZyA9PT0gMSA/IFwidGhlIG9ubHkgb25lIHdpdGggdGhpcyBjb21iaW5hdGlvblwiIDogYHNoYXJlcyBpdCB3aXRoICR7bnVtKGcgLSAxKX0gb3RoZXIke2cgPT09IDIgPyBcIlwiIDogXCJzXCJ9YH0uYDtcbiAgICB9IGVsc2Uge1xuICAgICAgc2Vjb25kID0gc2VsLmxlbmd0aCA/IGAke3NlbC5tYXAoYSA9PiBhLmxhYmVsKS5qb2luKFwiICsgXCIpfTogJHtvdGhlcnMgPT09IDAgPyBcIm1vc3QgcGVvcGxlIGNhbiBiZSBzaW5nbGVkIG91dC5cIiA6IGB0aGUgdHlwaWNhbCBwZXJzb24gc2hhcmVzIHRoZWlyIGNvbWJpbmF0aW9uIHdpdGggJHtudW0ob3RoZXJzKX0gb3RoZXIke290aGVycyA9PT0gMSA/IFwiXCIgOiBcInNcIn0uYH1gXG4gICAgICAgIDogXCJXaXRob3V0IGFueSBpbmZvcm1hdGlvbiwgbm9ib2R5IGNhbiBiZSBzaW5nbGVkIG91dC5cIjtcbiAgICB9XG4gICAgcmVhZG91dC5yZXBsYWNlQ2hpbGRyZW4oZmlyc3QsIGh0bWxgPGRpdiBjbGFzcz1cImZpZy1jb3VudHNcIj4ke3NlY29uZH08L2Rpdj5gKTtcbiAgICBoaW50LnRleHRDb250ZW50ID0gYEhvdmVyIG92ZXIgKG9yIHRhcCkgYSBzcXVhcmUgdG8gc2VlIHRoYXQgcGVyc29uIGFuZCwgaW4gZ3JheSwgZXZlcnlvbmUgd2hvIHNoYXJlcyB0aGVpciBjb21iaW5hdGlvbi4gYCArXG4gICAgICBgU2ltdWxhdGVkIHBvcHVsYXRpb24gd2l0aCBhIHJlYWxpc3RpYyBhZ2Ugc3RydWN0dXJlIGFuZCBhYm91dCBvbmUgcG9zdGNvZGUgcGVyIDIsNTAwIHBlb3BsZSR7biA+IDEwMDAwID8gYDsgdGhlIGZpcnN0IDEwLDAwMCBvZiB0aGUgJHtudW0obil9IHBlb3BsZSBhcmUgc2hvd25gIDogXCJcIn0uYDtcbiAgfVxuXG4gIGZ1bmN0aW9uIHVwZGF0ZSgpIHsgY29tcHV0ZSgpOyBkcmF3KCk7IHNob3coKTsgfVxuICBjb25zdCBhdCA9IGUgPT4ge1xuICAgIGNvbnN0IHIgPSBjYW52YXMuZ2V0Qm91bmRpbmdDbGllbnRSZWN0KCksIGkgPSBNYXRoLmZsb29yKChlLmNsaWVudFkgLSByLnRvcCkgLyBjZWxsKSAqIGNvbHMgKyBNYXRoLmZsb29yKChlLmNsaWVudFggLSByLmxlZnQpIC8gY2VsbCk7XG4gICAgY29uc3QgbmV4dCA9IGkgPj0gMCAmJiBpIDwgTWF0aC5taW4ocG9wLm4sIDEwMDAwKSA/IGkgOiAtMTtcbiAgICBpZiAobmV4dCAhPT0gaG92ZXIpIHsgaG92ZXIgPSBuZXh0OyBkcmF3KCk7IHNob3coKTsgfVxuICB9O1xuICBjYW52YXMuYWRkRXZlbnRMaXN0ZW5lcihcInBvaW50ZXJtb3ZlXCIsIGF0KTtcbiAgY2FudmFzLmFkZEV2ZW50TGlzdGVuZXIoXCJwb2ludGVyZG93blwiLCBhdCk7XG4gIGNhbnZhcy5hZGRFdmVudExpc3RlbmVyKFwicG9pbnRlcmxlYXZlXCIsICgpID0+IHsgaG92ZXIgPSAtMTsgZHJhdygpOyBzaG93KCk7IH0pO1xuICAvLyByZWRyYXcgd2hlbiB0aGUgcmVhZGVyIHN3aXRjaGVzIGJldHdlZW4gbGlnaHQgYW5kIGRhcmsgbW9kZVxuICBjb25zdCBvYnMgPSBuZXcgTXV0YXRpb25PYnNlcnZlcihkcmF3KTtcbiAgb2JzLm9ic2VydmUoZG9jdW1lbnQuYm9keSwge2F0dHJpYnV0ZXM6IHRydWUsIGF0dHJpYnV0ZUZpbHRlcjogW1wiY2xhc3NcIl19KTtcbiAgaW52YWxpZGF0aW9uLnRoZW4oKCkgPT4gb2JzLmRpc2Nvbm5lY3QoKSk7XG4gIHVwZGF0ZSgpO1xuICByZXR1cm4gcm9vdDtcbn1cbiJ9XX0=
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
