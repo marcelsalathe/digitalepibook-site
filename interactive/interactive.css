@@ -346,3 +346,8 @@ body.quarto-dark .dp-alert { color: #ff7a5e; }
 .dp-sig i { display: block; width: 3px; border-radius: 1px; background: currentColor; opacity: 0.2; }
 .dp-sig i.on { opacity: 0.8; }
 .dp-figure .bk-seg-wrap { flex-wrap: wrap; row-gap: 0.35rem; }
+
+/* ---------- Wastewater figure (ch8) ---------- */
+.wwf-wrap { position: relative; display: inline-block; max-width: 100%; }
+.wwf-wrap svg { display: block; }
+.wwf-marker { position: absolute; top: 6px; bottom: 54px; width: 1.5px; margin-left: -0.75px; background: currentColor; opacity: 0.45; pointer-events: none; }
