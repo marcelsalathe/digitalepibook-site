@@ -353,3 +353,23 @@ body.quarto-dark .dp-alert { color: #ff7a5e; }
 .wwf-marker { position: absolute; top: 6px; bottom: 54px; width: 1.5px; margin-left: -0.75px; background: currentColor; opacity: 0.45; pointer-events: none; }
 .tg-key { flex-wrap: wrap; margin: 0.1rem 0 0.4rem 0; gap: 0.2rem 0.9rem; }
 .tg-key i { width: 1.3rem; height: 4px; border-radius: 1px; }
+
+/* ---------- Next-word demo (ch10) ---------- */
+.ntp-sentence { font-size: 1.1rem; margin: 0.6rem 0 0.5rem; min-height: 1.6em; }
+.ntp-picked { color: #fc4f30; }
+body.quarto-dark .ntp-picked { color: #ff7a5e; }
+.ntp-blank { opacity: 0.4; }
+.ntp-bars { display: grid; gap: 0.22rem; max-width: 560px; }
+.ntp-row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 3.6rem; align-items: center; gap: 0.6rem; font-size: 0.9rem; }
+.ntp-word { text-align: right; }
+.ntp-row.ntp-last .ntp-word { font-weight: 700; }
+.ntp-track { height: 0.85rem; background: var(--ctl-tint); border-radius: 3px; overflow: hidden; }
+.ntp-track i { display: block; height: 100%; border-radius: 3px; transition: width 0.15s; }
+.ntp-p { font-variant-numeric: tabular-nums; font-size: 0.82rem; opacity: 0.75; }
+.ntp-history { margin: 0.6rem 0 0.2rem; font-size: 0.88rem; min-height: 1.6em; }
+.ntp-step { font-size: 0.82rem; opacity: 0.7; margin-bottom: 0.15rem; }
+.ntp-earlier { opacity: 0.85; margin: 0.1rem 0; }
+.ntp-hlabel { opacity: 0.75; margin-right: 0.2rem; }
+@media (max-width: 520px) { .ntp-row { grid-template-columns: 7.5rem minmax(0, 1fr) 3.2rem; font-size: 0.82rem; } }
+.aic-readout { min-height: 3.2em; }
+.aic-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
