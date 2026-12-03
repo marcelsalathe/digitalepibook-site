@@ -105,3 +105,41 @@ export function dragX(area, {getChart, onChange, getValue, step}) {
 
 // Short line of help under a chart.
 export function hint(text) { return el("div", "bk-hint", text); }
+
+// ---------- Live captions ----------
+// Parts of a caption (or of a sentence about a figure) that describe what the
+// figure shows are wrapped in a span with an id, e.g. [305]{#live-sp-days}.
+// When readers change the figure (Run again, a slider), these show the new
+// values; back in the default state, the book's own wording returns.
+function liveEl(id) {
+  const el = document.getElementById(id);
+  if (el && el.dataset.orig == null) el.dataset.orig = el.innerHTML;
+  return el;
+}
+// text == null restores the original wording.
+export function live(id, text) {
+  const el = liveEl(id);
+  if (!el) return;
+  if (text == null) { if (el.innerHTML !== el.dataset.orig) el.innerHTML = el.dataset.orig; delete el.dataset.live; return; }
+  if (el.dataset.live !== text) { el.textContent = text; el.dataset.live = text; }
+}
+// Same for math: tex is typeset with MathJax (tex == null restores the original).
+export function liveMath(id, tex) {
+  const el = liveEl(id);
+  if (!el) return;
+  const mj = window.MathJax;
+  if (tex == null) {
+    if (el.dataset.live != null) { mj?.typesetClear?.([el]); el.innerHTML = el.dataset.orig; delete el.dataset.live; }
+    return;
+  }
+  if (el.dataset.live === tex) return;
+  mj?.typesetClear?.([el]);
+  el.textContent = `\\(${tex}\\)`;
+  el.dataset.live = tex;
+  mj?.typesetPromise?.([el]);
+}
+// Show or hide a sentence that only applies to some states of the figure.
+export function liveShow(id, show) {
+  const el = liveEl(id);
+  if (el) el.hidden = !show;
+}

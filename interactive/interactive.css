@@ -145,7 +145,7 @@
 .bk-slider-label i { font-family: var(--bs-font-serif, Georgia, serif); font-size: 1.05em; }
 .bk-slider-value { min-width: 3.4em; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ctl-accent); }
 .bk-slider input[type="range"] {
-  --bk-fill: 50%; width: 9.5rem; height: 18px; margin: 0; cursor: pointer; background: transparent;
+  --bk-fill: 50%; width: clamp(5rem, 28vw, 9.5rem); height: 18px; margin: 0; cursor: pointer; background: transparent;
   -webkit-appearance: none; appearance: none;
 }
 .bk-slider input[type="range"]::-webkit-slider-runnable-track {
@@ -251,3 +251,24 @@ body.quarto-dark .bk-code-error { color: #ff8a73; }
   .bp-legend { font-size: 0.74rem; padding: 0.2rem 0.45rem 0.25rem; }
   .bp-legend-item i, .bp-legend .bk-legend-item i { width: 1.1rem; margin-right: 0.35rem; }
 }
+
+/* ---------- Spatial model grids (ch6) ---------- */
+.sp-panels { display: flex; gap: 14px; justify-content: flex-start; flex-wrap: nowrap; margin: 0.2rem 0 0.4rem; }
+.sp-panel { margin: 0; text-align: center; }
+.sp-panel figcaption { font-size: 0.82rem; opacity: 0.75; margin-top: 0.25rem; }
+.sp-grid { display: block; image-rendering: pixelated; image-rendering: crisp-edges; border-radius: 3px; }
+.rl-chart { margin-top: 0.4rem; }
+.rl-marker { position: absolute; width: 2px; margin-left: -1px; background: currentColor; opacity: 0.55; pointer-events: none; }
+.bk-btn.rl-play { min-width: 5.6rem; justify-content: center; }
+.nv-title { font-weight: 600; font-size: 0.95rem; margin: 0.6rem 0 0.1rem; }
+
+/* ---------- Network drawings (ch6) ---------- */
+.nw-svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.nw-edge { stroke: currentColor; stroke-opacity: 0.35; stroke-width: 1; transition: stroke-opacity 0.12s; }
+.nw-node { fill: var(--bs-body-bg, #fff); stroke: currentColor; stroke-opacity: 0.85; stroke-width: 1.2; cursor: pointer; }
+.nw-focus .nw-edge { stroke-opacity: 0.1; }
+.nw-focus .nw-edge.nw-spoke { stroke: #fc4f30; stroke-opacity: 0.9; stroke-width: 2; }
+.nw-focus .nw-edge.nw-tri { stroke: #008fd5; stroke-opacity: 1; stroke-width: 2.5; }
+.nw-node.nw-self { fill: #fc4f30; stroke: #fc4f30; }
+.nw-node.nw-nb { fill: #008fd5; stroke: #008fd5; }
+.nw-readout { min-height: 2.8em; margin-top: 0.3rem; }
